@@ -1,0 +1,1807 @@
+# **Complete Aptitude Cheat Sheet – Extracted Content & Equations**
+
+I've identified **20 uploaded images**, including repeated versions of several aptitude posters. I'll consolidate duplicate posters while preserving their distinct information, examples, formulas, shortcuts, and important facts.
+
+The content is organised topic-wise so you can use it as a comprehensive aptitude preparation reference.
+
+## **Topics covered**
+
+1. Number Types and Number System
+2. Square Numbers (1–100)
+3. Percentage
+4. Ratio and Proportion
+5. Profit and Loss
+6. Average
+7. Simple Interest and Compound Interest
+8. Time and Work
+9. Pipes and Cisterns
+10. Probability
+
+There is also a cover image titled *The Ultimate Aptitude Cheat Sheets – Formulas & Shortcuts*.
+
+## **1. Number Types and Number Classification**
+
+### **1.1 Types of numbers**
+
+| Number type          | Definition                                                                       | Examples                             |
+| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------ |
+| Natural numbers (N)  | Counting numbers starting from 1                                                 | 1, 2, 3, 4, 5, ...                   |
+| Even numbers         | Numbers divisible by 2                                                           | 2, 4, 6, 8, 10, ...                  |
+| Odd numbers          | Numbers not divisible by 2                                                       | 1, 3, 5, 7, 9, ...                   |
+| Integers (Z)         | Positive numbers, negative numbers and zero                                      | -3, -2, -1, 0, 1, 2, 3, ...          |
+| Whole numbers (W)    | Non-negative integers                                                            | 0, 1, 2, 3, 4, ...                   |
+| Composite numbers    | Numbers greater than 1 having more than two factors                              | 4, 6, 8, 9, ...                      |
+| Prime numbers        | Numbers greater than 1 having exactly two factors                                | 2, 3, 5, 7, 11, ...                  |
+| Co-prime numbers     | Two numbers whose only common factor is 1                                        | (5, 7), (2, 3)                       |
+| Rational numbers (Q) | Numbers expressible as p/q, where p and q are integers and q ≠ 0                 | √4, 7/5, 2/3, 3                      |
+| Irrational numbers   | Numbers that cannot be expressed as p/q                                          | √5, √7, √11, √13, π                  |
+| Real numbers (R)     | All rational and irrational numbers                                              | √4, 11 4/7                           |
+| Surreal numbers      | A larger number system that includes real numbers, infinities and infinitesimals | A broader mathematical number system |
+
+**Important facts**
+
+- Smallest prime number = 2.
+- Smallest even prime number = 2.
+- Smallest composite number = 4.
+- Smallest whole number = 0.
+- Smallest natural number = 1.
+- π (Pi) is an irrational number.
+- π ≈ 22/7 or 3.14159.
+
+### **1.2 Even and odd number formulas**
+
+- Even number = \\(2n\\)
+- Odd number = \\(2n+1\\)
+
+| Operation          | Result |
+| ------------------ | ------ |
+| Even + Even        | Even   |
+| Odd + Odd          | Even   |
+| Even + Odd         | Odd    |
+| Odd × Odd          | Odd    |
+| Even × Any integer | Even   |
+
+### **1.3 Prime and composite numbers**
+
+- Prime: Exactly two factors (1 and itself).
+- Composite: More than two factors.
+- Smallest prime: 2.
+- Only even prime: 2.
+- 2 is prime.
+- 4, 6, 8, 9, ... are composite.
+
+### **1.4 Factors and multiples**
+
+- Factor: A number that divides another number exactly.
+- Multiple: Product obtained by multiplying a number by an integer.
+
+If the prime factorisation of a number is:
+
+\\[ N=p^a q^b r^c \\]
+
+Total number of factors:
+
+\\[ \boxed{(a+1)(b+1)(c+1)} \\]
+
+### **1.5 HCF and LCM**
+
+**HCF (Highest Common Factor)**
+
+\- Lowest powers of common prime factors.
+
+**LCM (Lowest Common Multiple)**
+
+\- Highest powers of all prime factors.
+
+For two numbers:
+
+\\[ \boxed{HCF\times LCM=\text{Product of two numbers}} \\]
+
+Example:
+
+Given HCF = 12 and LCM = 360.
+
+Let the numbers be 12x and 12y.
+
+\\[ 12x\times12y=12\times360 \\]
+
+\\[ xy=30 \\]
+
+### **1.6 Divisibility rules**
+
+| Divisor | Divisibility rule                                                                             |
+| ------- | --------------------------------------------------------------------------------------------- |
+| 2       | Last digit is even (0, 2, 4, 6, 8).                                                           |
+| 3       | Sum of digits is divisible by 3.                                                              |
+| 4       | Last two digits are divisible by 4.                                                           |
+| 5       | Last digit is 0 or 5.                                                                         |
+| 6       | Divisible by both 2 and 3.                                                                    |
+| 8       | Last three digits are divisible by 8.                                                         |
+| 9       | Sum of digits is divisible by 9.                                                              |
+| 11      | Difference between the sums of alternate-position digits is divisible by 11 (including zero). |
+
+### **1.7 Remainder theorem**
+
+If a number \\(n\\) is divided by \\(d\\), producing quotient \\(q\\) and remainder \\(r\\):
+
+\\[ \boxed{n=dq+r} \\]
+
+Example from the poster:
+
+Find the remainder when \\(7^{25}\\) is divided by 6.
+
+\\[ 7\equiv1\pmod 6 \\]
+
+\\[ 7^{25}\equiv1^{25}\pmod6 \\]
+
+\\[ \boxed{\text{Remainder}=1} \\]
+
+### **1.8 Cyclicity (last digit)**
+
+Last digits repeat in cycles of 4.
+
+| Base | Last-digit cycle |
+| ---- | ---------------- |
+| 2    | 2, 4, 8, 6       |
+| 3    | 3, 9, 7, 1       |
+| 7    | 7, 9, 3, 1       |
+
+Example:
+
+Find the last digit of \\(7^{101}\\).
+
+\\[ 101\bmod4=1 \\]
+
+Therefore, the last digit is the first element of the cycle:
+
+\\[ \boxed{7} \\]
+
+### **1.9 Finding a number using HCF and LCM**
+
+Example:
+
+Two numbers have HCF = 6. One number = 30. Find the other number if their LCM is 180.
+
+\\[ \text{Other number}= \frac{6\times180}{30} \\]
+
+\\[ \boxed{36} \\]
+
+### **1.10 Fractions**
+
+- Proper fraction: Numerator is less than denominator.
+- Improper fraction: Numerator is greater than or equal to denominator.
+
+Converting a mixed fraction to an improper fraction:
+
+\\[ \boxed{a\frac bc=\frac{ac+b}{c}} \\]
+
+### **1.11 Decimal to fraction**
+
+Example:
+
+\\[ x=0.333\ldots \\]
+
+\\[ 10x=3.333\ldots \\]
+
+Subtract:
+
+\\[ 10x-x=3.333\ldots-0.333\ldots \\]
+
+\\[ 9x=3 \\]
+
+\\[ \boxed{x=\frac13} \\]
+
+### **1.12 Surds**
+
+\\[ \boxed{\sqrt a\times\sqrt b=\sqrt{ab}} \\]
+
+\\[ \boxed{\frac{\sqrt a}{\sqrt b}=\sqrt{\frac ab}} \\]
+
+Example:
+
+\\[ \frac{\sqrt{20}}{\sqrt4} =\sqrt5 \\]
+
+### **1.13 Simplification tricks**
+
+- Follow BODMAS.
+- Simplify fractions whenever possible.
+- Use prime factorisation.
+- Use HCF and LCM shortcuts.
+- Check signs of integers.
+- Check cyclic powers and remainders.
+
+## **2. Square Numbers (1–100)**
+
+The following is the complete square-number table extracted from the images.
+
+| Number | Square | Number | Square | Number | Square | Number | Square |
+| ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| 1      | 1      | 26     | 676    | 51     | 2601   | 76     | 5776   |
+| 2      | 4      | 27     | 729    | 52     | 2704   | 77     | 5929   |
+| 3      | 9      | 28     | 784    | 53     | 2809   | 78     | 6084   |
+| 4      | 16     | 29     | 841    | 54     | 2916   | 79     | 6241   |
+| 5      | 25     | 30     | 900    | 55     | 3025   | 80     | 6400   |
+| 6      | 36     | 31     | 961    | 56     | 3136   | 81     | 6561   |
+| 7      | 49     | 32     | 1024   | 57     | 3249   | 82     | 6724   |
+| 8      | 64     | 33     | 1089   | 58     | 3364   | 83     | 6889   |
+| 9      | 81     | 34     | 1156   | 59     | 3481   | 84     | 7056   |
+| 10     | 100    | 35     | 1225   | 60     | 3600   | 85     | 7225   |
+| 11     | 121    | 36     | 1296   | 61     | 3721   | 86     | 7396   |
+| 12     | 144    | 37     | 1369   | 62     | 3844   | 87     | 7569   |
+| 13     | 169    | 38     | 1444   | 63     | 3969   | 88     | 7744   |
+| 14     | 196    | 39     | 1521   | 64     | 4096   | 89     | 7921   |
+| 15     | 225    | 40     | 1600   | 65     | 4225   | 90     | 8100   |
+| 16     | 256    | 41     | 1681   | 66     | 4356   | 91     | 8281   |
+| 17     | 289    | 42     | 1764   | 67     | 4489   | 92     | 8464   |
+| 18     | 324    | 43     | 1849   | 68     | 4624   | 93     | 8649   |
+| 19     | 361    | 44     | 1936   | 69     | 4761   | 94     | 8836   |
+| 20     | 400    | 45     | 2025   | 70     | 4900   | 95     | 9025   |
+| 21     | 441    | 46     | 2116   | 71     | 5041   | 96     | 9216   |
+| 22     | 484    | 47     | 2209   | 72     | 5184   | 97     | 9409   |
+| 23     | 529    | 48     | 2304   | 73     | 5329   | 98     | 9604   |
+| 24     | 576    | 49     | 2401   | 74     | 5476   | 99     | 9801   |
+| 25     | 625    | 50     | 2500   | 75     | 5625   | 100    | 10000  |
+
+## **3. Percentage**
+
+### **3.1 Basic percentage formula**
+
+\\[ \boxed{\text{Percentage}=\frac{\text{Value}}{\text{Total}}\times100} \\]
+
+\\[ \boxed{\text{Value}=\frac{\text{Percentage}\times\text{Total}}{100}} \\]
+
+\\[ \boxed{\text{Total}=\frac{\text{Value}\times100}{\text{Percentage}}} \\]
+
+Example:
+
+A student scores 450 out of 600.
+
+\\[ \frac{450}{600}\times100 =\boxed{75\\%} \\]
+
+### **3.2 Fraction-to-percentage conversion table**
+
+**Denominators 3, 4, 5 and 6**
+
+| Fraction | Percentage |
+| -------- | ---------- |
+| 1/3      | 33.33%     |
+| 2/3      | 66.66%     |
+| 1/4      | 25%        |
+| 2/4      | 50%        |
+| 3/4      | 75%        |
+| 1/5      | 20%        |
+| 2/5      | 40%        |
+| 3/5      | 60%        |
+| 4/5      | 80%        |
+| 1/6      | 16.66%     |
+| 2/6      | 33.33%     |
+| 3/6      | 50%        |
+| 4/6      | 66.66%     |
+
+**Denominators 7 and 8**
+
+| Fraction | Percentage |
+| -------- | ---------- |
+| 5/6      | 83.33%     |
+| 1/7      | 14.28%     |
+| 2/7      | 28.56%     |
+| 3/7      | 42.84%     |
+| 4/7      | 57.14%     |
+| 5/7      | 71.42%     |
+| 6/7      | 85.71%     |
+| 1/8      | 12.5%      |
+| 2/8      | 25%        |
+| 3/8      | 37.50%     |
+| 4/8      | 50%        |
+| 5/8      | 62.50%     |
+| 6/8      | 75%        |
+
+**Denominators 9 and 11**
+
+| Fraction | Percentage |
+| -------- | ---------- |
+| 7/8      | 87.50%     |
+| 1/9      | 11.11%     |
+| 2/9      | 22.22%     |
+| 3/9      | 33.33%     |
+| 4/9      | 44.44%     |
+| 5/9      | 55.55%     |
+| 6/9      | 66.66%     |
+| 7/9      | 77.77%     |
+| 8/9      | 88.88%     |
+| 1/11     | 9.09%      |
+| 2/11     | 18.18%     |
+| 3/11     | 27.27%     |
+| 4/11     | 36.36%     |
+
+**Other useful fractions**
+
+| Fraction | Percentage |
+| -------- | ---------- |
+| 5/11     | 45.45%     |
+| 6/11     | 54.54%     |
+| 7/11     | 63.63%     |
+| 8/11     | 72.72%     |
+| 9/11     | 81.81%     |
+| 10/11    | 90.90%     |
+| 1/12     | 8.33%      |
+| 1/13     | 7.69%      |
+| 1/14     | 7.14%      |
+| 1/15     | 6.66%      |
+| 1/16     | 6.25%      |
+| 1/24     | 4.16%      |
+| 1/40     | 2.50%      |
+
+*Note: The fraction conversions above retain the approximate decimal values shown in the posters.*
+
+## **4. Ratio and Proportion**
+
+### **4.1 Basic definitions**
+
+**Ratio:** Comparison of two quantities of the same kind.
+
+\\[ \boxed{a:b=\frac ab} \\]
+
+**Proportion:** Equality of two ratios.
+
+\\[ a:b::c:d \\]
+
+\\[ \boxed{\frac ab=\frac cd} \\]
+
+Cross multiplication:
+
+\\[ \boxed{ad=bc} \\]
+
+### **4.2 Properties of ratio**
+
+\- Multiplication:
+
+\\[ a:b=ka:kb \\]
+
+\- Division:
+
+\\[ a:b=\frac ak:\frac bk \\]
+
+\- Inverse:
+
+\\[ a:b=b:a \\]
+
+### **4.3 Continued ratio**
+
+If:
+
+\\[ a:b=m:n \\]
+
+and
+
+\\[ a:c=p:q \\]
+
+Then:
+
+\\[ \boxed{a:b:c=mp:np:nq} \\]
+
+### **4.4 Compound ratio**
+
+\\[ \boxed{(a:b)\times(c:d)=ac:bd} \\]
+
+### **4.5 Dividing a quantity in a given ratio**
+
+Given:
+
+- Sum = S
+- Ratio = a:b
+
+First part:
+
+\\[ \boxed{S\times\frac a{a+b}} \\]
+
+Second part:
+
+\\[ \boxed{S\times\frac b{a+b}} \\]
+
+Example: Divide 300 in the ratio 2:3.
+
+Total parts:
+
+\\[ 2+3=5 \\]
+
+One part:
+
+\\[ 300/5=60 \\]
+
+First part:
+
+\\[ 2\times60=120 \\]
+
+Second part:
+
+\\[ 3\times60=180 \\]
+
+**Answer: 120 and 180.**
+
+### **4.6 When difference is given**
+
+Example:
+
+\\[ a:b=3:5 \\]
+
+Difference = 20.
+
+Let:
+
+\\[ a=3x,\quad b=5x \\]
+
+\\[ 5x-3x=20 \\]
+
+\\[ 2x=20 \\]
+
+\\[ x=10 \\]
+
+Therefore:
+
+\\[ a=30,\quad b=50 \\]
+
+### **4.7 Multiple ratios**
+
+Example:
+
+\\[ a:b=2:3 \\]
+
+\\[ b:c=4:5 \\]
+
+LCM of 3 and 4 = 12.
+
+Adjust the ratios:
+
+\\[ a:b=8:12 \\]
+
+\\[ b:c=12:15 \\]
+
+Therefore:
+
+\\[ \boxed{a:b:c=8:12:15} \\]
+
+### **4.8 When sum is given (three terms)**
+
+Example:
+
+\\[ a:b:c=3:4:5 \\]
+
+Sum = 240.
+
+Total parts:
+
+\\[ 3+4+5=12 \\]
+
+One part:
+
+\\[ 240/12=20 \\]
+
+Therefore:
+
+\\[ a=3\times20=60 \\]
+
+\\[ b=4\times20=80 \\]
+
+\\[ c=5\times20=100 \\]
+
+### **4.9 Comparison type**
+
+Given:
+
+\\[ a:b=3:2 \\]
+
+Find:
+
+\\[ (4a+5b):(5a-2b) \\]
+
+Substitute:
+
+\\[ (4\times3+5\times2):(5\times3-2\times2) \\]
+
+\\[ =22:11 \\]
+
+\\[ \boxed{2:1} \\]
+
+### **4.10 Proportional division**
+
+If:
+
+\\[ x:y=5:7 \\]
+
+and:
+
+\\[ x+y=144 \\]
+
+Total parts:
+
+\\[ 5+7=12 \\]
+
+One part:
+
+\\[ 144/12=12 \\]
+
+Therefore:
+
+\\[ x=5\times12=60 \\]
+
+\\[ y=7\times12=84 \\]
+
+### **4.11 Important identities**
+
+If:
+
+\\[ a:b=m:n \\]
+
+Then:
+
+\\[ \boxed{(a+b):(a-b)=(m+n):(m-n)} \\]
+
+And:
+
+\\[ \boxed{(a^2-b^2):(ab)=(m^2-n^2):(mn)} \\]
+
+### **4.12 Mixed power ratios**
+
+Given:
+
+\\[ a:b=2:3 \\]
+
+Then:
+
+\\[ a^2:b^2=2^2:3^2 \\]
+
+\\[ \boxed{4:9} \\]
+
+Square-root ratio:
+
+\\[ \boxed{\sqrt a:\sqrt b=\sqrt2:\sqrt3} \\]
+
+### **4.13 Variation**
+
+**Direct variation**
+
+\\[ x\propto y \\]
+
+\\[ \boxed{x=ky} \\]
+
+**Inverse variation**
+
+\\[ x\propto\frac1y \\]
+
+\\[ \boxed{xy=k} \\]
+
+### **4.14 Important shortcuts**
+
+- Always convert quantities to the same units.
+- Use substitution for complex expressions.
+- If powers differ, do not compare ratios directly.
+- LCM method saves time in chain ratios.
+
+### **4.15 Common mistakes**
+
+- Ignoring units.
+- Using the wrong LCM in chain ratios.
+- Mixing sum and difference logic.
+- Incorrect unit conversion.
+
+## **5. Profit and Loss**
+
+### **5.1 Basic terms**
+
+| Abbreviation | Meaning       |
+| ------------ | ------------- |
+| CP           | Cost Price    |
+| SP           | Selling Price |
+| MP           | Marked Price  |
+
+Profit:
+
+\\[ \boxed{\text{Profit}=SP-CP} \\]
+
+Loss:
+
+\\[ \boxed{\text{Loss}=CP-SP} \\]
+
+### **5.2 Profit and loss percentage**
+
+Profit percentage:
+
+\\[ \boxed{\text{Profit \\%}=\frac{\text{Profit}}{CP}\times100} \\]
+
+Loss percentage:
+
+\\[ \boxed{\text{Loss \\%}=\frac{\text{Loss}}{CP}\times100} \\]
+
+Selling price at a profit:
+
+\\[ \boxed{SP=CP\left(1+\frac P{100}\right)} \\]
+
+Selling price at a loss:
+
+\\[ \boxed{SP=CP\left(1-\frac L{100}\right)} \\]
+
+Here, P = profit percentage and L = loss percentage.
+
+### **5.3 When SP and profit percentage are given**
+
+Example:
+
+Profit = 20%, SP = ₹600. Find CP.
+
+\\[ CP=600\times\frac{100}{120} \\]
+
+\\[ \boxed{CP=₹500} \\]
+
+### **5.4 When CP and loss percentage are given**
+
+Example:
+
+Loss = 25%, CP = ₹800. Find SP.
+
+\\[ SP=800\times\frac{75}{100} \\]
+
+\\[ \boxed{SP=₹600} \\]
+
+### **5.5 Marked price and discount**
+
+Discount:
+
+\\[ \boxed{\text{Discount}=MP-SP} \\]
+
+Discount percentage:
+
+\\[ \boxed{\text{Discount \\%}=\frac{\text{Discount}}{MP}\times100} \\]
+
+Selling price after discount:
+
+\\[ \boxed{SP=MP\left(1-\frac d{100}\right)} \\]
+
+Here, d = discount percentage.
+
+### **5.6 Successive discounts**
+
+Net discount percentage:
+
+\\[ \boxed{D=a+b-\frac{ab}{100}} \\]
+
+Example: Discounts of 20% and 10%.
+
+\\[ D=20+10-\frac{20\times10}{100} \\]
+
+\\[ =30-2 \\]
+
+\\[ \boxed{28\\%} \\]
+
+### **5.7 Profit with discount**
+
+Example:
+
+- MP = ₹1,000
+- Discount = 20%
+- Profit = 25%
+- Find CP.
+
+First calculate SP:
+
+\\[ SP=1000\times0.8=800 \\]
+
+Then:
+
+\\[ CP=800\times\frac{100}{125} \\]
+
+\\[ \boxed{CP=₹640} \\]
+
+### **5.8 False weight problem**
+
+If a trader uses less weight than the actual weight:
+
+\\[ \boxed{ \text{Profit \\%}= \frac{\text{Weight difference}}{\text{Actual weight used}}\times100 } \\]
+
+Example:
+
+A trader uses 900 g instead of 1 kg.
+
+\\[ \text{Profit \\%}=\frac{100}{900}\times100 \\]
+
+\\[ \boxed{11\frac19\\%} \\]
+
+### **5.9 Gain and loss on the same item**
+
+When the gain percentage on one item and loss percentage on another are equal, the net result is always a loss, assuming equal cost prices.
+
+\\[ \boxed{ \text{Net Loss \\%}= \frac{a^2}{(100+a)^2}\times100 } \\]
+
+Example: 10% gain and 10% loss.
+
+\\[ \frac{10^2}{110^2}\times100 \\]
+
+\\[ \boxed{0.83\\%\text{ loss (approximately)}} \\]
+
+### **5.10 Equal selling price case**
+
+When two articles are sold at the same selling price, with equal gain and loss percentages:
+
+\\[ \boxed{\text{Net Loss \\%}=\frac{a^2}{100}} \\]
+
+Example:
+
+Two articles sold at ₹100 each, one at 20% gain and the other at 20% loss.
+
+\\[ \text{Net Loss \\%}=\frac{20^2}{100} \\]
+
+\\[ \boxed{4\\%\text{ loss}} \\]
+
+### **5.11 Buy X, get Y free**
+
+Effective discount percentage:
+
+\\[ \boxed{\frac y{x+y}\times100} \\]
+
+Example: Buy 2, get 1 free.
+
+\\[ \frac1{2+1}\times100 \\]
+
+\\[ \boxed{33\frac13\\%} \\]
+
+### **5.12 Selling above and below CP**
+
+Example:
+
+Selling at 20% profit instead of 10% profit gives an extra profit of ₹100. Find CP.
+
+Difference:
+
+\\[ 20\\%-10\\%=10\\% \\]
+
+\\[ CP=100\times\frac{100}{10} \\]
+
+\\[ \boxed{₹1000} \\]
+
+### **5.13 Partnership**
+
+Profit is proportional to investment and time.
+
+\\[ \boxed{\text{Profit}\propto\text{Investment}\times\text{Time}} \\]
+
+Ratio of profits:
+
+\\[ \boxed{I_1T_1:I_2T_2} \\]
+
+Where:
+
+- \\(I_1,I_2\\) = investments.
+- \\(T_1,T_2\\) = investment durations.
+
+## **6. Average**
+
+### **6.1 Basic average formula**
+
+\\[ \boxed{ \text{Average}= \frac{\text{Sum of all observations}} {\text{Number of observations}} } \\]
+
+### **6.2 Average of natural numbers**
+
+Average of the first n natural numbers:
+
+\\[ \boxed{\frac{n+1}{2}} \\]
+
+Average of natural numbers from 1 to n:
+
+\\[ \boxed{\frac{n+1}{2}} \\]
+
+### **6.3 Average of even and odd numbers**
+
+Average of the first n even natural numbers:
+
+\\[ 2,4,6,\ldots,2n \\]
+
+\\[ \boxed{n+1} \\]
+
+Average of the first n odd natural numbers:
+
+\\[ 1,3,5,\ldots,(2n-1) \\]
+
+\\[ \boxed{n} \\]
+
+### **6.4 Sum and average formulas for natural numbers**
+
+Sum of first n natural numbers:
+
+\\[ \boxed{S=\frac{n(n+1)}2} \\]
+
+Sum of first n even natural numbers:
+
+\\[ \boxed{S=n(n+1)} \\]
+
+Sum of first n odd natural numbers:
+
+\\[ \boxed{S=n^2} \\]
+
+### **6.5 Average of squares of first n natural numbers**
+
+\\[ \boxed{ \text{Average}= \frac{(n+1)(2n+1)}6 } \\]
+
+The corresponding sum is:
+
+\\[ S=\frac{n(n+1)(2n+1)}6 \\]
+
+### **6.6 Average of cubes of first n natural numbers**
+
+\\[ \boxed{ \text{Average}=\frac{n(n+1)^2}{4} } \\]
+
+The corresponding sum is:
+
+\\[ S=\frac{n^2(n+1)^2}{4} \\]
+
+### **6.7 Average when the number of observations is even**
+
+For an ordered dataset with an even number of observations:
+
+\\[ \boxed{ \text{Average}= \frac{\text{First middle term}+\text{Last middle term}}2 } \\]
+
+### **6.8 Change in value of a quantity**
+
+The poster gives:
+
+\\[ \boxed{ \begin{aligned} \text{Change in total sum}={}& (\text{New Average}\times\text{New Number})\\\ &-(\text{Old Average}\times\text{Old Number}) \end{aligned} } \\]
+
+### **6.9 New average**
+
+\\[ \boxed{ \text{New Average}= \frac{\text{New Total Sum}} {\text{New Number of Observations}} } \\]
+
+## **7. Simple Interest and Compound Interest**
+
+### **7.1 Basic terms**
+
+| Symbol | Meaning                        |
+| ------ | ------------------------------ |
+| P      | Principal (initial amount)     |
+| R      | Rate of interest (% per annum) |
+| T      | Time (in years)                |
+| SI     | Simple Interest                |
+| CI     | Compound Interest              |
+| A      | Amount (Principal + Interest)  |
+
+### **7.2 Simple interest formula**
+
+\\[ \boxed{SI=\frac{P\times R\times T}{100}} \\]
+
+Amount:
+
+\\[ \boxed{A=P+SI} \\]
+
+Example:
+
+- P = ₹1,000
+- R = 10%
+- T = 2 years
+
+\\[ SI=\frac{1000\times10\times2}{100} \\]
+
+\\[ \boxed{SI=₹200} \\]
+
+Amount:
+
+\\[ A=1000+200 \\]
+
+\\[ \boxed{A=₹1200} \\]
+
+### **7.3 Shortcut method for simple interest**
+
+Interest for one year:
+
+\\[ \boxed{\text{Interest}=R\\%\text{ of }P} \\]
+
+Interest for T years:
+
+\\[ \boxed{\text{Interest}=T\times(R\\%\text{ of }P)} \\]
+
+### **7.4 When amounts are given at different times**
+
+Example:
+
+- Amount after 3 years = ₹900.
+- Amount after 6 years = ₹1,200.
+- Find P and R.
+
+Extra interest for 3 years:
+
+\\[ 1200-900=300 \\]
+
+Interest for one year:
+
+\\[ \frac{300}{3}=100 \\]
+
+Principal:
+
+\\[ P=900-300=600 \\]
+
+Rate:
+
+\\[ R=\frac{100}{600}\times100 \\]
+
+\\[ \boxed{R=16\frac23\\%} \\]
+
+### **7.5 Time for money to double under SI**
+
+\\[ \boxed{T=\frac{100}{R}} \\]
+
+This formula assumes simple interest and R is the annual percentage rate.
+
+### **7.6 Compound interest formula**
+
+Yearly compounding:
+
+\\[ \boxed{A=P\left(1+\frac R{100}\right)^T} \\]
+
+Compound interest:
+
+\\[ \boxed{CI=A-P} \\]
+
+Example:
+
+- P = ₹1,000
+- R = 10%
+- T = 2 years
+
+\\[ A=1000\left(1+\frac{10}{100}\right)^2 \\]
+
+\\[ =1000(1.1)^2 \\]
+
+\\[ =1000\times1.21 \\]
+
+\\[ \boxed{A=₹1210} \\]
+
+Compound interest:
+
+\\[ CI=1210-1000 \\]
+
+\\[ \boxed{CI=₹210} \\]
+
+### **7.7 Half-yearly and quarterly compounding**
+
+**Half-yearly compounding**
+
+Rate:
+
+\\[ \frac R2 \\]
+
+Number of periods:
+
+\\[ 2T \\]
+
+Amount:
+
+\\[ \boxed{A=P\left(1+\frac R{200}\right)^{2T}} \\]
+
+**Quarterly compounding**
+
+Rate:
+
+\\[ \frac R4 \\]
+
+Number of periods:
+
+\\[ 4T \\]
+
+Amount:
+
+\\[ \boxed{A=P\left(1+\frac R{400}\right)^{4T}} \\]
+
+### **7.8 Difference between CI and SI for two years**
+
+\\[ \boxed{CI-SI=P\left(\frac R{100}\right)^2} \\]
+
+Example:
+
+- Difference = ₹25
+- R = 10%
+
+\\[ P=\frac{25\times100^2}{10^2} \\]
+
+\\[ \boxed{P=₹2500} \\]
+
+### **7.9 When money becomes multiple times under CI**
+
+If money doubles:
+
+\\[ \boxed{2P=P\left(1+\frac R{100}\right)^T} \\]
+
+If money becomes 8 times:
+
+\\[ 8=2^3 \\]
+
+Therefore, the required time is three doubling periods.
+
+\\[ \boxed{T=3\times\text{Doubling time}} \\]
+
+### **7.10 Comparison: SI vs CI**
+
+- CI is greater than SI for periods greater than one year at a positive interest rate.
+- CI = SI for one year.
+- Difference increases with time.
+- SI grows linearly.
+- CI grows exponentially.
+
+### **7.11 Important shortcuts**
+
+- SI → Linear growth.
+- CI → Exponential growth.
+- Use the difference formula for two-year questions.
+- Convert months into years carefully.
+
+## **8. Time and Work**
+
+### **8.1 Basic formulas**
+
+Work:
+
+\\[ \boxed{W=\text{Rate}\times\text{Time}} \\]
+
+Rate:
+
+\\[ \boxed{\text{Rate}=\frac{\text{Work}}{\text{Time}}} \\]
+
+Time:
+
+\\[ \boxed{\text{Time}=\frac{\text{Work}}{\text{Rate}}} \\]
+
+For the same task:
+
+\\[ \boxed{\text{Work}=\text{Constant}} \\]
+
+### **8.2 LCM method (most important)**
+
+Example:
+
+A can complete a work in 10 days. B can complete it in 20 days. Find the time taken by A and B together.
+
+LCM:
+
+\\[ LCM(10,20)=20 \\]
+
+Total work = 20 units.
+
+A's one-day work:
+
+\\[ \frac{20}{10}=2 \\]
+
+B's one-day work:
+
+\\[ \frac{20}{20}=1 \\]
+
+Combined one-day work:
+
+\\[ 2+1=3 \\]
+
+Time:
+
+\\[ \boxed{\frac{20}{3}\text{ days}} \\]
+
+### **8.3 Three-person concept**
+
+Example:
+
+- A completes work in 15 days.
+- B completes work in 20 days.
+- A, B and C together complete work in 8 days.
+- Find C's individual completion time.
+
+LCM:
+
+\\[ LCM(15,20,8)=120 \\]
+
+Total work = 120 units.
+
+A's rate:
+
+\\[ \frac{120}{15}=8 \\]
+
+B's rate:
+
+\\[ \frac{120}{20}=6 \\]
+
+Combined rate of A, B and C:
+
+\\[ \frac{120}{8}=15 \\]
+
+C's rate:
+
+\\[ 15-(8+6)=1 \\]
+
+Therefore:
+
+\\[ \boxed{120\text{ days}} \\]
+
+### **8.4 Leaving midway**
+
+Example:
+
+- A completes work in 10 days.
+- B completes work in 20 days.
+- Both work for 4 days.
+- B leaves.
+- Find the remaining time required by A.
+
+LCM:
+
+\\[ LCM(10,20)=20 \\]
+
+Total work = 20 units.
+
+A's rate = 2 units/day.
+
+B's rate = 1 unit/day.
+
+Work completed in 4 days:
+
+\\[ (2+1)\times4=12 \\]
+
+Remaining work:
+
+\\[ 20-12=8 \\]
+
+Time taken by A:
+
+\\[ \frac82=\boxed{4\text{ days}} \\]
+
+### **8.5 Men × Days = Work**
+
+For the same amount of work:
+
+\\[ \boxed{M_1D_1=M_2D_2} \\]
+
+Where:
+
+- M = Number of men.
+- D = Number of days.
+
+Example:
+
+25 men complete a task in 12 days. How many days will 30 men take?
+
+\\[ 25\times12=30\times x \\]
+
+\\[ x=\frac{25\times12}{30} \\]
+
+\\[ \boxed{10\text{ days}} \\]
+
+### **8.6 Men and women problems**
+
+Example:
+
+- 15 men + 20 women complete work in 10 days.
+- Find the time required by 24 men + 32 women.
+
+Assumption used in the poster:
+
+\\[ 1\text{ man}=2\text{ units} \\]
+
+\\[ 1\text{ woman}=1\text{ unit} \\]
+
+Team 1's daily work:
+
+\\[ (15\times2+20\times1)=50 \\]
+
+Total work:
+
+\\[ 50\times10=500 \\]
+
+Team 2's daily work:
+
+\\[ (24\times2+32\times1)=80 \\]
+
+Required days:
+
+\\[ \frac{500}{80} \\]
+
+\\[ \boxed{6.25\text{ days}} \\]
+
+### **8.7 Man × Day × Hours (MDH)**
+
+\\[ \boxed{W=M\times D\times H} \\]
+
+Where:
+
+- M = Men.
+- D = Days.
+- H = Hours per day.
+
+Example:
+
+- A completes work in 6 days, 5 hours/day.
+- B completes work in 15 days, 3 hours/day.
+- Find the time taken by A and B together.
+
+Total working hours:
+
+\\[ A=6\times5=30 \\]
+
+\\[ B=15\times3=45 \\]
+
+LCM:
+
+\\[ LCM(30,45)=90 \\]
+
+Total work = 90 units.
+
+A's hourly rate:
+
+\\[ 90/30=3 \\]
+
+B's hourly rate:
+
+\\[ 90/45=2 \\]
+
+Combined rate:
+
+\\[ 3+2=5 \\]
+
+Time:
+
+\\[ 90/5=\boxed{18\text{ hours}} \\]
+
+### **8.8 Efficiency concept**
+
+If A is 60% more efficient than B:
+
+\\[ A:B=160:100 \\]
+
+\\[ \boxed{A:B=8:5} \\]
+
+Time ratio is the inverse of efficiency ratio:
+
+\\[ \boxed{T_A:T_B=5:8} \\]
+
+### **8.9 Alternate days**
+
+Example:
+
+- A completes work in 20 days.
+- B completes work in 30 days.
+- They work on alternate days, starting with A.
+
+LCM:
+
+\\[ LCM(20,30)=60 \\]
+
+A's daily work:
+
+\\[ 60/20=3 \\]
+
+B's daily work:
+
+\\[ 60/30=2 \\]
+
+Work in two days:
+
+\\[ 3+2=5 \\]
+
+Number of cycles:
+
+\\[ 60/5=12 \\]
+
+Each cycle takes two days.
+
+\\[ 12\times2=\boxed{24\text{ days}} \\]
+
+### **8.10 Strange question – Cats and rats**
+
+Example:
+
+100 cats kill 100 rats in 100 days.
+
+How many days will 10 cats take to kill 10 rats, assuming identical rates?
+
+Same ratio → Same time.
+
+\\[ \boxed{100\text{ days}} \\]
+
+## **9. Pipes and Cisterns**
+
+### **9.1 Basic concept**
+
+Pipes and cisterns are time-and-work problems.
+
+- Tank capacity = Total work.
+- Filling pipe = Positive (+).
+- Emptying pipe = Negative (-).
+
+Basic formula:
+
+\\[ \boxed{\text{Rate}=\frac{\text{Work}}{\text{Time}}} \\]
+
+Net rate:
+
+\\[ \boxed{\text{Net Rate}=\text{Filling Rate}-\text{Emptying Rate}} \\]
+
+### **9.2 Unit method (most important)**
+
+Example:
+
+- Pipe A fills a tank in 10 hours.
+- Pipe B fills the same tank in 20 hours.
+- Find the time taken together.
+
+LCM:
+
+\\[ LCM(10,20)=20 \\]
+
+Total capacity = 20 units.
+
+A's rate:
+
+\\[ 20/10=2\text{ units/hour} \\]
+
+B's rate:
+
+\\[ 20/20=1\text{ unit/hour} \\]
+
+Combined rate:
+
+\\[ 2+1=3 \\]
+
+Time:
+
+\\[ \boxed{\frac{20}{3}\text{ hours}} \\]
+
+### **9.3 Inlet and outlet together**
+
+Example:
+
+- A fills a tank in 10 hours.
+- B empties the tank in 40 hours.
+- Find the time taken together.
+
+LCM:
+
+\\[ LCM(10,40)=40 \\]
+
+Total capacity = 40 units.
+
+A's rate:
+
+\\[ 40/10=+4 \\]
+
+B's rate:
+
+\\[ 40/40=-1 \\]
+
+Net rate:
+
+\\[ 4-1=3 \\]
+
+Time:
+
+\\[ \boxed{\frac{40}{3}\text{ hours}} \\]
+
+### **9.4 Leak in the tank**
+
+Example:
+
+- A pipe fills the tank in 12 hours.
+- Due to a leak, the tank fills in 15 hours.
+- Find the time taken by the leak to empty a full tank.
+
+LCM:
+
+\\[ LCM(12,15)=60 \\]
+
+Total capacity = 60 units.
+
+Filling rate:
+
+\\[ 60/12=5 \\]
+
+Net filling rate:
+
+\\[ 60/15=4 \\]
+
+Leak's emptying rate:
+
+\\[ 5-4=1 \\]
+
+Leak's emptying time:
+
+\\[ \boxed{60\text{ hours}} \\]
+
+### **9.5 Alternate opening of pipes**
+
+Example:
+
+- Pipe A fills a tank in 10 hours.
+- Pipe B empties it in 20 hours.
+- Both are opened alternately, starting with A.
+
+LCM:
+
+\\[ LCM(10,20)=20 \\]
+
+Total capacity = 20 units.
+
+A's rate = +2 units/hour.
+
+B's rate = -1 unit/hour.
+
+Net work in two hours:
+
+\\[ 2-1=1\text{ unit} \\]
+
+Required cycles:
+
+\\[ 20/1=20 \\]
+
+Each cycle takes two hours.
+
+\\[ \boxed{40\text{ hours}} \\]
+
+### **9.6 Two filling pipes and one emptying pipe**
+
+Example:
+
+- A fills in 10 hours.
+- B fills in 15 hours.
+- C empties in 30 hours.
+
+LCM:
+
+\\[ LCM(10,15,30)=30 \\]
+
+Total capacity = 30 units.
+
+Rates:
+
+\\[ A=30/10=+3 \\]
+
+\\[ B=30/15=+2 \\]
+
+\\[ C=30/30=-1 \\]
+
+Net rate:
+
+\\[ 3+2-1=4 \\]
+
+Time:
+
+\\[ \frac{30}{4}=\boxed{7.5\text{ hours}} \\]
+
+### **9.7 Partial filling and emptying**
+
+Example:
+
+- Tank fills in 8 hours.
+- Tank empties in 12 hours.
+- The emptying pipe is opened when the tank is half full.
+- Find the time required to empty the remaining water.
+
+LCM:
+
+\\[ LCM(8,12)=24 \\]
+
+Total capacity = 24 units.
+
+Half tank:
+
+\\[ 24/2=12\text{ units} \\]
+
+Emptying rate:
+
+\\[ 24/12=2\text{ units/hour} \\]
+
+Time:
+
+\\[ 12/2=\boxed{6\text{ hours}} \\]
+
+### **9.8 Fractional part problems**
+
+Example:
+
+- A pipe fills \\(1/3\\) of a tank per hour.
+- Another pipe empties \\(1/6\\) of a tank per hour.
+- Find the net time.
+
+Net rate:
+
+\\[ \frac13-\frac16 \\]
+
+\\[ =\frac26-\frac16 \\]
+
+\\[ =\frac16\text{ tank/hour} \\]
+
+Time:
+
+\\[ \boxed{6\text{ hours}} \\]
+
+### **9.9 Shortcut rules**
+
+- If filling rate is greater than emptying rate, the tank fills.
+- If emptying rate is greater than filling rate, the tank never fills.
+- Always take LCM as total capacity when using the unit method.
+- Use a negative sign for an emptying pipe.
+
+### **9.10 Common mistakes**
+
+- Forgetting the negative sign.
+- Mixing time and rate.
+- Not using LCM.
+- Incorrect unit conversion.
+
+## **10. Probability**
+
+### **10.1 Basic definition**
+
+Probability of an event E:
+
+\\[ \boxed{ P(E)= \frac{\text{Number of favourable outcomes}} {\text{Total number of outcomes}} } \\]
+
+### **10.2 Sample space**
+
+Sample space (S) = Set of all possible outcomes.
+
+**Tossing a coin**
+
+\\[ \boxed{S=\\{H,T\\}} \\]
+
+**Rolling a die**
+
+\\[ \boxed{S=\\{1,2,3,4,5,6\\}} \\]
+
+### **10.3 Range of probability**
+
+\\[ \boxed{0\leq P(E)\leq1} \\]
+
+- \\(P(E)=0\\): Impossible event.
+- \\(P(E)=1\\): Certain event.
+
+### **10.4 Complementary events**
+
+If E is an event:
+
+\\[ \boxed{P(E')=1-P(E)} \\]
+
+Example: Probability of NOT getting a head.
+
+\\[ P(\text{Not H})=1-P(H) \\]
+
+### **10.5 Addition theorem**
+
+For any two events A and B:
+
+\\[ \boxed{ P(A\cup B)=P(A)+P(B)-P(A\cap B) } \\]
+
+**Mutually exclusive events**
+
+If:
+
+\\[ A\cap B=\varnothing \\]
+
+Then:
+
+\\[ \boxed{P(A\cup B)=P(A)+P(B)} \\]
+
+### **10.6 Independent events**
+
+Two events A and B are independent if:
+
+\\[ \boxed{P(A\cap B)=P(A)\times P(B)} \\]
+
+Example: Tossing two coins.
+
+Probability of getting two heads:
+
+\\[ P(HH)=\frac12\times\frac12 \\]
+
+\\[ \boxed{\frac14} \\]
+
+### **10.7 Conditional probability**
+
+Probability of A given that B has occurred:
+
+\\[ \boxed{ P(A|B)=\frac{P(A\cap B)}{P(B)} } \\]
+
+### **10.8 Bayes' theorem**
+
+If \\(A_1,A_2,\ldots,A_n\\) are mutually exclusive and collectively exhaustive events, and B is an event:
+
+\\[ \boxed{ P(A_i|B)= \frac{P(A_i)P(B|A_i)} {\sum\_{j=1}^{n}P(A_j)P(B|A_j)} } \\]
+
+Shortcut:
+
+\- Always draw a tree diagram.
+
+### **10.9 Probability in cards**
+
+Total number of playing cards:
+
+\\[ \boxed{52} \\]
+
+Card distribution:
+
+# **Red**
+
+- Hearts: 13
+- Diamonds: 13
+  ## **26 cards**
+
+# **Black**
+
+- Spades: 13
+- Clubs: 13
+  ## **26 cards**
+
+Important card facts:
+
+- Total cards = 52.
+- Face cards = 12.
+- Kings = 4.
+- Queens = 4.
+- Aces = 4.
+
+Probability of drawing a king:
+
+\\[ P(\text{King})=\frac4{52} \\]
+
+\\[ \boxed{\frac1{13}} \\]
+
+### **10.10 Probability in dice**
+
+One die:
+
+\\[ \boxed{6\text{ outcomes}} \\]
+
+Two dice:
+
+\\[ \boxed{6\times6=36\text{ outcomes}} \\]
+
+Example: Find the probability that the sum of two dice is 7.
+
+Favourable outcomes:
+
+\\[ (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) \\]
+
+Number of favourable outcomes = 6.
+
+\\[ P(\text{Sum}=7)=\frac6{36} \\]
+
+\\[ \boxed{\frac16} \\]
+
+### **10.11 Probability in coins**
+
+| Number of coins | Total outcomes |
+| --------------- | -------------- |
+| 1 coin          | 2              |
+| 2 coins         | 4              |
+| 3 coins         | 8              |
+
+For three coins:
+
+\\[ S=\\{HHH,HHT,HTH,HTT,THH,THT,TTH,TTT\\} \\]
+
+Example: Exactly two heads in three tosses.
+
+Favourable outcomes:
+
+\\[ \\{HHT,HTH,THH\\} \\]
+
+\\[ P(\text{Exactly 2 heads})=\frac38 \\]
+
+### **10.12 At least / At most concept**
+
+Important shortcut:
+
+\\[ \boxed{P(\text{At least one})=1-P(\text{None})} \\]
+
+Example: Probability of getting at least one head in two tosses.
+
+\\[ P(\text{At least one H})=1-P(TT) \\]
+
+\\[ =1-\frac14 \\]
+
+\\[ \boxed{\frac34} \\]
+
+### **10.13 Important shortcuts**
+
+- Use the complement method for "at least one".
+- Independent events → Multiply.
+- Mutually exclusive events → Add.
+- Always write the sample space.
+
+### **10.14 Common mistakes**
+
+- Forgetting total outcomes.
+- Confusing independent and mutually exclusive events.
+- Using the wrong sample space or intersection.
+
+## **11. Additional Consolidated Reference: Important Aptitude Shortcuts**
+
+These are the recurring shortcuts and problem-solving rules appearing across the posters.
+
+| Topic             | Shortcut                                                    |
+| ----------------- | ----------------------------------------------------------- |
+| Number System     | Use prime factorisation for HCF and LCM.                    |
+| Divisibility      | Check the last digits or digit sum.                         |
+| Remainders        | Use modular arithmetic and cyclicity.                       |
+| Percentages       | Convert percentages into fractions for faster calculations. |
+| Ratio             | Use LCM to equalise common terms.                           |
+| Profit & Loss     | Calculate profit/loss on CP, not SP.                        |
+| Average           | Convert average into total sum before solving.              |
+| Simple Interest   | Interest grows linearly.                                    |
+| Compound Interest | Interest grows exponentially.                               |
+| Time & Work       | Use LCM as total work.                                      |
+| Pipes & Cisterns  | Filling is positive; emptying is negative.                  |
+| Probability       | Write the sample space before calculating.                  |
+| Probability       | Use complementary probability for "at least one".           |
+
+## **12. Corrections and mathematical accuracy notes**
+
+A few formulas in the supplied posters contain inaccuracies or ambiguous wording. These are important to correct before memorising them.
+
+| Topic            | Poster issue                                    | Correct version                                                           |
+| ---------------- | ----------------------------------------------- | ------------------------------------------------------------------------- |
+| Average          | Average of first n even numbers                 | \\(n+1\\)                                                                 |
+| Average          | Average of first n odd numbers                  | \\(n\\)                                                                   |
+| Ratio            | Inverse ratio                                   | \\(a:b\rightarrow b:a\\), not generally equal to the original ratio       |
+| Profit & Loss    | Equal selling price, equal gain/loss percentage | Net loss \\(=a^2/100\\%\\)                                                |
+| Surreal numbers  | Negative square roots shown as examples         | Negative square roots are imaginary numbers, not ordinary surreal numbers |
+| Rational numbers | Definition uses p/q                             | \\(p,q\in\mathbb Z,\ q\neq0\\)                                            |
+
+**Important distinction in Profit & Loss:**
+
+- Equal cost prices with equal gain and loss percentages result in no net profit or loss.
+- Equal selling prices with equal gain and loss percentages result in a net loss of \\(a^2/100\\%\\).
+
+## **13. Final extraction inventory**
+
+**Uploaded image coverage**
+
+20 images identified
+
+Number Types / Number System
+
+2 images
+
+Square Numbers
+
+2 images
+
+Percentage
+
+2 images
+
+Ratio and Proportion
+
+2 images
+
+Profit and Loss
+
+2 images
+
+Average
+
+2 images
+
+Simple and Compound Interest
+
+2 images
+
+Time and Work
+
+2 images
+
+Probability
+
+2 images
+
+Pipes and Cisterns
+
+1 image
+
+Aptitude cover
+
+1 image
+
+Repeated posters have been consolidated instead of reproducing identical content twice.
+
+**One recommendation for aptitude preparation:** Memorise the formulas, but prioritise understanding when and why to apply them. In placement aptitude rounds, identifying the correct method quickly is just as important as knowing the formula.
+
+I can also turn this entire extraction into a structured, chapter-wise aptitude study document with formulas, shortcuts, solved examples and practice questions.

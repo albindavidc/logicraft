@@ -1,0 +1,2095 @@
+# **Complete Text and Formula Extraction – Aptitude Preparation**
+
+I've identified **18 images** in your upload. They cover quantitative aptitude, reasoning, verbal ability, programming, and TCS NQT preparation.
+
+I'll preserve the original topic names, formulas, examples, numerical values, and section organization. Where a formula or answer appears incorrect in the original image, I'll flag it separately rather than silently changing it.
+
+## **1. Pipes & Cisterns**
+
+### **1.1 Basic Concept**
+
+Pipes and Cisterns is a Time & Work problem.
+
+- Tank Capacity = Work (W)
+- Filling pipe = Positive (+)
+- Emptying pipe = Negative (−)
+
+**Basic formula:**
+
+\\[ Rate=\frac{Work}{Time} \\]
+
+### **1.2 Unit Method**
+
+**Question:**
+
+- Pipe A fills a tank in 10 hours.
+- Pipe B fills it in 20 hours.
+- Find the time taken together.
+
+\\[ LCM(10,20)=20\text{ units (TC)} \\]
+
+\\[ A=\frac{20}{10}=2\text{ units/hr} \\]
+
+\\[ B=\frac{20}{20}=1\text{ unit/hr} \\]
+
+\\[ A+B=3\text{ units/hr} \\]
+
+\\[ Time=\frac{20}{3}\text{ hours} \\]
+
+### **1.3 Inlet & Outlet Together**
+
+**Question:**
+
+- A fills a tank in 10 hours.
+- B empties it in 40 hours.
+
+\\[ TC=LCM(10,40)=40\text{ units} \\]
+
+\\[ A=+4\text{ units/hr} \\]
+
+\\[ B=-1\text{ unit/hr} \\]
+
+\\[ Net\ Rate=4-1=3\text{ units/hr} \\]
+
+\\[ Time=\frac{40}{3}\text{ hours} \\]
+
+### **1.4 Leak in the Tank**
+
+**Question:**
+
+- A pipe fills a tank in 12 hours.
+- Due to a leak, it fills in 15 hours.
+- Find the time to empty the full tank.
+
+\\[ TC=LCM(12,15)=60\text{ units} \\]
+
+\\[ Filling\ Rate=\frac{60}{12}=5 \\]
+
+\\[ Net\ Rate=\frac{60}{15}=4 \\]
+
+\\[ Leak\ Rate=5-4=1\text{ unit/hr} \\]
+
+\\[ Emptying\ Time=\frac{60}{1}=60\text{ hours} \\]
+
+### **1.5 Alternate Opening of Pipes**
+
+**Question:**
+
+- A fills in 10 hours.
+- B empties in 20 hours.
+- Both are opened alternately, starting with A.
+
+\\[ TC=LCM(10,20)=20\text{ units} \\]
+
+\\[ A=+2\text{ units/hr} \\]
+
+\\[ B=-1\text{ unit/hr} \\]
+
+In 2 hours:
+
+\\[ 2-1=+1\text{ unit} \\]
+
+Therefore:
+
+\\[ 20\text{ units}=40\text{ cycles} \\]
+
+\\[ Time=40\times2=80\text{ hours} \\]
+
+### **1.6 Two Pipes Filling, One Emptying**
+
+**Question:**
+
+- A fills in 10 hours.
+- B fills in 15 hours.
+- C empties in 30 hours.
+
+\\[ TC=LCM(10,15,30)=30\text{ units} \\]
+
+\\[ A=+3,\quad B=+2,\quad C=-1 \\]
+
+\\[ Net\ Rate=3+2-1=4\text{ units/hr} \\]
+
+\\[ Time=\frac{30}{4}=7.5\text{ hours} \\]
+
+### **1.7 Partial Filling & Emptying**
+
+**Question:**
+
+- Tank fills in 8 hours.
+- It empties in 12 hours when full.
+- Pipe is opened when tank is half full.
+
+\\[ TC=LCM(8,12)=24\text{ units} \\]
+
+\\[ Half\ Tank=12\text{ units} \\]
+
+\\[ Emptying\ Rate=\frac{24}{12}=2\text{ units/hr} \\]
+
+\\[ Time=\frac{12}{2}=6\text{ hours} \\]
+
+### **1.8 Fractional Part Problems**
+
+**Question:**
+
+- A pipe fills \\(1/3\\) of a tank per hour.
+- Another empties \\(1/6\\) of a tank per hour.
+
+\\[ Net\ Rate=\frac13-\frac16 \\]
+
+\\[ =\frac26-\frac16=\frac16 \\]
+
+\\[ Time=6\text{ hours} \\]
+
+### **1.9 Shortcut Rules**
+
+- If filling time is greater than emptying time → Tank fills.
+- If emptying rate is greater than filling rate → Tank never fills.
+- Always take LCM as Total Capacity.
+- Negative sign represents an emptying pipe.
+
+### **1.10 Common Mistakes**
+
+- Forgetting the negative sign.
+- Mixing time and rate.
+- Not using LCM.
+- Wrong unit conversion.
+
+## **2. Number System**
+
+### **2.1 Types of Numbers**
+
+| Type                 | Definition / Examples            |
+| -------------------- | -------------------------------- |
+| Natural Numbers (N)  | 1, 2, 3, ...                     |
+| Whole Numbers (W)    | 0, 1, 2, 3, ...                  |
+| Integers (Z)         | ..., −3, −2, −1, 0, 1, 2, 3, ... |
+| Rational Numbers (Q) | \\(p/q,\ q\neq0\\)               |
+| Irrational Numbers   | \\(\sqrt2,\sqrt3,\pi\\)          |
+| Real Numbers (R)     | Rational + Irrational            |
+
+### **2.2 Even & Odd Numbers**
+
+\\[ Even=2n \\]
+
+\\[ Odd=2n+1 \\]
+
+Properties:
+
+- Even + Even = Even
+- Odd + Odd = Even
+- Even + Odd = Odd
+- Odd × Odd = Odd
+- Even × Any = Even
+
+### **2.3 Prime & Composite Numbers**
+
+- Prime → Exactly 2 factors (1 and itself).
+- Composite → More than 2 factors.
+- Smallest prime = 2.
+- Only even prime = 2.
+
+### **2.4 Factors & Multiples**
+
+- Factor → Divides exactly.
+- Multiple → Product of a number.
+
+If:
+
+\\[ n=p^aq^br^c \\]
+
+Total number of factors:
+
+\\[ (a+1)(b+1)(c+1) \\]
+
+### **2.5 HCF & LCM**
+
+- HCF → Lowest power of common primes.
+- LCM → Highest power of all primes.
+
+\\[ HCF\times LCM=Product\ of\ two\ numbers \\]
+
+**Example:**
+
+HCF = 12, LCM = 360.
+
+Numbers:
+
+\\[ 12x,\ 12y \\]
+
+\\[ 12x\times12y=12\times360 \\]
+
+\\[ xy=30 \\]
+
+### **2.6 Divisibility Rules**
+
+| Divisor | Rule                                                                 |
+| ------- | -------------------------------------------------------------------- |
+| 2       | Last digit even                                                      |
+| 3       | Sum of digits divisible by 3                                         |
+| 4       | Last two digits divisible by 4                                       |
+| 5       | Last digit 0 or 5                                                    |
+| 6       | Divisible by both 2 and 3                                            |
+| 8       | Last three digits divisible by 8                                     |
+| 9       | Sum of digits divisible by 9                                         |
+| 11      | Difference between sums of alternate-place digits is divisible by 11 |
+
+### **2.7 Remainder Theorem**
+
+If \\(n\\) divided by \\(d\\) gives remainder \\(r\\):
+
+\\[ n=dq+r \\]
+
+**Example:** Find the remainder when \\(7^{25}\\) is divided by 6.
+
+\\[ 7\equiv1\pmod6 \\]
+
+\\[ 7^{25}\equiv1^{25}\pmod6 \\]
+
+\\[ Remainder=1 \\]
+
+### **2.8 Cyclicity (Last Digit)**
+
+Last digits repeat in cycles of 4:
+
+| Number | Last-digit cycle |
+| ------ | ---------------- |
+| 2      | 2, 4, 8, 6       |
+| 3      | 3, 9, 7, 1       |
+| 7      | 7, 9, 3, 1       |
+
+**Example:** Find the last digit of \\(7^{101}\\).
+
+\\[ 101\bmod4=1 \\]
+
+\\[ Last\ digit=7^1=7 \\]
+
+### **2.9 Finding Number Using HCF & LCM**
+
+Question:
+
+Two numbers have HCF = 6. If one number = 30, find the other number.
+
+\\[ Other=\frac{6\times180}{30} \\]
+
+\\[ =6\times6=36 \\]
+
+### **2.10 Fractions**
+
+- Proper fraction: Numerator less than denominator.
+- Improper fraction: Numerator greater than or equal to denominator.
+- Convert mixed fractions into improper fractions.
+
+\\[ a\frac bc=\frac{ac+b}{c} \\]
+
+### **2.11 Decimal to Fraction**
+
+Let:
+
+\\[ x=0.333... \\]
+
+\\[ 10x=3.333... \\]
+
+\\[ 9x=3 \\]
+
+\\[ x=\frac39=\frac13 \\]
+
+### **2.12 Surds**
+
+\\[ \sqrt a\times\sqrt b=\sqrt{ab} \\]
+
+\\[ \frac{\sqrt a}{\sqrt b}=\sqrt{\frac ab} \\]
+
+Example:
+
+\\[ \frac{\sqrt a}{\sqrt b}=\sqrt5 \\]
+
+### **2.13 Simplification Tricks**
+
+- BODMAS rule.
+- Always simplify fractions if needed.
+- Use prime factorization.
+- Cyclicity saves time.
+- Last digit saves time.
+
+**Important shortcuts:**
+
+- HCF × LCM trick.
+- Last digit and remainder checks.
+
+**Common mistakes:**
+
+- Ignoring signs of integers.
+- Wrong cyclic power.
+- Mixing HCF and LCM rules.
+- Wrong conversion in divisibility.
+
+## **3. Types of Numbers – Additional Reference Chart**
+
+- Natural numbers: 1, 2, 3, 4, 5, ...
+- Even numbers: 2, 4, 6, 8, 10, ...
+- Odd numbers: 1, 3, 5, 7, 9, ...
+- Integer numbers: −3, −2, −1, 0, 1, 2, 3, ...
+- Whole numbers: 0, 1, 2, 3, 4, ...
+- Composite numbers: 4, 6, 8, 9, ...
+- Prime numbers: 2, 3, 5, 7, 11, ...
+- Co-prime numbers: (5, 7), (2, 3).
+- Rational numbers: \\(\sqrt4,\ 7/5,\ 2/3,\ 3\\).
+- Irrational numbers: \\(\sqrt5,\sqrt7,\sqrt{11},\sqrt{13},\pi\\).
+- Real numbers: \\(\sqrt4,\ 11\frac47\\).
+- Surreal numbers (as labelled in the image): \\(\sqrt{-6},\sqrt{-5},\sqrt{-29}\\).
+
+Important facts:
+
+- Smallest prime number = 2.
+- Smallest even prime number = 2.
+- Smallest composite number = 4.
+- Smallest whole number = 0.
+- Smallest natural number = 1.
+- \\(\pi\\) is irrational.
+
+\\[ \pi\approx\frac{22}{7}\approx3.14159 \\]
+
+## **4. Simple Interest & Compound Interest**
+
+### **4.1 Basic Terms**
+
+| Symbol | Meaning                        |
+| ------ | ------------------------------ |
+| P      | Principal                      |
+| R      | Rate of Interest (% per annum) |
+| T      | Time (years)                   |
+| SI     | Simple Interest                |
+| CI     | Compound Interest              |
+| A      | Amount                         |
+
+### **4.2 Simple Interest (SI)**
+
+\\[ SI=\frac{P\times R\times T}{100} \\]
+
+\\[ Amount=P+SI \\]
+
+**Example:**
+
+P = ₹1,000, R = 10%, T = 2 years.
+
+\\[ SI=\frac{1000\times10\times2}{100}=200 \\]
+
+\\[ Amount=1000+200=1200 \\]
+
+### **4.3 Shortcut Method (SI)**
+
+- Interest for 1 year = R% of P.
+- Interest for T years = T × (R% of P).
+
+### **4.4 When Amount Is Given at Different Times (SI)**
+
+**Example:**
+
+- Amount after 3 years = ₹900.
+- Amount after 6 years = ₹1,200.
+- Find P and R.
+
+Extra interest for 3 years:
+
+\\[ 1200-900=300 \\]
+
+One-year interest:
+
+\\[ \frac{300}{3}=100 \\]
+
+Principal:
+
+\\[ P=900-300=600 \\]
+
+Rate:
+
+\\[ R=\frac{100}{600}\times100 \\]
+
+\\[ R=\frac{100}{6}=16\frac23\\% \\]
+
+### **4.5 Time for Money to Double (SI)**
+
+\\[ T=\frac{100}{R} \\]
+
+### **4.6 Compound Interest (CI)**
+
+Yearly formula:
+
+\\[ A=P\left(1+\frac R{100}\right)^T \\]
+
+\\[ CI=A-P \\]
+
+**Example:**
+
+P = 1000, R = 10%, T = 2.
+
+\\[ A=1000\left(1+\frac{10}{100}\right)^2 \\]
+
+\\[ =1000(1.1)^2 \\]
+
+\\[ =1000\times1.21=1210 \\]
+
+\\[ CI=1210-1000=210 \\]
+
+### **4.7 Half-Yearly / Quarterly Compounding**
+
+**Half-yearly:**
+
+\\[ Rate=\frac R2 \\]
+
+\\[ Time=2T \\]
+
+\\[ A=P\left(1+\frac R{200}\right)^{2T} \\]
+
+**Quarterly:**
+
+\\[ Rate=\frac R4 \\]
+
+\\[ Time=4T \\]
+
+\\[ A=P\left(1+\frac R{400}\right)^{4T} \\]
+
+### **4.8 Difference Between CI & SI**
+
+For 2 years:
+
+\\[ CI-SI=P\left(\frac R{100}\right)^2 \\]
+
+**Example:**
+
+Difference = 25, R = 10%.
+
+\\[ P=\frac{Difference\times100^2}{R^2} \\]
+
+\\[ P=\frac{25\times100\times100}{10\times10} \\]
+
+\\[ P=2500 \\]
+
+### **4.9 When Money Becomes Multiple Times (CI)**
+
+If money doubles:
+
+\\[ 2P=P\left(1+\frac R{100}\right)^T \\]
+
+If money becomes 8 times:
+
+\\[ 8=2^3 \\]
+
+\\[ T=3\times Doubling\ Time \\]
+
+### **4.10 Comparison: SI vs CI**
+
+- CI > SI (except when T = 1 year).
+- Difference increases with time.
+- CI grows exponentially.
+
+### **4.11 Important Shortcuts**
+
+- SI → Linear growth.
+- CI → Exponential growth.
+- Use difference formula for 2-year questions.
+- Convert months into years carefully.
+
+## **5. Probability**
+
+### **5.1 Basic Definition**
+
+Probability of an event E:
+
+\\[ P(E)=\frac{Number\ of\ favourable\ outcomes} {Total\ number\ of\ outcomes} \\]
+
+### **5.2 Sample Space**
+
+Sample space (S) → Set of all possible outcomes.
+
+**Tossing a coin:**
+
+\\[ S=\\{H,T\\} \\]
+
+**Rolling a die:**
+
+\\[ S=\\{1,2,3,4,5,6\\} \\]
+
+### **5.3 Range of Probability**
+
+\\[ 0\leq P(E)\leq1 \\]
+
+- P(E) = 0 → Impossible event.
+- P(E) = 1 → Certain event.
+
+### **5.4 Complementary Events**
+
+If E is an event:
+
+\\[ P(E')=1-P(E) \\]
+
+**Example:** Probability of NOT getting a head:
+
+\\[ P(Not\ H)=1-P(H) \\]
+
+### **5.5 Addition Theorem**
+
+For any two events A and B:
+
+\\[ P(A\cup B)=P(A)+P(B)-P(A\cap B) \\]
+
+**Mutually Exclusive Events:**
+
+If:
+
+\\[ A\cap B=\varnothing \\]
+
+Then:
+
+\\[ P(A\cup B)=P(A)+P(B) \\]
+
+### **5.6 Independent Events**
+
+Two events A and B are independent if:
+
+\\[ P(A\cap B)=P(A)\times P(B) \\]
+
+**Example:** Tossing two coins:
+
+\\[ P(HH)=\frac12\times\frac12=\frac14 \\]
+
+### **5.7 Conditional Probability**
+
+\\[ P(A|B)=\frac{P(A\cap B)}{P(B)} \\]
+
+Meaning: Probability of A given that B has occurred.
+
+### **5.8 Bayes' Theorem**
+
+If \\(A_1,A_2,\ldots,A_n\\) are mutually exclusive events and B is an event:
+
+\\[ P(A_i|B)= \frac{P(A_i)P(B|A_i)} {\sum P(A_j)P(B|A_j)} \\]
+
+Shortcut:
+
+\- Always draw a tree diagram.
+
+### **5.9 Probability in Cards**
+
+Total cards = 52.
+
+| Suit     | Number of cards |
+| -------- | --------------- |
+| Hearts   | 13              |
+| Diamonds | 13              |
+| Spades   | 13              |
+| Clubs    | 13              |
+
+- Face cards = 12.
+- Kings = 4.
+- Queens = 4.
+- Aces = 4.
+
+**Probability of a king:**
+
+\\[ P(K)=\frac4{52}=\frac1{13} \\]
+
+### **5.10 Probability in Dice**
+
+- 1 die → 6 outcomes.
+- 2 dice → 36 outcomes.
+
+**Example:** Sum = 7.
+
+Favourable outcomes = 6.
+
+\\[ P=\frac6{36}=\frac16 \\]
+
+### **5.11 Probability in Coins**
+
+- 1 coin → 2 outcomes.
+- 2 coins → 4 outcomes.
+- 3 coins → 8 outcomes.
+
+**Example:** Exactly 2 heads in 3 tosses.
+
+\\[ P=\frac38 \\]
+
+### **5.12 At Least / At Most Concept**
+
+\\[ At\ least\ one=1-P(None) \\]
+
+**Example:** At least one head in 2 tosses.
+
+\\[ P(\geq1\ head)=1-P(TT) \\]
+
+\\[ =1-\frac14=\frac34 \\]
+
+### **5.13 Important Shortcuts**
+
+- Use complement for "at least".
+- Independent events → Multiply.
+- Mutually exclusive events → Add.
+- Always write sample space.
+
+### **5.14 Common Mistakes**
+
+- Forgetting total outcomes.
+- Confusing independent and exclusive events.
+- Not subtracting the intersection.
+
+## **6. Square Numbers (1 to 100)**
+
+| Number | Square | Number | Square | Number | Square | Number | Square |
+| ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| 1      | 1      | 26     | 676    | 51     | 2601   | 76     | 5776   |
+| 2      | 4      | 27     | 729    | 52     | 2704   | 77     | 5929   |
+| 3      | 9      | 28     | 784    | 53     | 2809   | 78     | 6084   |
+| 4      | 16     | 29     | 841    | 54     | 2916   | 79     | 6241   |
+| 5      | 25     | 30     | 900    | 55     | 3025   | 80     | 6400   |
+| 6      | 36     | 31     | 961    | 56     | 3136   | 81     | 6561   |
+| 7      | 49     | 32     | 1024   | 57     | 3249   | 82     | 6724   |
+| 8      | 64     | 33     | 1089   | 58     | 3364   | 83     | 6889   |
+| 9      | 81     | 34     | 1156   | 59     | 3481   | 84     | 7056   |
+| 10     | 100    | 35     | 1225   | 60     | 3600   | 85     | 7225   |
+| 11     | 121    | 36     | 1296   | 61     | 3721   | 86     | 7396   |
+| 12     | 144    | 37     | 1369   | 62     | 3844   | 87     | 7569   |
+| 13     | 169    | 38     | 1444   | 63     | 3969   | 88     | 7744   |
+| 14     | 196    | 39     | 1521   | 64     | 4096   | 89     | 7921   |
+| 15     | 225    | 40     | 1600   | 65     | 4225   | 90     | 8100   |
+| 16     | 256    | 41     | 1681   | 66     | 4356   | 91     | 8281   |
+| 17     | 289    | 42     | 1764   | 67     | 4489   | 92     | 8464   |
+| 18     | 324    | 43     | 1849   | 68     | 4624   | 93     | 8649   |
+| 19     | 361    | 44     | 1936   | 69     | 4761   | 94     | 8836   |
+| 20     | 400    | 45     | 2025   | 70     | 4900   | 95     | 9025   |
+| 21     | 441    | 46     | 2116   | 71     | 5041   | 96     | 9216   |
+| 22     | 484    | 47     | 2209   | 72     | 5184   | 97     | 9409   |
+| 23     | 529    | 48     | 2304   | 73     | 5329   | 98     | 9604   |
+| 24     | 576    | 49     | 2401   | 74     | 5476   | 99     | 9801   |
+| 25     | 625    | 50     | 2500   | 75     | 5625   | 100    | 10000  |
+
+## **7. Ratio & Proportion**
+
+### **7.1 Basic Definitions**
+
+Ratio = Comparison of two quantities of the same kind.
+
+\\[ a:b=\frac ab \\]
+
+Proportion:
+
+\\[ a:b::c:d \\]
+
+\\[ \frac ab=\frac cd \\]
+
+\\[ ad=bc \\]
+
+### **7.2 Properties of Ratio**
+
+\\[ a:b=ka:kb \\]
+
+\\[ a:b=\frac ak:\frac bk \\]
+
+\\[ a:b=b:a\quad (Inverse) \\]
+
+### **7.3 Continued Ratio**
+
+If:
+
+\\[ a:b=m:n \\]
+
+\\[ b:c=p:q \\]
+
+Then:
+
+\\[ a:b:c=mp:np:nq \\]
+
+### **7.4 Compound Ratio**
+
+\\[ (a:b)\times(c:d)=ac:bd \\]
+
+### **7.5 Dividing a Quantity in a Given Ratio**
+
+Sum = S, ratio = a:b.
+
+First part:
+
+\\[ S\times\frac a{a+b} \\]
+
+Second part:
+
+\\[ S\times\frac b{a+b} \\]
+
+**Example:** Divide 300 in the ratio 2:3.
+
+\\[ Total\ Parts=2+3=5 \\]
+
+\\[ 1\ part=\frac{300}{5}=60 \\]
+
+\\[ First=2\times60=120 \\]
+
+\\[ Second=3\times60=180 \\]
+
+### **7.6 When Difference Is Given**
+
+**Example:**
+
+\\[ a:b=3:5 \\]
+
+Difference = 20.
+
+Let:
+
+\\[ a=3x,\quad b=5x \\]
+
+\\[ 5x-3x=20 \\]
+
+\\[ 2x=20 \\]
+
+\\[ x=10 \\]
+
+\\[ a=30,\quad b=50 \\]
+
+### **7.7 Multiple Ratios**
+
+Given:
+
+\\[ a:b=2:3 \\]
+
+\\[ b:c=4:5 \\]
+
+\\[ LCM(3,4)=12 \\]
+
+\\[ a:b=(2\times4):(3\times4)=8:12 \\]
+
+\\[ b:c=(4\times3):(5\times3)=12:15 \\]
+
+Therefore:
+
+\\[ a:b:c=8:12:15 \\]
+
+### **7.8 When Sum Is Given (3 Terms)**
+
+Given:
+
+\\[ a:b:c=3:4:5 \\]
+
+Sum = 240.
+
+\\[ Total\ Parts=3+4+5=12 \\]
+
+\\[ 1\ part=\frac{240}{12}=20 \\]
+
+\\[ a=3\times20=60 \\]
+
+\\[ b=4\times20=80 \\]
+
+\\[ c=5\times20=100 \\]
+
+### **7.9 Comparison Type**
+
+Given:
+
+\\[ a:b=3:2 \\]
+
+Find:
+
+\\[ (4a+5b):(5a-2b) \\]
+
+Substitute a = 3, b = 2.
+
+\\[ (4\times3+5\times2):(5\times3-2\times2) \\]
+
+\\[ =(12+10):(15-4) \\]
+
+\\[ =22:11=2:1 \\]
+
+### **7.10 Proportional Division**
+
+If:
+
+\\[ x:y=5:7 \\]
+
+And:
+
+\\[ x+y=144 \\]
+
+\\[ Total\ Parts=5+7=12 \\]
+
+\\[ 1\ part=\frac{144}{12}=12 \\]
+
+\\[ x=5\times12=60 \\]
+
+\\[ y=7\times12=84 \\]
+
+### **7.11 Important Identities**
+
+If:
+
+\\[ a:b=m:n \\]
+
+Then:
+
+\\[ (a+b):(a-b)=(m+n):(m-n) \\]
+
+\\[ (a^2-b^2):(ab)=(m^2-n^2):(mn) \\]
+
+### **7.12 Mixed Power Ratios**
+
+Given:
+
+\\[ a:b=2:3 \\]
+
+Find:
+
+\\[ a^2:b^2=2^2:3^2=4:9 \\]
+
+Find:
+
+\\[ \sqrt a:\sqrt b=\sqrt2:\sqrt3 \\]
+
+### **7.13 Variation**
+
+**Direct Variation:**
+
+\\[ x\propto y \\]
+
+\\[ x=ky \\]
+
+**Inverse Variation:**
+
+\\[ x\propto\frac1y \\]
+
+\\[ xy=k \\]
+
+### **7.14 Important Shortcuts**
+
+- Always convert to same units.
+- Use substitution for complex expressions.
+- If powers differ → Cannot compare directly.
+- LCM trick saves time in chain ratios.
+
+### **7.15 Common Mistakes**
+
+- Ignoring units.
+- Wrong LCM in chain ratio.
+- Mixing sum and difference logic.
+- Wrong unit conversion in divisibility.
+
+## **8. Percentage Cheatsheet**
+
+### **Fraction-to-Percentage Conversion**
+
+| Fraction | Percentage | Fraction | Percentage |
+| -------- | ---------- | -------- | ---------- |
+| 1/3      | 33.33%     | 5/11     | 45.45%     |
+| 2/3      | 66.66%     | 6/11     | 54.54%     |
+| 1/4      | 25%        | 7/11     | 63.63%     |
+| 2/4      | 50%        | 8/11     | 72.72%     |
+| 3/4      | 75%        | 9/11     | 81.81%     |
+| 1/5      | 20%        | 10/11    | 90.90%     |
+| 2/5      | 40%        | 1/12     | 8.33%      |
+| 3/5      | 60%        | 1/13     | 7.69%      |
+| 4/5      | 80%        | 1/14     | 7.14%      |
+| 1/6      | 16.66%     | 1/15     | 6.66%      |
+| 2/6      | 33.33%     | 1/16     | 6.25%      |
+| 3/6      | 50%        | 1/24     | 4.16%      |
+| 4/6      | 66.66%     | 1/40     | 2.50%      |
+| 5/6      | 83.33%     |          |            |
+| 1/7      | 14.28%     |          |            |
+| 2/7      | 28.56%     |          |            |
+| 3/7      | 42.84%     |          |            |
+| 4/7      | 57.14%     |          |            |
+| 5/7      | 71.42%     |          |            |
+| 6/7      | 85.71%     |          |            |
+| 1/8      | 12.5%      |          |            |
+| 2/8      | 25%        |          |            |
+| 3/8      | 37.50%     |          |            |
+| 4/8      | 50%        |          |            |
+| 5/8      | 62.50%     |          |            |
+| 6/8      | 75%        |          |            |
+| 1/9      | 11.11%     |          |            |
+| 2/9      | 22.22%     |          |            |
+| 3/9      | 33.33%     |          |            |
+| 4/9      | 44.44%     |          |            |
+| 5/9      | 55.55%     |          |            |
+| 6/9      | 66.66%     |          |            |
+| 7/9      | 77.77%     |          |            |
+| 8/9      | 88.88%     |          |            |
+| 1/11     | 9.09%      |          |            |
+| 2/11     | 18.18%     |          |            |
+| 3/11     | 27.27%     |          |            |
+| 4/11     | 36.36%     |          |            |
+
+## **9. Profit & Loss**
+
+### **9.1 Basic Terms**
+
+| Symbol | Meaning       |
+| ------ | ------------- |
+| CP     | Cost Price    |
+| SP     | Selling Price |
+| MP     | Marked Price  |
+
+\\[ Profit=SP-CP \\]
+
+\\[ Loss=CP-SP \\]
+
+### **9.2 Profit & Loss Percentage**
+
+\\[ Profit\\%=\frac{Profit}{CP}\times100 \\]
+
+\\[ Loss\\%=\frac{Loss}{CP}\times100 \\]
+
+Selling price with profit:
+
+\\[ SP=CP\left(1+\frac P{100}\right) \\]
+
+Selling price with loss:
+
+\\[ SP=CP\left(1-\frac L{100}\right) \\]
+
+### **9.3 When SP & Profit % Are Given**
+
+Question:
+
+Profit = 20%, SP = 600.
+
+\\[ CP=600\times\frac{100}{120} \\]
+
+\\[ CP=500 \\]
+
+### **9.4 When CP & Loss % Are Given**
+
+Question:
+
+Loss = 25%, CP = 800.
+
+\\[ SP=800\times\frac{75}{100} \\]
+
+\\[ SP=600 \\]
+
+### **9.5 Marked Price & Discount**
+
+\\[ Discount=MP-SP \\]
+
+\\[ Discount\\%=\frac{Discount}{MP}\times100 \\]
+
+\\[ SP=MP\left(1-\frac d{100}\right) \\]
+
+### **9.6 Successive Discounts**
+
+\\[ Net\ Discount\\%=a+b-\frac{ab}{100} \\]
+
+**Example:** Discounts of 20% and 10%.
+
+\\[ 20+10-\frac{20\times10}{100} \\]
+
+\\[ =30-2=28\\% \\]
+
+### **9.7 Profit with Discount**
+
+Question:
+
+- MP = 1000.
+- Discount = 20%.
+- Profit = 25%.
+- Find CP.
+
+\\[ SP=1000\times0.8=800 \\]
+
+\\[ CP=800\times\frac{100}{125} \\]
+
+\\[ CP=640 \\]
+
+### **9.8 False Weight Problem**
+
+If a trader uses less weight:
+
+\\[ Profit\\%= \frac{Weight\ Difference}{Actual\ Weight}\times100 \\]
+
+Question: Uses 900 g instead of 1 kg.
+
+\\[ Profit=\frac{100}{900}\times100 \\]
+
+\\[ =11\frac19\\% \\]
+
+### **9.9 Gain & Loss on Same Item**
+
+Gain 10% on one item and loss 10% on another.
+
+Net result: Loss.
+
+\\[ Net\ Loss\\%=\frac{a^2}{(100+a)^2}\times100 \\]
+
+For 10%:
+
+\\[ Net\ Loss\\%=\frac{10^2}{110^2}\times100 \\]
+
+\\[ =0.83\\%\ Loss \\]
+
+### **9.10 Equal Selling Price Case**
+
+Two articles sold at ₹100 each.
+
+- Gain 20% on one.
+- Loss 20% on the other.
+
+\\[ Net\ Loss\\%=\frac{a^2}{100} \\]
+
+\\[ =\frac{20^2}{100} \\]
+
+\\[ =4\\%\ Loss \\]
+
+### **9.11 Buy x Get y Free**
+
+\\[ Effective\ Discount\\%=\frac{y}{x+y}\times100 \\]
+
+Example: Buy 2 get 1 free.
+
+\\[ Discount=\frac1{2+1}\times100 \\]
+
+\\[ =33\frac13\\% \\]
+
+### **9.12 Selling Above & Below CP**
+
+Question:
+
+Selling at 20% profit instead of 10%. Extra profit = ₹100. Find CP.
+
+\\[ Difference=20\\%-10\\%=10\\% \\]
+
+\\[ CP=100\times\frac{100}{10} \\]
+
+\\[ CP=1000 \\]
+
+### **9.13 Partnership Link**
+
+\\[ Profit\propto Investment\times Time \\]
+
+Ratio of profits:
+
+\\[ I_1T_1:I_2T_2 \\]
+
+## **10. Average Formulas**
+
+### **10.1 Basic Average**
+
+\\[ Average=\frac{Sum\ of\ all\ observations} {Number\ of\ observations} \\]
+
+### **10.2 Average of First n Natural Numbers**
+
+\\[ Average=\frac{n+1}{2} \\]
+
+### **10.3 Average of Natural Numbers up to n**
+
+\\[ Average=\frac{n+1}{2} \\]
+
+### **10.4 Average of First n Even Natural Numbers**
+
+\\[ Average=\frac{n}{2}\times2=n+1 \\]
+
+### **10.5 Average of First n Odd Natural Numbers**
+
+The image displays:
+
+\\[ Average=\frac{n+2}{2} \\]
+
+Source formula needs correction
+
+### **10.6 Average of First n Odd Numbers**
+
+\\[ Average=n \\]
+
+### **10.7 Average of First n Even Numbers**
+
+\\[ Average=n+1 \\]
+
+### **10.8 Average of Squares of First n Natural Numbers**
+
+\\[ Average= \frac{(n+1)(2n+1)}6 \\]
+
+### **10.9 Average of Cubes of First n Natural Numbers**
+
+\\[ Average=\frac{n(n+1)^2}{4} \\]
+
+### **10.10 Even Number of Observations**
+
+\\[ Average= \frac{First\ Middle\ Term+Last\ Middle\ Term}{2} \\]
+
+### **10.11 Change in Value of a Quantity**
+
+\\[ Change= (New\ Average\times New\ Number\ of\ Observations) \\]
+
+\\[ -(Old\ Average\times Old\ Number\ of\ Observations) \\]
+
+### **10.12 New Average**
+
+\\[ New\ Average= \frac{New\ Total\ Sum}{New\ Number\ of\ Observations} \\]
+
+## **11. Time & Work**
+
+### **11.1 Basic Formula**
+
+\\[ Work(W)=Rate\times Time \\]
+
+\\[ Rate=\frac{Work}{Time} \\]
+
+Work = Constant (for the same question).
+
+### **11.2 LCM Method**
+
+**Question:**
+
+- A can complete work in 10 days.
+- B can complete work in 20 days.
+- Find time taken by A + B.
+
+\\[ LCM(10,20)=20\text{ units (TW)} \\]
+
+A's one-day work:
+
+\\[ A=\frac{20}{10}=2\text{ units/day} \\]
+
+B's one-day work:
+
+\\[ B=\frac{20}{20}=1\text{ unit/day} \\]
+
+\\[ A+B=3\text{ units/day} \\]
+
+\\[ Time=\frac{20}{3}\text{ days} \\]
+
+### **11.3 Three Person Concept**
+
+**Question:**
+
+- A = 15 days.
+- B = 20 days.
+- A + B + C = 8 days.
+- Find C alone.
+
+\\[ LCM(15,20,8)=120\text{ units (TW)} \\]
+
+\\[ A=\frac{120}{15}=8\text{ units/day} \\]
+
+\\[ B=\frac{120}{20}=6\text{ units/day} \\]
+
+\\[ A+B+C=\frac{120}{8}=15\text{ units/day} \\]
+
+\\[ C=15-(8+6)=1\text{ unit/day} \\]
+
+\\[ Time=\frac{120}{1}=120\text{ days} \\]
+
+### **11.4 Leaving Midway**
+
+**Question:**
+
+- A = 10 days.
+- B = 20 days.
+- They work for 4 days, then B leaves.
+- Find remaining time for A.
+
+\\[ LCM(10,20)=20\text{ units} \\]
+
+\\[ A=\frac{20}{10}=2\text{ units/day} \\]
+
+\\[ B=\frac{20}{20}=1\text{ unit/day} \\]
+
+Work in 4 days:
+
+\\[ (2+1)\times4=12\text{ units} \\]
+
+Remaining work:
+
+\\[ 20-12=8\text{ units} \\]
+
+A alone:
+
+\\[ Time=\frac82=4\text{ days} \\]
+
+### **11.5 Man × Day = Work**
+
+\\[ Men\times Days=Constant \\]
+
+\\[ M_1D_1=M_2D_2 \\]
+
+**Example:**
+
+25 men → 12 days.
+
+30 men → ? days.
+
+\\[ 25\times12=30\times x \\]
+
+\\[ x=\frac{25\times12}{30}=10\text{ days} \\]
+
+### **11.6 Men & Women Problems**
+
+**Question:**
+
+15 men + 20 women → 10 days.
+
+24 men + 32 women → ? days.
+
+Let:
+
+- 1 man = 2 units.
+- 1 woman = 1 unit.
+
+Team 1:
+
+\\[ 15\times2+20\times1=50\text{ units/day} \\]
+
+Team 2:
+
+\\[ 24\times2+32\times1=80\text{ units/day} \\]
+
+Total work:
+
+\\[ 50\times10=500\text{ units} \\]
+
+Days:
+
+\\[ \frac{500}{80}=6.25\text{ days} \\]
+
+### **11.7 MDH Concept (Man × Day × Hours)**
+
+\\[ Work=M\times D\times H \\]
+
+**Question:**
+
+A → 6 days, 5 hours/day.
+
+Total hours = 30.
+
+B → 15 days, 3 hours/day.
+
+Total hours = 45.
+
+\\[ LCM(30,45)=90\text{ units (TW)} \\]
+
+\\[ A=\frac{90}{30}=3\text{ units/hr} \\]
+
+\\[ B=\frac{90}{45}=2\text{ units/hr} \\]
+
+\\[ A+B=5\text{ units/hr} \\]
+
+\\[ Time=\frac{90}{5}=18\text{ hours} \\]
+
+### **11.8 Efficiency Concept**
+
+If A is 60% more efficient than B:
+
+\\[ A:B=160:100=8:5 \\]
+
+Time ratio:
+
+\\[ T_A:T_B=5:8 \\]
+
+### **11.9 Alternate Days**
+
+**Question:**
+
+- A = 20 days.
+- B = 30 days.
+- They work on alternate days, starting with A.
+
+\\[ LCM(20,30)=60\text{ units (TW)} \\]
+
+\\[ A=\frac{60}{20}=3\text{ units/day} \\]
+
+\\[ B=\frac{60}{30}=2\text{ units/day} \\]
+
+First day A = 3 units.
+
+Second day B = 2 units.
+
+\\[ 2\ days\ work=5\ units \\]
+
+\\[ 60\div5=12\ cycles \\]
+
+\\[ Time=12\times2=24\ days \\]
+
+### **11.10 Strange Question (Cats & Rats)**
+
+Question:
+
+100 cats kill 100 rats in 100 days.
+
+How many days for 10 cats to kill 10 rats?
+
+Same ratio → Same time.
+
+\\[ Answer=100\ days \\]
+
+## **12. Additional Quantitative Aptitude Formulas (Notebook Page 2)**
+
+### **12.1 Percentages**
+
+\\[ Percentage=\frac{Part}{Whole}\times100 \\]
+
+Increase:
+
+\\[ New\ Value=A\left(1+\frac{x}{100}\right) \\]
+
+Decrease:
+
+\\[ New\ Value=A\left(1-\frac{x}{100}\right) \\]
+
+Successive percentage:
+
+\\[ x+y+\frac{xy}{100} \\]
+
+### **12.2 Ratio & Proportion**
+
+\\[ a:b=\frac ab \\]
+
+\\[ \frac ab=\frac cd \\]
+
+\\[ ad=bc \\]
+
+Divide x in ratio a:b:
+
+\\[ First=\frac a{a+b}\times x \\]
+
+\\[ Second=\frac b{a+b}\times x \\]
+
+### **12.3 Profit & Loss**
+
+\\[ Profit=SP-CP \\]
+
+\\[ Loss=CP-SP \\]
+
+\\[ Profit\\%=\frac{Profit}{CP}\times100 \\]
+
+\\[ Loss\\%=\frac{Loss}{CP}\times100 \\]
+
+\\[ SP=CP\left(1+\frac P{100}\right) \\]
+
+\\[ SP=CP\left(1-\frac L{100}\right) \\]
+
+### **12.4 Time & Work**
+
+If A can complete work in m days:
+
+\\[ A's\ Work\ per\ Day=\frac1m \\]
+
+For A + B:
+
+\\[ \frac1m+\frac1n \\]
+
+\\[ =\frac{m+n}{mn} \\]
+
+If A is k times faster than B:
+
+\\[ T_A:T_B=1:k \\]
+
+### **12.5 Time & Distance**
+
+\\[ Speed=\frac{Distance}{Time} \\]
+
+\\[ Distance=Speed\times Time \\]
+
+\\[ Time=\frac{Distance}{Speed} \\]
+
+Average speed (equal distances):
+
+\\[ Average\ Speed=\frac{2uv}{u+v} \\]
+
+### **12.6 Averages**
+
+\\[ Average=\frac{Sum\ of\ Values}{Number\ of\ Values} \\]
+
+New average:
+
+\\[ New\ Average= \frac{Old\ Sum+New\ Value}{n+1} \\]
+
+If one value is replaced:
+
+\\[ New\ Average= Old\ Average+\frac{New-Old}{n} \\]
+
+### **12.7 Simple & Compound Interest**
+
+\\[ SI=\frac{PRT}{100} \\]
+
+\\[ Amount(SI)=P\left(1+\frac{RT}{100}\right) \\]
+
+\\[ CI=P\left(1+\frac R{100}\right)^T-P \\]
+
+\\[ Amount(CI)=P\left(1+\frac R{100}\right)^T \\]
+
+### **12.8 Mixtures & Alligations**
+
+Mean price:
+
+\\[ Mean\ Price= \frac{C_1Q_1+C_2Q_2}{Q_1+Q_2} \\]
+
+Alligation rule:
+
+\\[ Ratio=(C_2-C):(C-C_1) \\]
+
+Where:
+
+- \\(C_1\\) = Lower price.
+- \\(C_2\\) = Higher price.
+- \\(C\\) = Mean price.
+
+### **12.9 Quick Formulas**
+
+Percentage to fraction:
+
+\\[ x\\%=\frac{x}{100} \\]
+
+Fraction to percentage:
+
+\\[ \frac pq\times100\\% \\]
+
+\\[ SP-CP=Profit/Loss \\]
+
+Average of n numbers:
+
+\\[ Average=\frac{Sum}{n} \\]
+
+Work (A+B):
+
+\\[ Time=\frac{mn}{m+n} \\]
+
+Distance (opposite directions):
+
+\\[ Distance=(u+v)\times t \\]
+
+## **13. Number System & Simplification – Additional Concepts (Notebook Page 3)**
+
+### **13.1 Number System**
+
+**LCM and HCF:**
+
+\\[ LCM\times HCF=Product\ of\ numbers \\]
+
+**Number of factors:**
+
+If:
+
+\\[ n=p^a\times q^b\times\cdots \\]
+
+Then:
+
+\\[ Number\ of\ Factors=(a+1)(b+1)\cdots \\]
+
+**Sum of factors** (for a prime-power number \\(p^a\\)):
+
+\\[ Sum\ of\ Factors=\frac{p^{a+1}-1}{p-1} \\]
+
+**Perfect Squares:**
+
+\\[ 1,4,9,16,25,\ldots \\]
+
+**Perfect Cubes:**
+
+\\[ 1,8,27,64,\ldots \\]
+
+### **13.2 Simplification**
+
+**BODMAS order:**
+
+- B → Brackets
+- O → Orders
+- D → Division
+- M → Multiplication
+- A → Addition
+- S → Subtraction
+
+**Algebraic identities:**
+
+\\[ (a+b)^2=a^2+b^2+2ab \\]
+
+\\[ (a-b)^2=a^2+b^2-2ab \\]
+
+\\[ a^2-b^2=(a+b)(a-b) \\]
+
+\\[ (a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca) \\]
+
+\\[ (a+b)^3=a^3+b^3+3ab(a+b) \\]
+
+\\[ (a-b)^3=a^3-b^3-3ab(a-b) \\]
+
+### **13.3 Divisibility Rules**
+
+| Number | Divisibility condition                                            |
+| ------ | ----------------------------------------------------------------- |
+| 2      | Last digit is even (0, 2, 4, 6, 8)                                |
+| 3      | Sum of digits divisible by 3                                      |
+| 4      | Last two digits divisible by 4                                    |
+| 5      | Last digit is 0 or 5                                              |
+| 6      | Divisible by both 2 and 3                                         |
+| 8      | Last three digits divisible by 8                                  |
+| 9      | Sum of digits divisible by 9                                      |
+| 11     | Difference of alternate-place digit sums is 0 or a multiple of 11 |
+
+### **13.4 Units Digit**
+
+| Power      | Units digit cycle            |
+| ---------- | ---------------------------- |
+| \\(2^n\\)  | 2, 4, 8, 6 (repeats every 4) |
+| \\(3^n\\)  | 3, 9, 7, 1 (repeats every 4) |
+| \\(4^n\\)  | 4, 6 (repeats every 2)       |
+| \\(5^n\\)  | 5 (always 5)                 |
+| \\(6^n\\)  | 6 (always 6)                 |
+| \\(7^n\\)  | 7, 9, 3, 1 (repeats every 4) |
+| \\(8^n\\)  | 8, 4, 2, 6 (repeats every 4) |
+| \\(9^n\\)  | 9, 1 (repeats every 2)       |
+| \\(10^n\\) | 0 (always 0)                 |
+
+### **13.5 Shortcuts**
+
+Percentage to fraction:
+
+\\[ x\\%=\frac{x}{100} \\]
+
+Fraction to percentage:
+
+\\[ \frac pq=\frac pq\times100\\% \\]
+
+Increase/decrease by x%:
+
+\\[ New\ Value=Old\ Value\left(1\pm\frac x{100}\right) \\]
+
+If two quantities are in ratio a:b, their fractions are:
+
+\\[ \frac a{a+b},\quad\frac b{a+b} \\]
+
+Compound growth/decay:
+
+\\[ Final=P\left(1\pm\frac r{100}\right)^n \\]
+
+### **13.6 Common Conversions**
+
+| Conversion | Value      |
+| ---------- | ---------- |
+| 1 km       | 1000 m     |
+| 1 m        | 100 cm     |
+| 1 hour     | 60 minutes |
+| 1 minute   | 60 seconds |
+| 1 day      | 24 hours   |
+| 1 year     | 365 days   |
+| Leap year  | 366 days   |
+
+## **14. Verbal Ability – Key Topics (Notebook Page 4)**
+
+### **14.1 Reading Comprehension**
+
+- Read the passage carefully.
+- Identify the main idea.
+- Focus on keywords and tone.
+- Eliminate clearly wrong options.
+
+Question types:
+
+- Main idea.
+- Inference.
+- Vocabulary.
+- True/False.
+- Author's view.
+
+### **14.2 Grammar**
+
+- Subject–Verb Agreement.
+- Tenses (Present, Past, Future).
+- Articles (a, an, the).
+- Prepositions (in, on, at, by, with).
+- Conjunctions (and, but, or, because).
+- Punctuation (., , ; : ? !).
+
+### **14.3 Error Correction**
+
+- Check grammatical, tense and subject–verb errors.
+- Look for extra or missing words.
+- Ensure correct use of articles and prepositions.
+
+### **14.4 Sentence Rearrangement**
+
+- Arrange the given sentences to form a logical and meaningful paragraph.
+- Look for connecting words (however, therefore, moreover, etc.).
+- Identify the starting and concluding sentences.
+
+### **14.5 Vocabulary**
+
+| Topic                 | Meaning                                  | Example                              |
+| --------------------- | ---------------------------------------- | ------------------------------------ |
+| Synonyms              | Words with similar meaning               | Brave → Courageous                   |
+| Antonyms              | Words with opposite meaning              | Ancient → Modern                     |
+| One Word Substitution | A single word for a group of words       | One who loves books → Bibliophile    |
+| Idioms & Phrases      | Fixed expressions with a special meaning | Break the ice → Start a conversation |
+
+### **14.6 Commonly Confused Words**
+
+| Word      | Meaning                | Example                               |
+| --------- | ---------------------- | ------------------------------------- |
+| Affect    | To influence           | The weather can affect your mood.     |
+| Effect    | Result                 | The effect was immediate.             |
+| Accept    | To receive             | I will accept the offer.              |
+| Except    | Other than             | Everyone was there except him.        |
+| Principle | Fundamental rule       | He followed the principle of honesty. |
+| Principal | Head of an institution | The principal addressed the students. |
+
+### **14.7 Quick Tips**
+
+- Improve reading speed with regular practice.
+- Learn common idioms, phrases and word pairs.
+- Revise basic grammar rules (tenses, articles, prepositions, etc.).
+- Practice error spotting and sentence rearrangement questions.
+- Build a vocabulary list of frequently asked words.
+
+## **15. Reasoning Ability & Programming / Coding (Notebook Page 5)**
+
+### **15.1 Logical Reasoning**
+
+- Blood Relations (family relations).
+- Direction & Distance.
+- Seating Arrangement (linear/circular).
+- Puzzles (arrangement/condition based).
+- Order & Ranking.
+
+### **15.2 Analytical Reasoning**
+
+- Syllogism (conclusions from statements).
+- Venn Diagrams (set representation).
+- Statement–Assumption.
+- Statement–Conclusion.
+- Cause & Effect.
+
+### **15.3 Non-Verbal Reasoning**
+
+- Series (figure, pattern, rotation).
+- Analogy (figure based).
+- Classification (odd one out).
+- Mirror & Water Images.
+- Paper Folding & Cutting.
+
+### **15.4 Data Sufficiency**
+
+- Check if the given data is enough to solve the question.
+- Use two statements (I) and (II).
+
+Find the correct option:
+
+1. Statement I alone sufficient.
+2. Statement II alone sufficient.
+3. Both I and II sufficient.
+4. Neither I nor II sufficient.
+
+### **15.5 Programming / Coding**
+
+**Key Topics:**
+
+- C / C++ / Java / Python basics.
+- Loops, Conditions & Functions.
+- Arrays & Strings.
+- Searching & Sorting (basic).
+- Simple Problem Solving (1–2 questions).
+
+**Common Question Types:**
+
+- Find output of the given code.
+- Fill in the blanks.
+- Error in the code.
+- Basic logic implementation.
+- Count, reverse, or check conditions (e.g. palindrome, prime, etc.).
+
+### **15.6 TCS NQT Preparation Tips**
+
+- Focus on speed and accuracy.
+- Practice previous year/sample questions.
+- Revise key formulas and shortcut tricks.
+- Improve logical thinking for reasoning questions.
+- Practice coding on a platform (e.g. HackerRank, LeetCode – Easy).
+- Take full-length mock tests regularly.
+
+## **16. TCS NQT – Final Revision (Notebook Page 6)**
+
+### **16.1 Section-wise Focus**
+
+- Numerical Ability – Practice formulas and shortcuts.
+- Verbal Ability – Improve reading and grammar.
+- Reasoning Ability – Solve different types of logical and analytical questions.
+- Programming – Revise basics and solve simple coding problems.
+
+### **16.2 Time Management**
+
+- Read the instructions carefully.
+- Allocate time section-wise.
+- Don't spend too much time on a single question.
+- Attempt the easy questions first.
+- Keep a few minutes for review.
+
+### **16.3 High Frequency Topics**
+
+| Section   | Important Topics                                                   |
+| --------- | ------------------------------------------------------------------ |
+| Numerical | Percentages, Ratio, Profit & Loss, Time & Work, Averages           |
+| Verbal    | Reading Comprehension, Grammar, Error Correction, Vocabulary       |
+| Reasoning | Blood Relations, Direction & Distance, Seating, Puzzles, Syllogism |
+| Coding    | Loops, Conditions, Arrays, Strings, Basic DSA                      |
+
+### **16.4 Key Reminders**
+
+- NQT is adaptive, so accuracy matters.
+- There may be negative marking (verify from the latest pattern).
+- Use rough work for calculations.
+- Keep the coding logic simple and correct.
+- Stay calm and focused throughout the test.
+
+### **16.5 Preparation Plan (Suggested)**
+
+| Day   | Task                                      |
+| ----- | ----------------------------------------- |
+| Day 1 | Revise all key formulas (Numerical).      |
+| Day 2 | Practice Verbal (RC + Grammar).           |
+| Day 3 | Solve Reasoning (Puzzles, Seating, etc.). |
+| Day 4 | Practice Coding (1–2 problems).           |
+| Day 5 | Take a full-length mock test.             |
+
+### **16.6 Useful Resources**
+
+- Previous year questions.
+- TCS NQT sample paper/mock tests.
+- Coding practice – HackerRank / LeetCode (Easy).
+- Revise short notes/formula sheet regularly.
+
+### **16.7 Final Tips**
+
+- Keep revising the important formulas and concepts.
+- Practice regularly to build speed and accuracy.
+- Strengthen weak areas with focused practice.
+- Take 1–2 mock tests before the actual exam.
+- Maintain a positive and confident mindset.
+
+## **17. TCS NQT – Key Formulas & Revision Summary (Notebook Page 7)**
+
+### **17.1 Quantitative Aptitude – Important Formulas**
+
+| Topic              | Formula                                  |
+| ------------------ | ---------------------------------------- |
+| Percentage         | \\(x\\%=\frac{x}{100}\\)                 |
+| New Value          | \\(Old\times(1+\frac{x}{100})\\)         |
+| Profit & Loss      | \\(Profit=SP-CP\\)                       |
+| Loss               | \\(Loss=CP-SP\\)                         |
+| Ratio & Proportion | \\(a:b=c:d\Rightarrow ad=bc\\)           |
+| Time & Work        | \\(A+B=\frac1m+\frac1n=\frac{m+n}{mn}\\) |
+| Time & Distance    | \\(Speed=\frac{Distance}{Time}\\)        |
+| Average Speed      | \\(\frac{2uv}{u+v}\\)                    |
+| Simple Interest    | \\(SI=\frac{PRT}{100}\\)                 |
+| Amount (SI)        | \\(P(1+\frac{RT}{100})\\)                |
+| Compound Interest  | \\(CI=P(1+\frac R{100})^T-P\\)           |
+| Amount (CI)        | \\(P(1+\frac R{100})^T\\)                |
+| Average            | \\(\frac{Sum}{No.\ of\ Values}\\)        |
+| Mixtures           | \\(\frac{C_1Q_1+C_2Q_2}{Q_1+Q_2}\\)      |
+
+### **17.2 Reasoning – Quick Points**
+
+- Blood Relation – Family tree approach.
+- Direction – Use a diagram.
+- Seating – Linear/circular arrangement.
+- Puzzles – Use tables/step-wise filling.
+- Syllogism – Venn diagram.
+- Statement – Assumption/Conclusion/Cause–Effect.
+- Data Sufficiency – Check (I) and (II) separately.
+
+### **17.3 Verbal Ability – Key Notes**
+
+- RC – Read for main idea, tone and author's view.
+- Grammar – Tenses, articles, prepositions.
+- Error Correction – Check subject–verb, tense and word usage.
+- Vocabulary – Synonyms, antonyms, idioms.
+- Sentence Rearrangement – Identify the starting and concluding sentence.
+
+### **17.4 Coding – Essential Points**
+
+- Know basics of C / C++ / Java / Python.
+- Focus on loops, conditions and functions.
+- Arrays and strings are frequently asked.
+- Practice simple problems (1–2 questions).
+- Focus on logic building and dry run.
+
+### **17.5 At a Glance – Section Summary**
+
+| Section              | No. of Questions | Duration | Focus Areas                                       |
+| -------------------- | ---------------- | -------- | ------------------------------------------------- |
+| Numerical Ability    | 20               | 40 min   | Percentages, Ratio, Average, Time & Work, etc.    |
+| Verbal Ability       | 20               | 40 min   | RC, Grammar, Vocabulary, Error Correction, etc.   |
+| Reasoning Ability    | 20               | 40 min   | Blood Relation, Seating, Puzzles, Syllogism, etc. |
+| Programming / Coding | 2                | 40 min   | Basic coding, Arrays, Strings, Logic              |
+
+## **18. TCS NQT Cheat Sheet – Overall Syllabus (Notebook Page 1)**
+
+### **18.1 What Is TCS NQT?**
+
+TCS National Qualifier Test (NQT) is an assessment conducted by TCS to hire freshers for various roles such as:
+
+- Software Engineer.
+- IT.
+- BPS.
+- Other roles.
+
+### **18.2 Test Pattern (As Shown in the Image)**
+
+| Section              | Number of Questions | Duration |
+| -------------------- | ------------------- | -------- |
+| Numerical Ability    | 20                  | 40 min   |
+| Verbal Ability       | 20                  | 40 min   |
+| Reasoning Ability    | 20                  | 40 min   |
+| Programming / Coding | 2                   | 40 min   |
+
+### **18.3 Syllabus Overview**
+
+**1. Numerical Ability**
+
+- Percentage, Ratio & Proportion.
+- Profit & Loss, Discount.
+- Time & Work, Time & Distance.
+- Averages, Mixtures.
+- Simple & Compound Interest.
+- Data Interpretation (DI).
+
+**2. Verbal Ability**
+
+- Reading Comprehension.
+- Grammar & Error Correction.
+- Sentence Rearrangement.
+- Vocabulary (Synonyms / Antonyms).
+- Fill in the Blanks.
+- Critical Reasoning.
+
+**3. Reasoning Ability**
+
+- Coding – Decoding.
+- Blood Relations.
+- Direction & Distance.
+- Seating Arrangement.
+- Syllogism.
+- Puzzles.
+- Logical Reasoning.
+
+**4. Programming / Coding**
+
+- Basics of C / C++ / Java / Python.
+- Loops, Arrays, Strings.
+- Functions & Recursion.
+- Basic DSA (Sorting, Searching).
+- Problem Solving (2 Coding Questions).
+
+### **18.4 Score & Shortlisting (General)**
+
+- NQT Score = 0–1000.
+- A score of 650+ is generally considered good.
+- Shortlisting may vary based on role, location and business requirements.
+
+# **19. Important Formula Verification & Corrections**
+
+A few formulas in the supplied images contain apparent mathematical or transcription errors. These are important to identify before memorising the material.
+
+| Topic                              | Formula shown in image                  | Correct formula                                       |
+| ---------------------------------- | --------------------------------------- | ----------------------------------------------------- |
+| Average of first n odd numbers     | \\((n+2)/2\\) in one section            | \\(n\\)                                               |
+| Average of first n even numbers    | \\(n/2\\) in one section                | \\(n+1\\)                                             |
+| Average of first n natural numbers | \\((n+1)/2\\)                           | Correct                                               |
+| Compound interest                  | \\(P(1+R/100)^T\\)                      | This is Amount; CI = Amount − P                       |
+| Surds                              | \\(\sqrt a/\sqrt b=\sqrt5\\) in example | The general identity is \\(\sqrt{a/b}\\)              |
+| Ratio: inverse                     | \\(a:b=b:a\\)                           | This is the inverse ratio, not an equality in general |
+| Pipe filling and emptying          | Filling rate − emptying rate            | Correct, provided rates use consistent units          |
+
+**Additional mathematical corrections:**
+
+1\. For the average of the first \\(n\\) odd natural numbers:
+
+\\[ 1,3,5,\ldots,(2n-1) \\]
+
+\\[ Average=\frac{n^2}{n}=n \\]
+
+2\. For the average of the first \\(n\\) even natural numbers:
+
+\\[ 2,4,6,\ldots,2n \\]
+
+\\[ Average=\frac{n(n+1)}n=n+1 \\]
+
+3\. For the number of factors, if:
+
+\\[ N=p^aq^br^c \\]
+
+Then:
+
+\\[ d(N)=(a+1)(b+1)(c+1) \\]
+
+4\. For two successive percentage changes, the general formula is:
+
+\\[ Net\ Change=x+y+\frac{xy}{100} \\]
+
+Use a negative sign for a decrease. For two successive discounts, the net discount is:
+
+\\[ a+b-\frac{ab}{100} \\]
+
+5\. The surreal-number examples in the supplied chart are not correct: negative square roots are imaginary numbers, not surreal numbers as ordinarily classified in this context.
+
+## **20. Consolidated Topic Inventory**
+
+Here is the complete topic inventory extracted from all 18 images, grouped for revision.
+
+## **Quantitative Aptitude**
+
+0 / 45 topics revised
+
+Reset
+
+**Arithmetic**
+
+Percentage
+
+Ratio & Proportion
+
+Profit & Loss
+
+Discount
+
+Simple Interest
+
+Compound Interest
+
+Average
+
+Mixtures & Alligations
+
+Time & Work
+
+Pipes & Cisterns
+
+Time & Distance
+
+Partnership
+
+Man–Day–Hour problems
+
+**Number System**
+
+Types of Numbers
+
+Even & Odd Numbers
+
+Prime & Composite Numbers
+
+Co-prime Numbers
+
+Factors & Multiples
+
+HCF & LCM
+
+Divisibility Rules
+
+Remainder Theorem
+
+Cyclicity / Units Digit
+
+Fractions
+
+Decimal to Fraction
+
+Surds
+
+Simplification
+
+BODMAS
+
+Squares (1–100)
+
+Perfect Squares & Cubes
+
+**Probability**
+
+Basic Probability
+
+Sample Space
+
+Range of Probability
+
+Complementary Events
+
+Addition Theorem
+
+Independent Events
+
+Conditional Probability
+
+Bayes' Theorem
+
+Cards
+
+Dice
+
+Coins
+
+At Least / At Most
+
+**Data & Calculations**
+
+Data Interpretation
+
+Average Formulas
+
+Percentage Conversions
+
+Common Unit Conversions
+
+**Verbal Ability**
+
+- Reading Comprehension
+- Grammar
+- Subject–Verb Agreement
+- Tenses
+- Articles
+- Prepositions
+- Conjunctions
+- Punctuation
+- Error Correction
+- Sentence Rearrangement
+- Synonyms & Antonyms
+- One Word Substitution
+- Idioms & Phrases
+- Commonly Confused Words
+- Critical Reasoning
+- Fill in the Blanks
+
+**Reasoning Ability**
+
+- Blood Relations
+- Direction & Distance
+- Seating Arrangement
+- Puzzles
+- Order & Ranking
+- Syllogism
+- Venn Diagrams
+- Statement–Assumption
+- Statement–Conclusion
+- Cause & Effect
+- Non-Verbal Series
+- Figure Analogy
+- Classification
+- Mirror & Water Images
+- Paper Folding & Cutting
+- Data Sufficiency
+- Coding–Decoding
+
+**Programming / Coding**
+
+- C / C++ / Java / Python Basics
+- Loops
+- Conditions
+- Functions
+- Recursion
+- Arrays
+- Strings
+- Searching
+- Sorting
+- Basic DSA
+- Palindrome
+- Prime Number
+- Counting
+- Reversing
+- Code Output Prediction
+- Fill in the Blanks
+- Error Detection
+
+**Extraction note:** The content above covers the 18 supplied images, including their examples, formulas, revision notes, and preparation guidance. The corrections section distinguishes mathematical verification from the original source material. The TCS exam pattern and score guidance have been transcribed as shown, not independently verified as the current official pattern.
