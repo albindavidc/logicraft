@@ -12,6 +12,7 @@ import {
   SignalHigh,
   SignalLow,
   SignalMedium,
+  Star,
   X,
 } from 'lucide-react';
 import { TOPICS } from '../data/topics';
@@ -33,6 +34,8 @@ const CATEGORY_ORDER: Category[] = [
 
 
 const DIFFICULTY_ORDER: Difficulty[] = ['Easy', 'Medium', 'Hard'];
+
+const IMPORTANT_TOPIC_IDS = ['t1', 't4', 't9', 't29_m', 't49_m'] as const;
 
 const CATEGORY_META: Record<
   Category,
@@ -213,6 +216,61 @@ export default function TopicsPage() {
   }, [topicStatsMap]);
 
   const normalizedQuery = query.trim().toLowerCase();
+
+  // High-priority Important Topics grouped strictly into their respective categories
+  const importantSections = useMemo(() => {
+    const idOrder = new Map<string, number>(IMPORTANT_TOPIC_IDS.map((id, i) => [id, i]));
+    const importantTopics = TOPICS.filter((t) => idOrder.has(t.id)).sort(
+      (a, b) => (idOrder.get(a.id) ?? 0) - (idOrder.get(b.id) ?? 0)
+    );
+
+    const visibleTopics = importantTopics.filter((t) => {
+      const counts = topicStatsMap.get(t.name);
+      const isPending = (counts?.total ?? 0) === 0;
+      if (selectedCategory !== 'All' && t.category !== selectedCategory) return false;
+      if (showPendingOnly && !isPending) return false;
+      if (selectedDifficulty !== 'All' && t.difficulty !== selectedDifficulty) return false;
+      if (normalizedQuery) {
+        const cleanName = stripTopicNumber(t.name).toLowerCase();
+        return (
+          cleanName.includes(normalizedQuery) ||
+          t.name.toLowerCase().includes(normalizedQuery) ||
+          t.difficulty.toLowerCase().includes(normalizedQuery) ||
+          t.category.toLowerCase().includes(normalizedQuery) ||
+          'important priority'.includes(normalizedQuery) ||
+          (isPending && 'pending missing no questions'.includes(normalizedQuery))
+        );
+      }
+      return true;
+    });
+
+    const groups = CATEGORY_ORDER.map((category) => {
+      const items = visibleTopics.filter((t) => t.category === category);
+      return {
+        category,
+        meta: CATEGORY_META[category],
+        items,
+      };
+    }).filter((g) => g.items.length > 0);
+
+    let doneCount = 0;
+    let pendingCount = 0;
+    for (const t of visibleTopics) {
+      const counts = topicStatsMap.get(t.name);
+      if (!counts || counts.total === 0) {
+        pendingCount += 1;
+      } else if (Math.round((counts.solved / counts.total) * 100) >= 100) {
+        doneCount += 1;
+      }
+    }
+
+    return {
+      totalCount: visibleTopics.length,
+      doneCount,
+      pendingCount,
+      groups,
+    };
+  }, [selectedCategory, selectedDifficulty, showPendingOnly, normalizedQuery, topicStatsMap]);
 
   // Group filtered topics by Category -> Difficulty
   const categorySections = useMemo(() => {
@@ -508,6 +566,183 @@ export default function TopicsPage() {
           )}
         </div>
       </div>
+
+      {/* Important Topics Section */}
+      {importantSections.groups.length > 0 && (
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          aria-labelledby="important-topics-heading"
+          className="relative bg-gradient-to-br from-[#F59E0B]/[0.06] via-[#131720]/90 to-[#131720]/95 border border-[#F59E0B]/25 rounded-2xl overflow-hidden"
+        >
+          {/* Subtle top gold accent hairline */}
+          <div
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F59E0B]/60 to-transparent"
+            aria-hidden="true"
+          />
+
+          <div className="px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start sm:items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center border border-[#F59E0B]/35 bg-[#F59E0B]/12 text-[#FBBF24] shrink-0">
+                <Star className="w-[18px] h-[18px] fill-[#F59E0B]/25" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <h2
+                    id="important-topics-heading"
+                    className="font-display text-base sm:text-lg font-semibold text-white tracking-tight truncate"
+                  >
+                    Important Topics
+                  </h2>
+                  <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded-md border border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#FBBF24] tabular-nums shrink-0">
+                    {importantSections.totalCount} priority
+                  </span>
+                </div>
+                <p className="text-xs text-slate-400 truncate sm:whitespace-normal">
+                  Must-focus modules grouped by their respective category
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400 tabular-nums shrink-0 sm:pl-4">
+              <span className="text-white font-medium">
+                {importantSections.doneCount}/{importantSections.totalCount}
+              </span>
+              <span className="font-sans">completed</span>
+              {importantSections.pendingCount > 0 && (
+                <span className="text-rose-400">· {importantSections.pendingCount} pending</span>
+              )}
+            </div>
+          </div>
+
+          <div
+            className={cn(
+              'px-4 sm:px-6 pb-5 grid grid-cols-1 gap-4',
+              importantSections.groups.length > 1 ? 'lg:grid-cols-2' : 'lg:grid-cols-1'
+            )}
+          >
+            {importantSections.groups.map((group) => {
+              const CategoryIcon = group.meta.icon;
+
+              return (
+                <div
+                  key={group.category}
+                  className="rounded-xl bg-[#0D0F14]/45 border border-white/[0.06] p-3.5 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2 pb-1">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <CategoryIcon className={cn('w-4 h-4 shrink-0', group.meta.accentText)} />
+                      <h3 className={cn('text-xs font-semibold tracking-wide truncate', group.meta.accentText)}>
+                        {group.category}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-[11px] text-slate-400 tabular-nums shrink-0">
+                      {group.items.length} {group.items.length === 1 ? 'topic' : 'topics'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5">
+                    {group.items.map((topic) => {
+                      const { solved, total, percent } = getEffectiveTopicProgress(topic);
+                      const isPending = total === 0;
+                      const isCompleted = !isPending && percent >= 100;
+                      const cleanName = stripTopicNumber(topic.name);
+                      const dayLabel = String(topic.day).padStart(2, '0');
+                      const diffMeta = DIFFICULTY_META[topic.difficulty];
+
+                      return (
+                        <button
+                          key={topic.id}
+                          type="button"
+                          onClick={() => handleOpenTopic(topic)}
+                          title={
+                            isPending
+                              ? `${topic.name} — Questions not yet added to the question bank`
+                              : `Open ${topic.name} (${solved}/${total} solved)`
+                          }
+                          className={cn(
+                            'group w-full text-left rounded-xl px-3 py-2.5 transition-all duration-150 border flex flex-col gap-2 focus:outline-none',
+                            isPending
+                              ? 'bg-gradient-to-br from-rose-500/[0.09] via-[#1A1F2E]/85 to-[#171A24] hover:from-rose-500/[0.15] hover:via-[#1E2233] hover:to-[#1B1F2E] border-rose-500/45 hover:border-rose-400/75 shadow-[inset_0_1px_0_0_rgba(244,63,94,0.22)] focus-visible:ring-2 focus-visible:ring-rose-500/60'
+                              : cn(
+                                  'bg-[#1A1F2E]/80 hover:bg-[#20263A] focus-visible:ring-2 focus-visible:ring-[#F59E0B]/60',
+                                  isCompleted
+                                    ? 'border-[#10B981]/35 hover:border-[#10B981]/60'
+                                    : cn('border-white/[0.08]', group.meta.hoverBorder)
+                                )
+                          )}
+                        >
+                          <div className="flex items-center justify-between gap-2 min-w-0">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span
+                                className={cn(
+                                  'font-mono text-[11px] font-medium tabular-nums shrink-0',
+                                  isPending ? 'text-rose-400/85' : 'text-slate-400'
+                                )}
+                              >
+                                {dayLabel}
+                              </span>
+                              <span
+                                className={cn(
+                                  'text-[13px] font-medium truncate',
+                                  isPending
+                                    ? 'text-rose-100 group-hover:text-white'
+                                    : 'text-slate-100 group-hover:text-white'
+                                )}
+                              >
+                                {cleanName}
+                              </span>
+                            </div>
+                            {isPending ? (
+                              <AlertCircle className="w-3.5 h-3.5 text-rose-400/90 shrink-0" />
+                            ) : isCompleted ? (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
+                            ) : (
+                              <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition-transform duration-150 shrink-0" />
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <span className={cn('text-[10px] font-medium shrink-0', diffMeta.textClass)}>
+                              {diffMeta.label}
+                            </span>
+                            {isPending ? (
+                              <div className="flex-1 h-1 rounded-full border border-dashed border-rose-500/40 bg-rose-500/[0.08]" />
+                            ) : (
+                              <div className="flex-1 h-1 rounded-full bg-white/[0.08] overflow-hidden">
+                                <div
+                                  className={cn(
+                                    'h-full rounded-full transition-all duration-300',
+                                    isCompleted ? 'bg-[#10B981]' : group.meta.barBg
+                                  )}
+                                  style={{ width: `${percent}%` }}
+                                />
+                              </div>
+                            )}
+                            <span
+                              className={cn(
+                                'font-mono text-[11px] tabular-nums whitespace-nowrap shrink-0',
+                                isPending
+                                  ? 'text-rose-400'
+                                  : isCompleted
+                                    ? 'text-[#34D399]'
+                                    : 'text-slate-400'
+                              )}
+                            >
+                              {isPending ? 'No Qs yet' : isCompleted ? 'Done' : `${solved}/${total}`}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.section>
+      )}
 
       {/* Category Cards */}
       {categorySections.length > 0 ? (
