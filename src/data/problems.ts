@@ -5300,8 +5300,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Water added to Milk",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Easy",
     "statement": "In what ratio must water be mixed with milk costing $12/liter to obtain a mixture worth $8/liter? (Water is free)",
     "options": [
@@ -5323,8 +5323,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Basic Mixture Ratio",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Easy",
     "statement": "In what ratio must a grocer mix two varieties of pulses costing $15/kg and $20/kg respectively so as to get a mixture worth $16.50/kg?",
     "options": [
@@ -5346,8 +5346,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Milk Purity",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Medium",
     "statement": "A container contains 40 liters of milk. 4 liters of milk was taken out and replaced by water. This process was repeated further two times. How much milk is now contained by the container?",
     "options": [
@@ -5369,8 +5369,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Alloy Mixture",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Medium",
     "statement": "Two vessels A and B contain mixtures of gold and copper in ratios 7:2 and 7:11 respectively. Equal quantities of these mixtures are melted to form a new alloy C. The ratio of gold and copper in C is:",
     "options": [
@@ -5392,8 +5392,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Target Profit Mixture",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Hard",
     "statement": "A merchant has 1000 kg of sugar, part of which he sells at 8% profit and the rest at 18% profit. He gains 14% on the whole. The quantity sold at 18% profit is:",
     "options": [
@@ -5415,8 +5415,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Adding Pure Liquid",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Medium",
     "statement": "A mixture contains alcohol and water in the ratio 4:3. If 5 liters of water is added, the ratio becomes 4:5. Find the quantity of alcohol in the given mixture.",
     "options": [
@@ -5438,8 +5438,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Cheating Milkman",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Hard",
     "statement": "A milk vendor buys milk at $20/lit and adds water. He sells the mixture at $22/lit, making a profit of 25%. Find the ratio of milk and water.",
     "options": [
@@ -5461,8 +5461,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Double Replacement",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Medium",
     "statement": "From a cask of wine containing 64 liters, 8 liters are drawn out and the cask is filled with water. If the process is done one more time, what is the ratio of wine to water left?",
     "options": [
@@ -5484,8 +5484,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Three Varieties",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Hard",
     "statement": "In what ratio must three varieties of tea costing $40, $50, and $60 per kg be mixed to obtain a mixture worth $45 per kg?",
     "options": [
@@ -5507,8 +5507,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Evaporation",
-    "dayNumber": 26,
-    "topic": "26. Mixtures & Allegations",
+    "dayNumber": 30,
+    "topic": "30. Mixtures & Allegations",
     "difficulty": "Medium",
     "statement": "A watermelon contains 90% water. After some time in the sun, it contains 80% water. If its original weight was 20 kg, what is its present weight?",
     "options": [
@@ -5531,8 +5531,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 61,
     "title": "Walking Speed",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Easy",
     "statement": "A person walks 12 km in 2 hours. Find the speed.",
     "options": [
@@ -5554,8 +5554,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 62,
     "title": "Time Calculation",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Easy",
     "statement": "A bus covers 240 km at 60 km/h. Find the time taken.",
     "options": [
@@ -5577,8 +5577,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 63,
     "title": "Distance Calculation",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Easy",
     "statement": "A train moving at 60 km/h covers a distance in 5 hours. Find the distance.",
     "options": [
@@ -5600,8 +5600,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 64,
     "title": "Basic Speed Calculation",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Easy",
     "statement": "A car travels 180 km in 3 hours. Find its speed.",
     "options": [
@@ -5623,8 +5623,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 65,
     "title": "Decimal Time",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Medium",
     "statement": "A train covers 360 km in 4.5 hours. Find its speed.",
     "options": [
@@ -5646,8 +5646,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 66,
     "title": "Total Distance",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Medium",
     "statement": "A cyclist travels at 20 km/h for 3 hours and 15 km/h for 2 hours. Find the total distance.",
     "options": [
@@ -5669,8 +5669,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 67,
     "title": "Average Speed Equal Distance",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Medium",
     "statement": "A car travels 100 km at 50 km/h and another 100 km at 100 km/h. Find the average speed.",
     "options": [
@@ -5692,8 +5692,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 68,
     "title": "Ratio of time",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Medium",
     "statement": "A train takes 4 hours to travel a distance at 75 km/h. How much time will it take at 100 km/h?",
     "options": [
@@ -5715,8 +5715,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 69,
     "title": "Return Journey Avg Speed",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Hard",
     "statement": "A man walks to a town at 5 km/h and returns at 4 km/h. Find the average speed.",
     "options": [
@@ -5738,8 +5738,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 70,
     "title": "Speed Time Inverse",
-    "dayNumber": 27,
-    "topic": "27. Applications of TSD",
+    "dayNumber": 31,
+    "topic": "31. Applications of TSD",
     "difficulty": "Hard",
     "statement": "A car increases its speed by 20%. By what percentage is the travel time reduced?",
     "options": [
@@ -5761,8 +5761,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 91,
     "title": "One day work B",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Easy",
     "statement": "B can complete a work in 15 days. How much work does B do in 1 day?",
     "options": [
@@ -5784,8 +5784,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 92,
     "title": "One day work A",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Easy",
     "statement": "A can complete a work in 10 days. How much work does A do in 1 day?",
     "options": [
@@ -5807,8 +5807,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 93,
     "title": "Together Basic",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Medium",
     "statement": "A and B together can complete a work in how many days if A takes 10 days and B takes 15 days individually?",
     "options": [
@@ -5830,8 +5830,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 94,
     "title": "Together Calculation 2",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Medium",
     "statement": "A can do a work in 12 days and B in 18 days. Find the time taken together.",
     "options": [
@@ -5853,8 +5853,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 95,
     "title": "Fraction Remaining",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Medium",
     "statement": "A can do a work in 20 days. After working for 5 days, what fraction of work remains?",
     "options": [
@@ -5876,8 +5876,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 96,
     "title": "Subtraction Work",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Medium",
     "statement": "A and B can do a work in 8 days. B alone can do it in 24 days. Find the time taken by A alone.",
     "options": [
@@ -5899,8 +5899,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 97,
     "title": "Men Days Formula",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Medium",
     "statement": "12 workers can complete a task in 15 days. How many workers are needed to complete it in 9 days?",
     "options": [
@@ -5922,8 +5922,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 98,
     "title": "Combined Work",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Medium",
     "statement": "A can do a piece of work in 10 days, and B can do the same work in 15 days. How long will they take if they work together?",
     "options": [
@@ -5945,8 +5945,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 99,
     "title": "Work done in partial days",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Hard",
     "statement": "A can complete a work in 15 days and B in 10 days. They work together for 3 days. What fraction of work is completed?",
     "options": [
@@ -5968,8 +5968,8 @@ export const PROBLEMS: Problem[] = [
   {
     "id": 100,
     "title": "Three entities together",
-    "dayNumber": 28,
-    "topic": "28. Time & Work",
+    "dayNumber": 32,
+    "topic": "32. Time & Work",
     "difficulty": "Hard",
     "statement": "A can complete a work in 24 days, B in 36 days, and C in 72 days. Find the time taken if they work together.",
     "options": [
@@ -5990,8 +5990,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q1",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Easy",
     "statement": "Find log₁₀(100).",
     "options": [
@@ -6013,8 +6013,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q2",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Easy",
     "statement": "Find log₁₀(1000).",
     "options": [
@@ -6036,8 +6036,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q3",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Easy",
     "statement": "Find log₂(32).",
     "options": [
@@ -6059,8 +6059,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q4",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Easy",
     "statement": "Find log₃(81).",
     "options": [
@@ -6082,8 +6082,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q5",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Medium",
     "statement": "If log x = 2, find x.",
     "options": [
@@ -6105,8 +6105,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q6",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Medium",
     "statement": "Simplify log(100 × 1000).",
     "options": [
@@ -6128,8 +6128,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q7",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Medium",
     "statement": "Simplify log(1000/10).",
     "options": [
@@ -6151,8 +6151,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q8",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Hard",
     "statement": "Evaluate log₂(128).",
     "options": [
@@ -6174,8 +6174,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q9",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Hard",
     "statement": "If log₅(25) + log₅(125), find the value.",
     "options": [
@@ -6197,8 +6197,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "title": "Logarithms - Q10",
-    "dayNumber": 29,
-    "topic": "29. Logarithms",
+    "dayNumber": 33,
+    "topic": "33. Logarithms",
     "difficulty": "Hard",
     "statement": "Solve log₁₀(x) = 3.",
     "options": [
@@ -6220,8 +6220,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "What is the angle between the hands at 3:00?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q1",
     "difficulty": "Medium",
     "options": [
@@ -6243,8 +6243,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "What is the angle between the hands at 6:00?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q2",
     "difficulty": "Medium",
     "options": [
@@ -6266,8 +6266,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "What is the angle between the hands at 9:00?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q3",
     "difficulty": "Medium",
     "options": [
@@ -6289,8 +6289,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "What is the angle between the hands at 12:00?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q4",
     "difficulty": "Medium",
     "options": [
@@ -6312,8 +6312,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "What is the angle between the hands at 2:00?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q5",
     "difficulty": "Medium",
     "options": [
@@ -6335,8 +6335,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "At what time between 4 and 5 o'clock are the hands together for the first time?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q6",
     "difficulty": "Medium",
     "options": [
@@ -6358,8 +6358,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "At what time between 7 and 8 o'clock are the hands opposite to each other?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q7",
     "difficulty": "Medium",
     "options": [
@@ -6381,8 +6381,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "How many times do the hands coincide in a day?",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q8",
     "difficulty": "Medium",
     "options": [
@@ -6404,8 +6404,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the angle between the hands at 4:20.",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q9",
     "difficulty": "Medium",
     "options": [
@@ -6427,8 +6427,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the angle between the hands at 5:30.",
-    "dayNumber": 30,
-    "topic": "30. Clock",
+    "dayNumber": 34,
+    "topic": "34. Clock",
     "title": "Clock - Q10",
     "difficulty": "Medium",
     "options": [
@@ -6450,8 +6450,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next number: 2, 4, 6, 8, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q1",
     "difficulty": "Medium",
     "options": [
@@ -6473,8 +6473,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next number: 3, 6, 12, 24, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q2",
     "difficulty": "Medium",
     "options": [
@@ -6496,8 +6496,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next number: 1, 4, 9, 16, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q3",
     "difficulty": "Medium",
     "options": [
@@ -6519,8 +6519,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next number: 5, 10, 20, 40, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q4",
     "difficulty": "Medium",
     "options": [
@@ -6542,8 +6542,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next letter: A, C, E, G, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q5",
     "difficulty": "Medium",
     "options": [
@@ -6565,8 +6565,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next letter: Z, X, V, T, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q6",
     "difficulty": "Medium",
     "options": [
@@ -6588,8 +6588,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next number: 2, 5, 10, 17, 26, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q7",
     "difficulty": "Medium",
     "options": [
@@ -6611,8 +6611,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next number: 1, 1, 2, 3, 5, 8, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q8",
     "difficulty": "Medium",
     "options": [
@@ -6634,8 +6634,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the next term: AB, DE, GH, JK, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q9",
     "difficulty": "Medium",
     "options": [
@@ -6657,8 +6657,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Find the missing term: 7, 14, 28, 56, ___",
-    "dayNumber": 32,
-    "topic": "32. Recognising Patterns",
+    "dayNumber": 38,
+    "topic": "38. Recognising Patterns",
     "title": "Recognising Patterns - Q10",
     "difficulty": "Medium",
     "options": [
@@ -6680,8 +6680,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Ravi walks 10 m north. Which direction is he facing?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q1",
     "difficulty": "Medium",
     "options": [
@@ -6703,8 +6703,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A person walks 15 m east and then turns right. Which direction is he facing?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q2",
     "difficulty": "Medium",
     "options": [
@@ -6726,8 +6726,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Rani walks 20 m south and then turns left. Which direction is she facing?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q3",
     "difficulty": "Medium",
     "options": [
@@ -6749,8 +6749,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A man walks north, then turns right, then right again. Which direction is he facing now?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q4",
     "difficulty": "Medium",
     "options": [
@@ -6772,8 +6772,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A person faces west and turns 90° clockwise. Which direction does he face?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q5",
     "difficulty": "Medium",
     "options": [
@@ -6795,8 +6795,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Arun walks 10 m north, then 10 m east. How far is he from the starting point?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q6",
     "difficulty": "Medium",
     "options": [
@@ -6818,8 +6818,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A person walks 5 km east and then 12 km north. Find the shortest distance from the starting point.",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q7",
     "difficulty": "Medium",
     "options": [
@@ -6841,8 +6841,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If a person turns three times to the right from north, which direction will he face?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q8",
     "difficulty": "Medium",
     "options": [
@@ -6864,8 +6864,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A man faces south and turns left. Which direction does he face?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q9",
     "difficulty": "Medium",
     "options": [
@@ -6887,8 +6887,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Starting from a point, a person walks 8 m north, 6 m east, 8 m south. How far is he from the starting point?",
-    "dayNumber": 33,
-    "topic": "33. Directions",
+    "dayNumber": 39,
+    "topic": "39. Directions",
     "title": "Directions - Q10",
     "difficulty": "Medium",
     "options": [
@@ -6910,8 +6910,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All cats are animals. All animals are living beings. Conclusion: All cats are living beings.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q1",
     "difficulty": "Medium",
     "options": [
@@ -6933,8 +6933,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All roses are flowers. Some flowers are red. Conclusion: Some roses are red.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q2",
     "difficulty": "Medium",
     "options": [
@@ -6956,8 +6956,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All pencils are stationery items. All stationery items are useful. Conclusion: All pencils are useful.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q3",
     "difficulty": "Medium",
     "options": [
@@ -6979,8 +6979,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Some students are athletes. All athletes are disciplined. Conclusion: Some students are disciplined.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q4",
     "difficulty": "Medium",
     "options": [
@@ -7002,8 +7002,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All doctors are educated. Some educated people are writers. Conclusion: Some doctors are writers.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q5",
     "difficulty": "Medium",
     "options": [
@@ -7025,8 +7025,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All fruits are healthy. Apple is a fruit. Conclusion: Apple is healthy.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q6",
     "difficulty": "Medium",
     "options": [
@@ -7048,8 +7048,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Some cars are electric. All electric vehicles are eco-friendly. Conclusion: Some cars are eco-friendly.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q7",
     "difficulty": "Medium",
     "options": [
@@ -7071,8 +7071,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All engineers are graduates. Some graduates are managers. Conclusion: Some engineers are managers.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q8",
     "difficulty": "Medium",
     "options": [
@@ -7094,8 +7094,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All books are informative. Some informative things are expensive. Conclusion: Some books are expensive.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q9",
     "difficulty": "Medium",
     "options": [
@@ -7117,8 +7117,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "All birds have wings. A sparrow is a bird. Conclusion: A sparrow has wings.",
-    "dayNumber": 38,
-    "topic": "38. Syllogisms",
+    "dayNumber": 44,
+    "topic": "44. Syllogisms",
     "title": "Syllogisms - Q10",
     "difficulty": "Medium",
     "options": [
@@ -7140,8 +7140,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A is B's father. B is C's sister. How is A related to C?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q1",
     "difficulty": "Medium",
     "options": [
@@ -7163,8 +7163,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Pointing to a man, Riya says, \"He is my mother's brother.\" How is the man related to Riya?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q2",
     "difficulty": "Medium",
     "options": [
@@ -7186,8 +7186,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "P is the son of Q. Q is the daughter of R. How is R related to P?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q3",
     "difficulty": "Medium",
     "options": [
@@ -7209,8 +7209,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A woman introduces a boy as \"the son of my mother's only son.\" How is the boy related to the woman?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q4",
     "difficulty": "Medium",
     "options": [
@@ -7232,8 +7232,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If X is Y's brother and Y is Z's mother, how is X related to Z?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q5",
     "difficulty": "Medium",
     "options": [
@@ -7255,8 +7255,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Raj says, \"She is the daughter of my grandfather's only son.\" Who is she to Raj?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q6",
     "difficulty": "Medium",
     "options": [
@@ -7278,8 +7278,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A is the father of B. C is the wife of A. How is C related to B?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q7",
     "difficulty": "Medium",
     "options": [
@@ -7301,8 +7301,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Pointing to a photograph, Arun says, \"This man's son is my son's uncle.\" Who is the man in the photograph?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q8",
     "difficulty": "Medium",
     "options": [
@@ -7324,8 +7324,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If P is the mother of Q and Q is the father of R, how is P related to R?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q9",
     "difficulty": "Medium",
     "options": [
@@ -7347,8 +7347,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A woman says, \"The father of this girl is the son of my mother.\" How is the woman related to the girl?",
-    "dayNumber": 39,
-    "topic": "39. Blood Relations",
+    "dayNumber": 45,
+    "topic": "45. Blood Relations",
     "title": "Blood Relations - Q10",
     "difficulty": "Medium",
     "options": [
@@ -7370,8 +7370,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Road accidents are increasing. Action: Improve traffic monitoring.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q1",
     "difficulty": "Medium",
     "options": [
@@ -7393,8 +7393,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Students are scoring poorly in mathematics. Action: Conduct additional coaching classes.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q2",
     "difficulty": "Medium",
     "options": [
@@ -7416,8 +7416,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Water shortage is increasing. Action: Promote rainwater harvesting.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q3",
     "difficulty": "Medium",
     "options": [
@@ -7439,8 +7439,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Cybercrime cases are rising. Action: Strengthen cybersecurity measures.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q4",
     "difficulty": "Medium",
     "options": [
@@ -7462,8 +7462,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Employee absenteeism is increasing. Action: Introduce attendance incentives.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q5",
     "difficulty": "Medium",
     "options": [
@@ -7485,8 +7485,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Air pollution is rising. Action: Encourage public transport.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q6",
     "difficulty": "Medium",
     "options": [
@@ -7508,8 +7508,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Electricity consumption is increasing. Action: Promote energy-efficient appliances.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q7",
     "difficulty": "Medium",
     "options": [
@@ -7531,8 +7531,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Plastic waste is increasing. Action: Ban single-use plastics.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q8",
     "difficulty": "Medium",
     "options": [
@@ -7554,8 +7554,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Farmers face low crop yields. Action: Provide agricultural training.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q9",
     "difficulty": "Medium",
     "options": [
@@ -7577,8 +7577,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Students spend excessive time on social media. Action: Conduct awareness programs.",
-    "dayNumber": 40,
-    "topic": "40. Course of Action",
+    "dayNumber": 46,
+    "topic": "46. Course of Action",
     "title": "Course of Action - Q10",
     "difficulty": "Medium",
     "options": [
@@ -7600,8 +7600,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: All apples are fruits. All fruits contain vitamins. Conclusion: All apples contain vitamins.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q1",
     "difficulty": "Medium",
     "options": [
@@ -7623,8 +7623,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Some students are athletes. Conclusion: All students are athletes.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q2",
     "difficulty": "Medium",
     "options": [
@@ -7646,8 +7646,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: All engineers are graduates. Conclusion: Some graduates are engineers.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q3",
     "difficulty": "Medium",
     "options": [
@@ -7669,8 +7669,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: No birds are mammals. Conclusion: No mammals are birds.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q4",
     "difficulty": "Medium",
     "options": [
@@ -7692,8 +7692,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Some books are novels. Conclusion: Some novels are books.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q5",
     "difficulty": "Medium",
     "options": [
@@ -7715,8 +7715,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: All roses are flowers. Some flowers are red. Conclusion: Some roses are red.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q6",
     "difficulty": "Medium",
     "options": [
@@ -7738,8 +7738,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: All teachers are educated. Conclusion: Some educated people are teachers.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q7",
     "difficulty": "Medium",
     "options": [
@@ -7761,8 +7761,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: Some doctors are writers. Conclusion: Some writers are doctors.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q8",
     "difficulty": "Medium",
     "options": [
@@ -7784,8 +7784,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: All cars are vehicles. Conclusion: All vehicles are cars.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q9",
     "difficulty": "Medium",
     "options": [
@@ -7807,8 +7807,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Statement: No fish can fly. Conclusion: Flying creatures are not fish.",
-    "dayNumber": 41,
-    "topic": "41. Statement and Conclusion",
+    "dayNumber": 47,
+    "topic": "47. Statement and Conclusion",
     "title": "Statement and Conclusion - Q10",
     "difficulty": "Medium",
     "options": [
@@ -7830,8 +7830,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If CAT = DBU, what is DOG?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q1",
     "difficulty": "Medium",
     "options": [
@@ -7853,8 +7853,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If APPLE = BQQMF, what is BALL?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q2",
     "difficulty": "Medium",
     "options": [
@@ -7876,8 +7876,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If PEN = QFO, what is BOOK?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q3",
     "difficulty": "Medium",
     "options": [
@@ -7899,8 +7899,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If MANGO = NBOHP, what is GRAPE?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q4",
     "difficulty": "Medium",
     "options": [
@@ -7922,8 +7922,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If ZEBRA = AFCSB, what is TIGER?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q5",
     "difficulty": "Medium",
     "options": [
@@ -7945,8 +7945,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Odd One Out: Apple, Mango, Banana, Carrot",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q6",
     "difficulty": "Medium",
     "options": [
@@ -7968,8 +7968,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Odd One Out: Circle, Square, Triangle, Mango",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q7",
     "difficulty": "Medium",
     "options": [
@@ -7991,8 +7991,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Odd One Out: Dog, Cat, Tiger, Rose",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q8",
     "difficulty": "Medium",
     "options": [
@@ -8014,8 +8014,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Odd One Out: Red, Blue, Green, Table",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q9",
     "difficulty": "Medium",
     "options": [
@@ -8037,8 +8037,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Odd One Out: Bus, Car, Train, Banana",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q10",
     "difficulty": "Medium",
     "options": [
@@ -8060,8 +8060,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A is taller than B. B is taller than C. Who is tallest?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q11",
     "difficulty": "Medium",
     "options": [
@@ -8083,8 +8083,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "P ranks 5th from the top and 20th from the bottom. How many students are there?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q12",
     "difficulty": "Medium",
     "options": [
@@ -8106,8 +8106,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A is shorter than B but taller than C. Who is shortest?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q13",
     "difficulty": "Medium",
     "options": [
@@ -8129,8 +8129,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If R is 7th from the left and 9th from the right, how many people are there?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q14",
     "difficulty": "Medium",
     "options": [
@@ -8152,8 +8152,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Among P, Q, R, and S, Q is taller than all. Who is tallest?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q15",
     "difficulty": "Medium",
     "options": [
@@ -8175,8 +8175,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If all squares are rectangles and all rectangles are quadrilaterals, are all squares quadrilaterals?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q16",
     "difficulty": "Medium",
     "options": [
@@ -8198,8 +8198,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If some cats are black and all black animals are beautiful, can some cats be beautiful?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q17",
     "difficulty": "Medium",
     "options": [
@@ -8221,8 +8221,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If A > B > C > D, who is greatest?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q18",
     "difficulty": "Medium",
     "options": [
@@ -8244,8 +8244,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If today is Monday, what day will it be after 14 days?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q19",
     "difficulty": "Medium",
     "options": [
@@ -8267,8 +8267,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "If a clock shows 3:15, what is the smaller angle between the hands?",
-    "dayNumber": 42,
-    "topic": "42. Mixed Logical Items",
+    "dayNumber": 48,
+    "topic": "48. Mixed Logical Items",
     "title": "Mixed Logical Items - Q20",
     "difficulty": "Medium",
     "options": [
@@ -8290,8 +8290,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Five friends A, B, C, D, and E sit in a row. A sits at one end. Where can A be seated?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q1",
     "difficulty": "Medium",
     "options": [
@@ -8313,8 +8313,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A sits to the immediate left of B. B sits to the immediate left of C. Who sits in the middle?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q2",
     "difficulty": "Medium",
     "options": [
@@ -8336,8 +8336,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "P, Q, and R sit in a row. Q is between P and R. Who sits at the ends?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q3",
     "difficulty": "Medium",
     "options": [
@@ -8359,8 +8359,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Six people sit in a row. If A is third from the left and B is second from the right, how many seats are between them?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q4",
     "difficulty": "Medium",
     "options": [
@@ -8382,8 +8382,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A is not at either end. What are the possible positions?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q5",
     "difficulty": "Medium",
     "options": [
@@ -8405,8 +8405,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Four people sit around a table facing the center. How many immediate neighbors does each person have?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q6",
     "difficulty": "Medium",
     "options": [
@@ -8428,8 +8428,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A sits opposite B in a circle. If A moves one seat clockwise, will A still be opposite B?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q7",
     "difficulty": "Medium",
     "options": [
@@ -8451,8 +8451,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "In a circle of 8 people, how many people sit opposite a given person?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q8",
     "difficulty": "Medium",
     "options": [
@@ -8474,8 +8474,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Five people sit around a circular table. If B is to the immediate right of A, what does this imply?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q9",
     "difficulty": "Medium",
     "options": [
@@ -8497,8 +8497,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "In a circle of 6 people, who sits opposite whom?",
-    "dayNumber": 47,
-    "topic": "47. Seating Arrangement",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
     "title": "Seating Arrangement - Q10",
     "difficulty": "Medium",
     "options": [
@@ -8520,8 +8520,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Doctor : Hospital :: Teacher : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q1",
     "difficulty": "Medium",
     "options": [
@@ -8543,8 +8543,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Bird : Nest :: Lion : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q2",
     "difficulty": "Medium",
     "options": [
@@ -8566,8 +8566,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Book : Reading :: Food : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q3",
     "difficulty": "Medium",
     "options": [
@@ -8589,8 +8589,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Pen : Write :: Knife : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q4",
     "difficulty": "Medium",
     "options": [
@@ -8612,8 +8612,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Fish : Water :: Bird : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q5",
     "difficulty": "Medium",
     "options": [
@@ -8635,8 +8635,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Eye : See :: Ear : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q6",
     "difficulty": "Medium",
     "options": [
@@ -8658,8 +8658,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Sun : Day :: Moon : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q7",
     "difficulty": "Medium",
     "options": [
@@ -8681,8 +8681,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Carpenter : Wood :: Goldsmith : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q8",
     "difficulty": "Medium",
     "options": [
@@ -8704,8 +8704,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Engine : Train :: Motor : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q9",
     "difficulty": "Medium",
     "options": [
@@ -8727,8 +8727,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Heart : Human Body :: Processor : ?",
-    "dayNumber": 51,
-    "topic": "51. Verbal Analogies",
+    "dayNumber": 60,
+    "topic": "60. Verbal Analogies",
     "title": "Verbal Analogies - Q10",
     "difficulty": "Medium",
     "options": [
@@ -8750,8 +8750,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "She _____ (write) a letter now.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q1",
     "difficulty": "Medium",
     "options": [
@@ -8773,8 +8773,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "They _____ (play) football every Sunday.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q2",
     "difficulty": "Medium",
     "options": [
@@ -8796,8 +8796,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "I _____ (complete) the assignment yesterday.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q3",
     "difficulty": "Medium",
     "options": [
@@ -8819,8 +8819,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "He _____ (work) here since 2020.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q4",
     "difficulty": "Medium",
     "options": [
@@ -8842,8 +8842,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "We _____ (visit) Delhi next month.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q5",
     "difficulty": "Medium",
     "options": [
@@ -8865,8 +8865,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The train _____ (arrive) before we reached the station.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q6",
     "difficulty": "Medium",
     "options": [
@@ -8888,8 +8888,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "She _____ (study) when I called her.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q7",
     "difficulty": "Medium",
     "options": [
@@ -8911,8 +8911,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "They _____ (finish) the work by tomorrow evening.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q8",
     "difficulty": "Medium",
     "options": [
@@ -8934,8 +8934,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "I _____ (never/see) such a beautiful place.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q9",
     "difficulty": "Medium",
     "options": [
@@ -8957,8 +8957,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "By next year, he _____ (live) here for ten years.",
-    "dayNumber": 52,
-    "topic": "52. Tenses",
+    "dayNumber": 61,
+    "topic": "61. Tenses",
     "title": "Tenses - Q10",
     "difficulty": "Medium",
     "options": [
@@ -8980,8 +8980,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "He bought ___ umbrella.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q1",
     "difficulty": "Medium",
     "options": [
@@ -9003,8 +9003,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "She is ___ honest person.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q2",
     "difficulty": "Medium",
     "options": [
@@ -9026,8 +9026,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "I saw ___ elephant in the zoo.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q3",
     "difficulty": "Medium",
     "options": [
@@ -9049,8 +9049,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "___ sun rises in the east.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q4",
     "difficulty": "Medium",
     "options": [
@@ -9072,8 +9072,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "He is ___ engineer.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q5",
     "difficulty": "Medium",
     "options": [
@@ -9095,8 +9095,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "We visited ___ Taj Mahal.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q6",
     "difficulty": "Medium",
     "options": [
@@ -9118,8 +9118,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "She has ___ unique idea.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q7",
     "difficulty": "Medium",
     "options": [
@@ -9141,8 +9141,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "This is ___ best book I have read.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q8",
     "difficulty": "Medium",
     "options": [
@@ -9164,8 +9164,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "He waited for ___ hour.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q9",
     "difficulty": "Medium",
     "options": [
@@ -9187,8 +9187,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "They adopted ___ dog from the shelter.",
-    "dayNumber": 53,
-    "topic": "53. Articles",
+    "dayNumber": 62,
+    "topic": "62. Articles",
     "title": "Articles - Q10",
     "difficulty": "Medium",
     "options": [
@@ -9210,8 +9210,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. He prepared thoroughly for the interview. B. He got the job. C. He attended the interview. D. He received an interview call.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q1",
     "difficulty": "Medium",
     "options": [
@@ -9233,8 +9233,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. The seeds were planted. B. The plant grew. C. The fruits appeared. D. The seeds were watered.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q2",
     "difficulty": "Medium",
     "options": [
@@ -9256,8 +9256,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. The alarm rang. B. He woke up. C. He brushed his teeth. D. He left for work.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q3",
     "difficulty": "Medium",
     "options": [
@@ -9279,8 +9279,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. The examination began. B. Students entered the hall. C. Question papers were distributed. D. Results were announced.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q4",
     "difficulty": "Medium",
     "options": [
@@ -9302,8 +9302,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. Clouds gathered. B. Rain started. C. Roads became wet. D. People opened umbrellas.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q5",
     "difficulty": "Medium",
     "options": [
@@ -9325,8 +9325,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. He bought ingredients. B. He cooked dinner. C. He served the food. D. He went to the market.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q6",
     "difficulty": "Medium",
     "options": [
@@ -9348,8 +9348,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. The project was assigned. B. The team planned the work. C. Development started. D. The product was launched.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q7",
     "difficulty": "Medium",
     "options": [
@@ -9371,8 +9371,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. The train arrived. B. Passengers boarded. C. Tickets were checked. D. The train departed.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q8",
     "difficulty": "Medium",
     "options": [
@@ -9394,8 +9394,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. Applications were received. B. Candidates were shortlisted. C. Interviews were conducted. D. Employees were hired.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q9",
     "difficulty": "Medium",
     "options": [
@@ -9417,8 +9417,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "A. The book was published. B. The manuscript was written. C. Editing was completed. D. Printing was done.",
-    "dayNumber": 54,
-    "topic": "54. Para Jumbles",
+    "dayNumber": 68,
+    "topic": "68. Para Jumbles",
     "title": "Para Jumbles - Q10",
     "difficulty": "Medium",
     "options": [
@@ -9440,8 +9440,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "She is good ___ mathematics.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q1",
     "difficulty": "Medium",
     "options": [
@@ -9463,8 +9463,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The book is ___ the table.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q2",
     "difficulty": "Medium",
     "options": [
@@ -9486,8 +9486,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "He arrived ___ the airport on time.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q3",
     "difficulty": "Medium",
     "options": [
@@ -9509,8 +9509,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The meeting starts ___ 10 a.m.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q4",
     "difficulty": "Medium",
     "options": [
@@ -9532,8 +9532,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "We have lived here ___ five years.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q5",
     "difficulty": "Medium",
     "options": [
@@ -9555,8 +9555,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "He was born ___ July.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q6",
     "difficulty": "Medium",
     "options": [
@@ -9578,8 +9578,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The cat jumped ___ the wall.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q7",
     "difficulty": "Medium",
     "options": [
@@ -9601,8 +9601,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "She is interested ___ learning languages.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q8",
     "difficulty": "Medium",
     "options": [
@@ -9624,8 +9624,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Divide the cake ___ four equal parts.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q9",
     "difficulty": "Medium",
     "options": [
@@ -9647,8 +9647,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The train passed ___ the tunnel.",
-    "dayNumber": 55,
-    "topic": "55. Prepositions",
+    "dayNumber": 69,
+    "topic": "69. Prepositions",
     "title": "Prepositions - Q10",
     "difficulty": "Medium",
     "options": [
@@ -9670,8 +9670,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Hard work is the key to ______.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q1",
     "difficulty": "Medium",
     "options": [
@@ -9693,8 +9693,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The manager asked the team to ______ the project on time.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q2",
     "difficulty": "Medium",
     "options": [
@@ -9716,8 +9716,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "She was so tired that she could barely ______.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q3",
     "difficulty": "Medium",
     "options": [
@@ -9739,8 +9739,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The scientist made an important ______.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q4",
     "difficulty": "Medium",
     "options": [
@@ -9762,8 +9762,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "We should always ______ our promises.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q5",
     "difficulty": "Medium",
     "options": [
@@ -9785,8 +9785,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Technology has greatly ______ communication.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q6",
     "difficulty": "Medium",
     "options": [
@@ -9808,8 +9808,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The company plans to ______ its business next year.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q7",
     "difficulty": "Medium",
     "options": [
@@ -9831,8 +9831,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Reading regularly helps ______ vocabulary.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q8",
     "difficulty": "Medium",
     "options": [
@@ -9854,8 +9854,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The teacher encouraged students to ______ questions.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q9",
     "difficulty": "Medium",
     "options": [
@@ -9877,8 +9877,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Success depends on effort and ______.",
-    "dayNumber": 56,
-    "topic": "56. Sentence Completion",
+    "dayNumber": 70,
+    "topic": "70. Sentence Completion",
     "title": "Sentence Completion - Q10",
     "difficulty": "Medium",
     "options": [
@@ -9900,8 +9900,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The boy _____ playing. (is/are)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q1",
     "difficulty": "Medium",
     "options": [
@@ -9923,8 +9923,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The girls _____ singing. (is/are)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q2",
     "difficulty": "Medium",
     "options": [
@@ -9946,8 +9946,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Each student _____ a notebook. (has/have)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q3",
     "difficulty": "Medium",
     "options": [
@@ -9969,8 +9969,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Neither Ram nor Shyam _____ present. (is/are)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q4",
     "difficulty": "Medium",
     "options": [
@@ -9992,8 +9992,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The team _____ winning the match. (is/are)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q5",
     "difficulty": "Medium",
     "options": [
@@ -10015,8 +10015,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Mathematics _____ my favorite subject. (is/are)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q6",
     "difficulty": "Medium",
     "options": [
@@ -10038,8 +10038,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "One of the players _____ injured. (was/were)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q7",
     "difficulty": "Medium",
     "options": [
@@ -10061,8 +10061,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Everyone _____ invited. (was/were)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q8",
     "difficulty": "Medium",
     "options": [
@@ -10084,8 +10084,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The news _____ surprising. (is/are)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q9",
     "difficulty": "Medium",
     "options": [
@@ -10107,8 +10107,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Neither the teacher nor the students _____ ready. (was/were)",
-    "dayNumber": 57,
-    "topic": "57. Subject-Verb Agreement",
+    "dayNumber": 71,
+    "topic": "71. Subject-Verb Agreement",
     "title": "Subject-Verb Agreement - Q10",
     "difficulty": "Medium",
     "options": [
@@ -10130,8 +10130,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Technology has ______ the way people communicate.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q1",
     "difficulty": "Medium",
     "options": [
@@ -10153,8 +10153,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Messages can be sent ______ across the world.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q2",
     "difficulty": "Medium",
     "options": [
@@ -10176,8 +10176,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Businesses use digital ______ to improve productivity.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q3",
     "difficulty": "Medium",
     "options": [
@@ -10199,8 +10199,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Technology helps improve ______ and teamwork.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q4",
     "difficulty": "Medium",
     "options": [
@@ -10222,8 +10222,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "It is important to use technology ______.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q5",
     "difficulty": "Medium",
     "options": [
@@ -10245,8 +10245,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "People should maintain a ______ between online and offline life.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q6",
     "difficulty": "Medium",
     "options": [
@@ -10268,8 +10268,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Communication has become more ______ because of technology.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q7",
     "difficulty": "Medium",
     "options": [
@@ -10291,8 +10291,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Modern businesses rely heavily on ______ solutions.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q8",
     "difficulty": "Medium",
     "options": [
@@ -10314,8 +10314,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "Responsible use of technology can increase ______.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q9",
     "difficulty": "Medium",
     "options": [
@@ -10337,8 +10337,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     "statement": "The passage mainly discusses the impact of ______.",
-    "dayNumber": 58,
-    "topic": "58. Cloze Test",
+    "dayNumber": 72,
+    "topic": "72. Cloze Test",
     "title": "Cloze Test - Q10",
     "difficulty": "Medium",
     "options": [
