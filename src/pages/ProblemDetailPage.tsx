@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PROBLEMS } from '../data/problems';
+import { TOPICS } from '../data/topics';
 import { useUserStore } from '../store/useUserStore';
 import { ArrowLeft, Clock, Lightbulb, MessageSquare, BookOpen, CheckCircle2, ChevronRight, ChevronLeft } from 'lucide-react';
 import { cn } from '../utils/cn';
@@ -16,9 +17,10 @@ export default function ProblemDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const problemId = parseInt(id || '0', 10);
-  const problem = PROBLEMS.find(p => p.id === problemId);
+  const problemIndex = PROBLEMS.findIndex(p => p.id === problemId);
+  const problem = problemIndex >= 0 ? PROBLEMS[problemIndex] : undefined;
   
-  const { solvedProblems, attemptedProblems, markSolved } = useUserStore();
+  const { solvedProblems, markSolved } = useUserStore();
   const isSolved = solvedProblems.includes(problemId);
   
   const [activeTab, setActiveTab] = useState<'problem' | 'hints' | 'solution'>('problem');
@@ -44,8 +46,10 @@ export default function ProblemDetailPage() {
     setHasSubmitted(true);
     const isCorrect = selectedOption === problem.correctAnswer;
     
+    const topicObj = TOPICS.find(t => t.name === problem.topic);
+    const topicTotal = PROBLEMS.filter(p => p.topic === problem.topic).length || 1;
     // Call zustand store
-    markSolved(problem.id, isCorrect, problem.topic, 5); // Assuming 5 problems per topic for mock
+    markSolved(problem.id, isCorrect, topicObj?.id ?? problem.topic, topicTotal);
     
     if (isCorrect) {
       if (!solvedProblems.includes(problem.id)) {
@@ -276,7 +280,7 @@ export default function ProblemDetailPage() {
             <ChevronLeft className="w-4 h-4" /> Prev
           </button>
           <div className="text-xs font-mono text-[var(--text-muted)]">
-            {problemId} / {PROBLEMS[PROBLEMS.length - 1].id}
+            {problemIndex + 1} / {PROBLEMS.length}
           </div>
           <button 
             onClick={() => navToRelativeProblem(1)}

@@ -247,7 +247,15 @@ export default function TopicsPage() {
             return Math.round((counts.solved / counts.total) * 100) >= 100;
           }).length;
           const pendingCount = items.filter((t) => (topicStatsMap.get(t.name)?.total ?? 0) === 0).length;
-          return { difficulty, items, doneCount, pendingCount };
+          const minDay = items.length > 0 ? Math.min(...items.map((t) => t.day)) : 0;
+          const maxDay = items.length > 0 ? Math.max(...items.map((t) => t.day)) : 0;
+          const rangeLabel =
+            items.length === 0
+              ? ''
+              : minDay === maxDay
+                ? String(minDay).padStart(2, '0')
+                : `${String(minDay).padStart(2, '0')}–${String(maxDay).padStart(2, '0')}`;
+          return { difficulty, items, doneCount, pendingCount, rangeLabel };
         }).filter((g) => g.items.length > 0);
 
         let catSolved = 0;
@@ -267,9 +275,17 @@ export default function TopicsPage() {
           }
         }
 
+        const catMinDay = allInCategory.length > 0 ? Math.min(...allInCategory.map((t) => t.day)) : 0;
+        const catMaxDay = allInCategory.length > 0 ? Math.max(...allInCategory.map((t) => t.day)) : 0;
+        const rangeLabel =
+          allInCategory.length === 0
+            ? ''
+            : `${String(catMinDay).padStart(2, '0')}–${String(catMaxDay).padStart(2, '0')}`;
+
         return {
           category,
           meta: CATEGORY_META[category],
+          rangeLabel,
           totalModules: allInCategory.length,
           visibleModules: filteredInCategory.length,
           doneModules: catDoneModules,
@@ -531,12 +547,26 @@ export default function TopicsPage() {
                       <CategoryIcon className="w-[18px] h-[18px]" />
                     </div>
                     <div className="min-w-0">
-                      <h2
-                        id={`cat-heading-${sectionIndex}`}
-                        className="font-display text-base sm:text-lg font-semibold text-white tracking-tight truncate"
-                      >
-                        {section.category}
-                      </h2>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <h2
+                          id={`cat-heading-${sectionIndex}`}
+                          className="font-display text-base sm:text-lg font-semibold text-white tracking-tight truncate"
+                        >
+                          {section.category}
+                        </h2>
+                        {section.rangeLabel && (
+                          <span
+                            className={cn(
+                              'font-mono text-[11px] font-medium px-2 py-0.5 rounded-md border tabular-nums shrink-0',
+                              section.meta.accentBg,
+                              section.meta.accentBorder,
+                              section.meta.accentText
+                            )}
+                          >
+                            {section.rangeLabel}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-xs text-slate-400 truncate sm:whitespace-normal">
                         {section.meta.description}
                       </p>
@@ -595,6 +625,11 @@ export default function TopicsPage() {
                             <span className="text-xs text-slate-400 font-mono tabular-nums">
                               · {group.items.length}
                             </span>
+                            {group.rangeLabel && (
+                              <span className="text-[11px] text-slate-500 font-mono tabular-nums">
+                                ({group.rangeLabel})
+                              </span>
+                            )}
                           </div>
                           <span className="text-[11px] text-slate-400 font-mono tabular-nums">
                             {group.doneCount}/{group.items.length} completed

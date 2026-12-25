@@ -6,13 +6,21 @@ import { TOPICS } from '../data/topics';
 import { PROBLEMS } from '../data/problems';
 
 export default function DashboardPage() {
-  const { streak, xp, accuracy, solvedProblems, activityLog, topicProgress } = useUserStore();
+  const { streak, xp, accuracy, solvedProblems } = useUserStore();
 
-  const totalTopicsCompleted = Object.values(topicProgress).filter(p => p === 100).length;
-  const problemCounts = PROBLEMS.reduce<Record<string, number>>((acc, p) => {
-    acc[p.topic] = (acc[p.topic] ?? 0) + 1;
+  const solvedSet = new Set(solvedProblems);
+  const problemStats = PROBLEMS.reduce<Record<string, { total: number; solved: number }>>((acc, p) => {
+    const entry = acc[p.topic] ?? { total: 0, solved: 0 };
+    entry.total += 1;
+    if (solvedSet.has(p.id)) entry.solved += 1;
+    acc[p.topic] = entry;
     return acc;
   }, {});
+
+  const totalTopicsCompleted = TOPICS.filter((t) => {
+    const s = problemStats[t.name];
+    return s && s.total > 0 && s.solved === s.total;
+  }).length;
 
   // Simple stub data for charts if no activity
   const chartData = [
@@ -47,10 +55,10 @@ export default function DashboardPage() {
           <p className="text-xs text-[var(--text-secondary)] font-semibold mb-1 uppercase tracking-wider">Solved</p>
           <div className="flex items-end gap-2">
             <h2 className="text-3xl font-display font-bold text-white">{solvedProblems.length}</h2>
-            <p className="text-xs text-[var(--text-muted)] mb-1.5">/ 450</p>
+            <p className="text-xs text-[var(--text-muted)] mb-1.5">/ {PROBLEMS.length}</p>
           </div>
           <div className="mt-3 h-1 w-full bg-[var(--bg-secondary)] rounded-full">
-            <div className="h-1 bg-[var(--accent-cyan)] rounded-full" style={{ width: `${Math.min(100, (solvedProblems.length / 450) * 100)}%` }}></div>
+            <div className="h-1 bg-[var(--accent-cyan)] rounded-full" style={{ width: `${PROBLEMS.length > 0 ? Math.min(100, (solvedProblems.length / PROBLEMS.length) * 100) : 0}%` }}></div>
           </div>
         </motion.div>
         
@@ -145,20 +153,28 @@ export default function DashboardPage() {
           <span className="text-sm font-mono text-[var(--accent-cyan)]">{totalTopicsCompleted} / {TOPICS.length} Modules</span>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-5 gap-x-6">
            {TOPICS.map(topic => {
-              const prog = topicProgress[topic.id] || 0;
-              const isPending = (problemCounts[topic.name] ?? 0) === 0;
+              const stats = problemStats[topic.name];
+              const total = stats?.total ?? 0;
+              const solved = stats?.solved ?? 0;
+              const isPending = total === 0;
+              const prog = total > 0 ? Math.round((solved / total) * 100) : 0;
+              const numLabel = String(topic.day).padStart(2, '0');
+              const cleanName = topic.name.replace(/^\d+\.\s*/, '');
               return (
                 <div
                   key={topic.id}
                   className={isPending ? 'space-y-2 rounded-lg border border-rose-500/40 bg-rose-500/[0.06] px-3 py-2 -mx-3 -my-2' : 'space-y-2'}
                 >
-                  <div className="flex justify-between text-sm">
-                    <span className={isPending ? 'text-rose-200 truncate pr-2 max-w-[75%]' : 'text-[var(--text-secondary)] truncate pr-2 max-w-[80%]'}>
-                      {topic.name}
+                  <div className="flex justify-between items-center gap-2 text-sm">
+                    <span className={isPending ? 'text-rose-200 truncate flex items-center gap-1.5' : 'text-[var(--text-secondary)] truncate flex items-center gap-1.5'}>
+                      <span className={isPending ? 'font-mono text-[11px] text-rose-400/85 tabular-nums shrink-0' : 'font-mono text-[11px] text-slate-500 tabular-nums shrink-0'}>
+                        {numLabel}
+                      </span>
+                      <span className="truncate">{cleanName}</span>
                     </span>
-                    <span className={isPending ? 'text-rose-400 font-mono text-xs self-center' : 'text-[var(--text-muted)] font-mono'}>
+                    <span className={isPending ? 'text-rose-400 font-mono text-xs shrink-0' : 'text-[var(--text-muted)] font-mono text-xs shrink-0 tabular-nums'}>
                       {isPending ? 'No Qs' : `${prog}%`}
                     </span>
                   </div>
@@ -166,7 +182,7 @@ export default function DashboardPage() {
                     <div className="h-1 w-full rounded-full border border-dashed border-rose-500/40 bg-rose-500/10" />
                   ) : (
                     <div className="h-1 w-full bg-[var(--bg-secondary)] rounded-full overflow-hidden">
-                      <div className="h-full bg-[var(--accent-violet)] rounded-full" style={{width: `${prog}%`}}></div>
+                      <div className="h-full bg-[var(--accent-violet)] rounded-full transition-all duration-300" style={{width: `${prog}%`}}></div>
                     </div>
                   )}
                 </div>
