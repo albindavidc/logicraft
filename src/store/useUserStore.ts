@@ -1,0 +1,127 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { User } from 'firebase/auth';
+import { syncUserProgressToCloud } from '../lib/firebase';
+
+export interface ActivityEntry {
+  date: string;
+  count: number;
+}
+
+interface UserState {
+  authUser: User | null;
+  solvedProblems: number[];
+  attemptedProblems: number[];
+  topicProgress: Record<string, number>;
+  streak: number;
+  xp: number;
+  accuracy: number;
+  totalAttempts: number;
+  correctAttempts: number;
+  activityLog: ActivityEntry[];
+  
+  markSolved: (problemId: number, isCorrect: boolean, topicId: string, totalProblemsInTopic: number) => void;
+  getTopicProgress: (topicId: string) => number;
+}
+
+export const useUserStore = create<UserState>()(
+  persist(
+    (set, get) => ({
+      authUser: null,
+      solvedProblems: [],
+      attemptedProblems: [],
+      topicProgress: {},
+      streak: 0,
+      xp: 0,
+      accuracy: 0,
+      totalAttempts: 0,
+      correctAttempts: 0,
+      activityLog: [],
+      
+      markSolved: (problemId, isCorrect, topicId, totalProblemsInTopic) => {
+        set((state) => {
+          const solved = new Set(state.solvedProblems);
+          const attempted = new Set(state.attemptedProblems);
+          const topicProgressMap = { ...state.topicProgress };
+          let currentXp = state.xp;
+          let newCorrectAttempts = state.correctAttempts;
+          const newTotalAttempts = state.totalAttempts + 1;
+          
+          attempted.add(problemId);
+          
+          if (isCorrect) {
+            if (!solved.has(problemId)) {
+              solved.add(problemId);
+              currentXp += 10;
+              topicProgressMap[topicId] = Math.min(100, Math.floor(((topicProgressMap[topicId] || 0) + (100 / totalProblemsInTopic))));
+            }
+            newCorrectAttempts += 1;
+          }
+
+          // Activity log and streak
+          const today = new Date().toISOString().split('T')[0];
+          const log = [...state.activityLog];
+          const todayEntryIndex = log.findIndex(e => e.date === today);
+          let newStreak = state.streak;
+
+          if (todayEntryIndex >= 0) {
+            log[todayEntryIndex].count += 1;
+          } else {
+            log.push({ date: today, count: 1 });
+            // Calculate streak
+            if (log.length > 1) {
+              const prevDateStr = log[log.length - 2].date;
+              const prevDate = new Date(prevDateStr);
+              const currentDate = new Date(today);
+              const diffTime = Math.abs(currentDate.getTime() - prevDate.getTime());
+              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+              
+              if (diffDays === 1) {
+                newStreak += 1;
+              } else if (diffDays > 1) {
+                newStreak = 1;
+              }
+            } else {
+              newStreak = 1;
+            }
+          }
+
+          return {
+            solvedProblems: Array.from(solved),
+            attemptedProblems: Array.from(attempted),
+            xp: currentXp,
+            correctAttempts: newCorrectAttempts,
+            totalAttempts: newTotalAttempts,
+            accuracy: newTotalAttempts > 0 ? Math.round((newCorrectAttempts / newTotalAttempts) * 100) : 0,
+            topicProgress: topicProgressMap,
+            activityLog: log,
+            streak: newStreak
+          };
+        });
+
+        // Trigger sync after state update
+        if (get().authUser) {
+          syncUserProgressToCloud();
+        }
+      },
+
+      getTopicProgress: (topicId) => {
+        return get().topicProgress[topicId] || 0;
+      }
+    }),
+    {
+      name: 'logicraft-user-storage',
+      partialize: (state) => ({ 
+        solvedProblems: state.solvedProblems,
+        attemptedProblems: state.attemptedProblems,
+        topicProgress: state.topicProgress,
+        streak: state.streak,
+        xp: state.xp,
+        accuracy: state.accuracy,
+        totalAttempts: state.totalAttempts,
+        correctAttempts: state.correctAttempts,
+        activityLog: state.activityLog
+      })
+    }
+  )
+);

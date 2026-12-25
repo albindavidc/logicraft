@@ -1,0 +1,7 @@
+{
+  "name": "Logicraft",
+  "description": "Aptitude Cracker: A Neon Noir platform for mastering aptitude topics with 38-day structured program.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  
+}
