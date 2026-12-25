@@ -1,106 +1,84 @@
-# Logicraft - Aptitude Cracker
+# Logicraft — Aptitude Cracker
 
-![Logicraft](public/favicon.svg)
+**Logicraft** is a Neon Noir aptitude preparation platform featuring a structured **77-topic curriculum**, **463 practice problems**, **30 formula cheat sheets** with downloadable packs, **Google Sign-In**, a **global leaderboard**, and **shareable `/:username` profiles** with GitHub-style streak heatmaps.
 
-**Logicraft** is a modern, Neon Noir themed platform designed to help users master aptitude topics through a structured, comprehensive curriculum. Whether preparing for competitive programming, placement drives, or entrance exams, Logicraft provides an intensive 55-module program covering Quantitative Aptitude, Logical Reasoning, and Verbal Ability.
+No AI APIs or chatbots are used in this application.
 
-## 🚀 Project Overview
+## Core Sections
 
-The platform is built to eliminate guesswork and foster genuine problem-solving skills. By tracking progress, categorizing difficulties, and providing a clean, distraction-free glassmorphic UI, Logicraft offers an unparalleled learning experience. 
+- **Quantitative Aptitude**: 37 topics covering Percentages, Ratio & Proportion, Time & Work, SI/CI, Speed & Distance, Number System, Probability, Geometry, Statistics, Progressions, and more.
+- **Logical Reasoning**: 22 topics covering Seating Arrangements, Puzzles, Coding-Decoding, Syllogisms, Calendars, Clocks, and Series.
+- **Verbal Ability**: 18 topics covering Grammar, Reading Comprehension, Vocabulary, Para Jumbles, and Critical Reasoning.
+- **Formula Cheat Sheet (`/formulas`)**: 30 compact reference sheets with KaTeX rendering, 10 high-resolution poster charts, reference tables, worked examples, and per-topic / full-category downloads (`.zip`, printable `.html`, `.md`, `.jpg`/`.png`).
+- **Profiles & Streaks (`/:username`)**: Profiles are created exclusively for signed-in users with custom handles, bios, daily contribution heatmaps, active days tracking, and mastery breakdowns.
 
-### Core Sections:
-- **Quantitative Aptitude**: 26 core topics ranging from Number System to Trigonometry.
-- **Logical Reasoning**: 16 topics covering puzzles, seating arrangements, syllogisms, and more.
-- **Verbal Ability**: 13 topics focused on comprehension, grammar, and vocabulary.
-
-## ✨ Key Features
-
-- **Comprehensive Master Curriculum**: 55 meticulously structured modules across three core domains.
-- **Advanced Filtering & Pagination**: Filter problems by Category, Topic, Difficulty (Easy, Medium, Hard), and Status (Solved, Unsolved). Seamless pagination controls with dynamic page sizing (10, 20, 50, 100, All).
-- **Interactive Problem Workspace**: A distraction-free solving interface with integrated hints, step-by-step solutions, and immediate feedback (powered by `canvas-confetti` and `react-hot-toast`).
-- **Mathematical Rendering**: Native support for complex mathematical formulas and equations using KaTeX.
-- **Progress Tracking**: A personalized Dashboard to monitor your curriculum progress, track solved problems, and visualize daily activity.
-- **Modern UI/UX**: Features a "Neon Noir" aesthetic with glassmorphic cards, smooth page transitions using Framer Motion, and fully responsive design for mobile and desktop.
-- **Local Persistence**: State management built with Zustand to seamlessly track your problem-solving journey across sessions.
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
-├── public/                 # Static assets (including favicon)
-├── src/                    # Main source code
-│   ├── components/         # Reusable UI components
-│   │   └── layout/         # Sidebar, TopNavbar, Main Layout wrappers
-│   ├── data/               # Static data sources (topics, problems lists)
-│   ├── pages/              # Application views
-│   │   ├── DashboardPage   # Overview of user progress
-│   │   ├── HomePage        # Landing page and platform introduction
-│   │   ├── ProblemsPage    # Filterable and paginated problem bank
-│   │   ├── ProblemDetailPage # Individual problem view & solving interface
-│   │   ├── TopicsPage      # Complete master curriculum and roadmap
-│   │   ├── LeaderboardPage # User rankings
-│   │   └── ProfilePage     # User profile and settings
-│   ├── store/              # Zustand state management
-│   │   ├── useFilterStore  # Manages table filters and pagination state
-│   │   └── useUserStore    # Manages user progress and solved problems
-│   ├── utils/              # Utility functions (e.g., classname merging)
-│   ├── App.tsx             # Main routing configuration
-│   └── main.tsx            # Application entry point
-├── index.html              # HTML template
-├── package.json            # Dependencies and scripts
-├── tailwind.config.js      # Tailwind CSS configuration (if ejected, else via vite/css)
-└── vite.config.ts          # Vite configuration
+├── public/
+│   ├── assets/aistudio/         # 10 active formula poster images
+│   └── favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── formulas/            # DownloadMenu, FormulaCard, MathFormula, PosterLightbox, ReferenceBlocks
+│   │   ├── layout/              # Layout, Sidebar, TopNavbar
+│   │   └── profile/             # StreakHeatmap
+│   ├── data/
+│   │   ├── formulas.ts          # Sheet types, Percentages sheet & combined export
+│   │   ├── formulaSheetsQuant.ts
+│   │   ├── formulaSheetsExtendedQuant.ts
+│   │   ├── formulaSheetsAdvancedQuant.ts
+│   │   ├── formulaSheetsPrep.ts
+│   │   ├── problems.ts          # 463 categorized practice problems
+│   │   └── topics.ts            # 77 curriculum topics
+│   ├── lib/
+│   │   └── firebase.ts          # Firebase Auth & Firestore sync/profile helpers
+│   ├── pages/
+│   │   ├── DashboardPage.tsx
+│   │   ├── FormulasPage.tsx
+│   │   ├── HomePage.tsx
+│   │   ├── LeaderboardPage.tsx
+│   │   ├── ProblemDetailPage.tsx
+│   │   ├── ProblemsPage.tsx
+│   │   ├── ProfilePage.tsx
+│   │   └── TopicsPage.tsx
+│   ├── store/
+│   │   ├── useFilterStore.ts
+│   │   └── useUserStore.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── utils/
+│   │   ├── cn.ts
+│   │   ├── formulaDownload.ts
+│   │   └── streak.ts
+│   ├── App.tsx
+│   ├── index.css                # Tailwind v4 global styles & theme tokens
+│   └── main.tsx
+├── firebase-applet-config.json
+├── firebase-blueprint.json
+├── firestore.rules
+├── index.html
+├── package.json
+├── vercel.json                  # SPA rewrite for direct /:username routes
+└── vite.config.ts
 ```
 
-## 🛠️ Setup and Installation
+## Setup & Commands
 
-### Prerequisites
-Make sure you have Node.js (v18 or higher recommended) and npm installed.
+```bash
+npm install
+npm run dev      # Start dev server on port 3000
+npm run lint     # Type-check with tsc --noEmit
+npm run build    # Production build to dist/
+```
 
-### Installation Steps
+## Tech Stack
 
-1. **Clone or Download the Repository:**
-   ```bash
-   git clone <repository-url>
-   cd logicraft
-   ```
-
-2. **Install Dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the Development Server:**
-   ```bash
-   npm run dev
-   ```
-   The application will run on `http://localhost:3000` by default.
-
-4. **Build for Production:**
-   ```bash
-   npm run build
-   ```
-   The compiled assets will be available in the `dist/` directory.
-
-## 📖 Usage Guidelines
-
-1. **Explore the Curriculum:** Start at the **Home** or **Topics** page to view the 55-module master list. Each topic is color-coded by category (Cyan for Quants, Amber for Logical, Violet for Verbal).
-2. **Practice Problems:** Navigate to the **Problems** section. Use the dropdown filters at the top to narrow down by category or difficulty. You can customize how many problems you see per page using the pagination options at the bottom.
-3. **Track Your Progress:** Once you solve a problem, mark it as completed. Your **Dashboard** will automatically update to reflect your completion percentage and overall progression through the curriculum.
-
-## 📦 Tech Stack & Dependencies
-
-Logicraft is built with a modern, robust React ecosystem:
-
-- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Routing**: [React Router DOM](https://reactrouter.com/) (v7)
-- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) (v4)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Charts & Visualization**: [Recharts](https://recharts.org/)
-- **UI Primitives**: Radix UI
-- **Typography & Markdown**: React Markdown, Remark Math, Rehype Katex (for rendering mathematical formulas)
-
----
-
-*Built for those who want to stop guessing and start solving.*
+- React 19, Vite 6, TypeScript
+- React Router DOM 7
+- Tailwind CSS 4 (`@tailwindcss/vite`, `@tailwindcss/typography`)
+- Zustand (local persistence)
+- Firebase Auth (Google Sign-In) & Cloud Firestore
+- KaTeX, React Markdown (`remark-math`, `rehype-katex`)
+- JSZip (category download packs)
+- Framer Motion, Recharts, Lucide React, Canvas Confetti, React Hot Toast

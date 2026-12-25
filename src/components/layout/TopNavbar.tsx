@@ -1,7 +1,5 @@
-import { Search, Flame, Zap, Bell, Code2, Sigma } from 'lucide-react';
+import { Search, Flame, Code2, Sigma } from 'lucide-react';
 import { useUserStore } from '../../store/useUserStore';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { signInWithGoogle, signOutUser } from '../../lib/firebase';
 import { getActiveUsername } from '../../utils/streak';
@@ -9,11 +7,6 @@ import { getActiveUsername } from '../../utils/streak';
 export default function TopNavbar() {
   const { streak, xp, authUser, username } = useUserStore();
   const activeUsername = getActiveUsername(authUser, username);
-  const [mounted, setMounted] = useState(false);
-  
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
     <header className="h-16 px-4 md:px-8 flex items-center justify-between border-b border-white/5 bg-[var(--bg-primary)]/50 backdrop-blur-sm sticky top-0 z-10 w-full">

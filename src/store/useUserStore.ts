@@ -25,7 +25,7 @@ interface UserState {
   activityLog: ActivityEntry[];
   
   setProfileMeta: (meta: { username?: string; bio?: string }) => void;
-  markSolved: (problemId: number, isCorrect: boolean, topicId: string, totalProblemsInTopic: number) => void;
+  markSolved: (problemId: number, isCorrect: boolean, topicId: string, totalProblemsInTopic: number, xpReward?: number) => void;
   getTopicProgress: (topicId: string) => number;
 }
 
@@ -52,7 +52,7 @@ export const useUserStore = create<UserState>()(
         }));
       },
       
-      markSolved: (problemId, isCorrect, topicId, totalProblemsInTopic) => {
+      markSolved: (problemId, isCorrect, topicId, totalProblemsInTopic, xpReward = 300) => {
         set((state) => {
           const solved = new Set(state.solvedProblems);
           const attempted = new Set(state.attemptedProblems);
@@ -66,7 +66,7 @@ export const useUserStore = create<UserState>()(
           if (isCorrect) {
             if (!solved.has(problemId)) {
               solved.add(problemId);
-              currentXp += 10;
+              currentXp += xpReward;
               topicProgressMap[topicId] = Math.min(100, Math.floor(((topicProgressMap[topicId] || 0) + (100 / totalProblemsInTopic))));
             }
             newCorrectAttempts += 1;

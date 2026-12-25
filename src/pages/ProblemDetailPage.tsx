@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { PROBLEMS } from '../data/problems';
 import { TOPICS } from '../data/topics';
 import { useUserStore } from '../store/useUserStore';
+import { getProblemXp } from '../utils/xp';
 import { ArrowLeft, Clock, Lightbulb, MessageSquare, BookOpen, CheckCircle2, ChevronRight, ChevronLeft } from 'lucide-react';
 import { cn } from '../utils/cn';
 import ReactMarkdown from 'react-markdown';
@@ -48,12 +49,13 @@ export default function ProblemDetailPage() {
     
     const topicObj = TOPICS.find(t => t.name === problem.topic);
     const topicTotal = PROBLEMS.filter(p => p.topic === problem.topic).length || 1;
+    const rewardXp = getProblemXp(problem.difficulty);
     // Call zustand store
-    markSolved(problem.id, isCorrect, topicObj?.id ?? problem.topic, topicTotal);
+    markSolved(problem.id, isCorrect, topicObj?.id ?? problem.topic, topicTotal, rewardXp);
     
     if (isCorrect) {
       if (!solvedProblems.includes(problem.id)) {
-        toast.success('+10 XP! Brilliant job.', { icon: '⚡' });
+        toast.success(`+${rewardXp} XP! Brilliant job.`, { icon: '⚡' });
       } else {
         toast.success('Correct!');
       }
