@@ -35,7 +35,22 @@ const CATEGORY_ORDER: Category[] = [
 
 const DIFFICULTY_ORDER: Difficulty[] = ['Easy', 'Medium', 'Hard'];
 
-const IMPORTANT_TOPIC_IDS = ['t1', 't4', 't9', 't29_m', 't49_m'] as const;
+const IMPORTANT_TOPIC_IDS = [
+  // Quantitative Aptitude (7)
+  't1',    // Percentages
+  't4',    // Ratio & Proportions
+  't46_m', // Average
+  't14_m', // Probability
+  't26_m', // Calendar
+  't59_m', // Arithmetic Aptitude & Word Problems
+  't9',    // Time & Work
+  // Logical Reasoning (5)
+  't29_m', // Recognising Patterns
+  't49_m', // Alphabet Series
+  't50_m', // Coding and Decoding
+  't33_m', // Seating Arrangement
+  't54_m', // Logical Puzzles
+] as const;
 
 const CATEGORY_META: Record<
   Category,
@@ -219,9 +234,9 @@ export default function TopicsPage() {
 
   // High-priority Important Topics grouped strictly into their respective categories
   const importantSections = useMemo(() => {
-    const idOrder = new Map<string, number>(IMPORTANT_TOPIC_IDS.map((id, i) => [id, i]));
-    const importantTopics = TOPICS.filter((t) => idOrder.has(t.id)).sort(
-      (a, b) => (idOrder.get(a.id) ?? 0) - (idOrder.get(b.id) ?? 0)
+    const importantIdSet = new Set<string>(IMPORTANT_TOPIC_IDS);
+    const importantTopics = TOPICS.filter((t) => importantIdSet.has(t.id)).sort(
+      (a, b) => a.day - b.day
     );
 
     const visibleTopics = importantTopics.filter((t) => {
