@@ -153,9 +153,10 @@ export default function ProblemsPage() {
               onChange={(e) => setTopicFilter(e.target.value)}
               className="w-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-1 rounded-lg px-3 py-2 text-sm text-white focus:border-[var(--accent-cyan)] outline-none appearance-none cursor-pointer"
             >
-              <option value="All" className="bg-[var(--bg-primary)] text-white">All Topics</option>
+              <option value="All" className="bg-[var(--bg-primary)] text-white">All Topics ({PROBLEMS.length})</option>
               {TOPICS.filter(t => categoryFilter === 'All' || t.category === categoryFilter).map(t => {
-                const isPending = (topicCounts[t.name] ?? 0) === 0;
+                const count = topicCounts[t.name] ?? 0;
+                const isPending = count === 0;
                 return (
                   <option
                     key={t.id}
@@ -165,7 +166,7 @@ export default function ProblemsPage() {
                       isPending ? 'text-rose-400' : 'text-white'
                     )}
                   >
-                    {isPending ? `${t.name} (No Qs yet)` : t.name}
+                    {isPending ? `${t.name} (0)` : `${t.name} (${count})`}
                   </option>
                 );
               })}
@@ -176,6 +177,24 @@ export default function ProblemsPage() {
 
       {/* Main Problem List */}
       <main className="flex-1 glass-card overflow-hidden flex flex-col">
+        <div className="px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-slate-300">
+            <span className="font-mono font-semibold text-white tabular-nums">{totalItems}</span>
+            <span className="text-slate-400">
+              {totalItems === 1 ? 'problem' : 'problems'}
+              {totalItems !== PROBLEMS.length ? ` of ${PROBLEMS.length}` : ' total'}
+            </span>
+          </div>
+          {topicFilter !== 'All' && (
+            <button
+              type="button"
+              onClick={() => setTopicFilter('All')}
+              className="font-mono text-[11px] text-[var(--accent-cyan)] hover:underline"
+            >
+              {topicFilter} ×
+            </button>
+          )}
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>

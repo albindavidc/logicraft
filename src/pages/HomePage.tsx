@@ -42,6 +42,7 @@ export default function HomePage() {
       const minDay = items.length > 0 ? items[0].day : 0;
       const maxDay = items.length > 0 ? items[items.length - 1].day : 0;
       const pendingCount = items.filter((t) => (problemCounts[t.name] ?? 0) === 0).length;
+      const totalQuestions = items.reduce((sum, t) => sum + (problemCounts[t.name] ?? 0), 0);
       const rangeLabel =
         items.length > 0
           ? `${String(minDay).padStart(2, '0')}–${String(maxDay).padStart(2, '0')}`
@@ -50,6 +51,7 @@ export default function HomePage() {
         category,
         color,
         count: items.length,
+        totalQuestions,
         pendingCount,
         rangeLabel,
         items,
@@ -219,9 +221,9 @@ export default function HomePage() {
                       {section.category}
                     </h3>
                     <div className="text-xs font-mono text-slate-400 mt-1 tabular-nums">
-                      Modules {section.rangeLabel}
+                      Modules {section.rangeLabel} · {section.totalQuestions} Qs
                       {section.pendingCount > 0 && (
-                        <span className="text-rose-400"> · {section.pendingCount} no Qs</span>
+                        <span className="text-rose-400"> · {section.pendingCount} pending</span>
                       )}
                     </div>
                   </div>
@@ -239,7 +241,8 @@ export default function HomePage() {
               <div className="p-4 flex-1 relative max-h-[420px] overflow-y-auto custom-scrollbar">
                 <ul className="space-y-1.5">
                   {section.items.map((topic) => {
-                    const isPending = (problemCounts[topic.name] ?? 0) === 0;
+                    const qCount = problemCounts[topic.name] ?? 0;
+                    const isPending = qCount === 0;
                     const cleanName = stripTopicNumber(topic.name);
                     const numLabel = String(topic.day).padStart(2, '0');
 
@@ -279,11 +282,14 @@ export default function HomePage() {
                           >
                             {cleanName}
                           </span>
-                          {isPending && (
-                            <span className="font-mono text-[10px] text-rose-400 whitespace-nowrap shrink-0">
-                              No Qs
-                            </span>
-                          )}
+                          <span
+                            className={cn(
+                              'font-mono text-[10px] tabular-nums whitespace-nowrap shrink-0',
+                              isPending ? 'text-rose-400' : 'text-slate-500'
+                            )}
+                          >
+                            {isPending ? 'No Qs' : `${qCount} Qs`}
+                          </span>
                         </button>
                       </li>
                     );

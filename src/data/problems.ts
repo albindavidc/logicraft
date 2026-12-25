@@ -697,6 +697,32 @@ export const PROBLEMS: Problem[] = [
     "acceptanceRate": 60
   },
   {
+    "id": 453,
+    "title": "Boys and Girls Ratio Change",
+    "dayNumber": 3,
+    "topic": "3. Ratio & Proportions",
+    "difficulty": "Medium",
+    "statement": "The ratio of boys to girls in a class is 7:5. If 8 boys leave and 8 girls join, the numbers of boys and girls become equal. How many students were originally in the class?",
+    "options": [
+      "72",
+      "84",
+      "96",
+      "108"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Let the original number of boys be 7k and girls be 5k.\n\nAfter the change:\n7k - 8 = 5k + 8\n2k = 16\nk = 8\n\nTotal students originally = 7k + 5k = 12k = 12 × 8 = **96**.",
+    "hints": [
+      "Express the boys and girls as 7k and 5k.",
+      "Set the adjusted counts equal and solve for k, then find 12k."
+    ],
+    "tags": [
+      "interview",
+      "ratio",
+      "algebra"
+    ],
+    "acceptanceRate": 83.6
+  },
+  {
     "statement": "The present age of A is 20 years. What will be A's age after 8 years?",
     "dayNumber": 4,
     "topic": "4. Problems on Ages",
@@ -1845,6 +1871,32 @@ export const PROBLEMS: Problem[] = [
     ],
     "acceptanceRate": 85,
     "id": 270
+  },
+  {
+    "id": 460,
+    "title": "Erased Number from 1 to 10",
+    "dayNumber": 10,
+    "topic": "10. Average",
+    "difficulty": "Easy",
+    "statement": "The numbers 1 to 10 are written on a board. You erase one number, and the average of the remaining nine numbers becomes 6. Which number did you erase?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Calculate the sum before and after erasing:\n\n- Sum of numbers 1 to 10 = (10 × 11) / 2 = **55**\n- Sum of remaining 9 numbers = 9 × 6 = **54**\n\nErased number = 55 - 54 = **1**.",
+    "hints": [
+      "Use the formula n(n + 1)/2 to find the sum from 1 to 10.",
+      "Multiply the new average by the count of remaining numbers (9)."
+    ],
+    "tags": [
+      "interview",
+      "average",
+      "number-sum"
+    ],
+    "acceptanceRate": 89.2
   },
   {
     "title": "Amount on SI",
@@ -5069,6 +5121,32 @@ export const PROBLEMS: Problem[] = [
     "id": 260
   },
   {
+    "id": 455,
+    "title": "Day of Week: August to September",
+    "dayNumber": 24,
+    "topic": "24. Calendar",
+    "difficulty": "Easy",
+    "statement": "If 15 August falls on a Friday, what day of the week will 2 September fall on in the same year?",
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "correctAnswer": 1,
+    "explanation": "August has **31 days**.\n\n- Remaining days in August: 31 - 15 = 16 days\n- Days in September: 2 days\n- Total days elapsed: 16 + 2 = 18 days\n\nFind odd days: 18 ÷ 7 gives a remainder of **4**.\n\nCounting 4 days after Friday: Saturday (1), Sunday (2), Monday (3), **Tuesday (4)**.",
+    "hints": [
+      "Remember that August has 31 days.",
+      "Divide the total number of days between the dates by 7 and use the remainder."
+    ],
+    "tags": [
+      "interview",
+      "calendar",
+      "odd-days"
+    ],
+    "acceptanceRate": 86
+  },
+  {
     "statement": "Which department has the highest number of employees?",
     "dayNumber": 25,
     "topic": "25. Charts & Graph Interpretation",
@@ -5297,6 +5375,32 @@ export const PROBLEMS: Problem[] = [
     ],
     "acceptanceRate": 85,
     "id": 280
+  },
+  {
+    "id": 454,
+    "title": "Chickens and Goats Heads & Legs",
+    "dayNumber": 26,
+    "topic": "26. Arithmetic Aptitude & Word Problems",
+    "difficulty": "Easy",
+    "statement": "A farmer has chickens and goats. There are 20 heads and 56 legs in total. How many goats are there?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Let chickens = c and goats = g.\n\n- Heads: c + g = 20\n- Legs: 2c + 4g = 56\n\nDivide the legs equation by 2:\nc + 2g = 28\n\nSubtract the heads equation:\n(c + 2g) - (c + g) = 28 - 20\ng = **8 goats** (and 12 chickens).",
+    "hints": [
+      "Every animal has 1 head; chickens have 2 legs and goats have 4 legs.",
+      "Form two linear equations and eliminate chickens."
+    ],
+    "tags": [
+      "interview",
+      "word-problem",
+      "equations"
+    ],
+    "acceptanceRate": 88.5
   },
   {
     "title": "Water added to Milk",
@@ -8289,6 +8393,32 @@ export const PROBLEMS: Problem[] = [
     "id": 370
   },
   {
+    "id": 452,
+    "title": "Letter Shift Code: CLOUD to BRAIN",
+    "dayNumber": 49,
+    "topic": "49. Coding and Decoding",
+    "difficulty": "Easy",
+    "statement": "In a certain code, **CLOUD** is written as **DMPVE**. How would **BRAIN** be written using the same pattern?",
+    "options": [
+      "CSBJO",
+      "CSBIO",
+      "BQZHM",
+      "DTBKP"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Each letter in **CLOUD** is shifted forward by **+1** in the alphabet:\n\n- C → D\n- L → M\n- O → P\n- U → V\n- D → E\n\nApplying **+1** to each letter of **BRAIN**:\n- B → C\n- R → S\n- A → B\n- I → J\n- N → O\n\nSo **BRAIN** is coded as **CSBJO**.",
+    "hints": [
+      "Compare each letter of CLOUD with the corresponding letter of DMPVE.",
+      "Notice the uniform alphabet shift applied to every position."
+    ],
+    "tags": [
+      "interview",
+      "coding",
+      "cipher"
+    ],
+    "acceptanceRate": 91.4
+  },
+  {
     "statement": "Five friends A, B, C, D, and E sit in a row. A sits at one end. Where can A be seated?",
     "dayNumber": 55,
     "topic": "55. Seating Arrangement",
@@ -8517,6 +8647,214 @@ export const PROBLEMS: Problem[] = [
     ],
     "acceptanceRate": 85,
     "id": 330
+  },
+  {
+    "id": 451,
+    "title": "Six People Standing in a Row",
+    "dayNumber": 55,
+    "topic": "55. Seating Arrangement",
+    "difficulty": "Medium",
+    "statement": "Six people — P, Q, R, S, T, and U — are standing in a row. P is to the left of Q but to the right of R. S is to the right of Q. T is to the left of R, and U is to the right of S. Who is standing third from the left?",
+    "options": [
+      "R",
+      "P",
+      "Q",
+      "S"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Build the relative order step by step:\n\n1. P is to the right of R and left of Q: R – P – Q\n2. S is to the right of Q: R – P – Q – S\n3. T is to the left of R: T – R – P – Q – S\n4. U is to the right of S: T – R – P – Q – S – U\n\nCounting from the left: 1st is T, 2nd is R, **3rd is P**.",
+    "hints": [
+      "Chain the clues involving P, R, and Q first.",
+      "Place T to the far left of R and U to the far right of S."
+    ],
+    "tags": [
+      "interview",
+      "seating",
+      "linear"
+    ],
+    "acceptanceRate": 84.2
+  },
+  {
+    "id": 456,
+    "title": "Bridge and Lamp Crossing Puzzle",
+    "dayNumber": 56,
+    "topic": "56. Logical Puzzles",
+    "difficulty": "Hard",
+    "statement": "Four people need to cross a bridge at night. They have one lamp, and anyone crossing must carry it. Their individual crossing times are **1, 2, 5, and 10 minutes**. When two people cross together, they move at the slower person’s speed. The lamp must be carried back if anyone still needs to cross. What is the minimum time needed for all four people to cross?",
+    "options": [
+      "15 minutes",
+      "17 minutes",
+      "18 minutes",
+      "19 minutes"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The greedy approach (using 1 to escort everyone) takes 19 minutes, but pairing the two slowest people together is faster:\n\n1. **1 and 2** cross → 2 min (elapsed: 2)\n2. **1** returns with the lamp → 1 min (elapsed: 3)\n3. **5 and 10** cross together → 10 min (elapsed: 13)\n4. **2** returns with the lamp → 2 min (elapsed: 15)\n5. **1 and 2** cross → 2 min (elapsed: **17 minutes**)\n\nSo the minimum crossing time is **17 minutes**.",
+    "hints": [
+      "Avoid having the 5-minute and 10-minute people cross in separate trips.",
+      "Send the 1 and 2 across first so one of them is ready on the far side to bring the lamp back after 5 and 10 cross."
+    ],
+    "tags": [
+      "interview",
+      "puzzle",
+      "optimization"
+    ],
+    "acceptanceRate": 62.4
+  },
+  {
+    "id": 457,
+    "title": "Three Mislabelled Fruit Boxes",
+    "dayNumber": 56,
+    "topic": "56. Logical Puzzles",
+    "difficulty": "Medium",
+    "statement": "Three boxes contain only apples, only oranges, and a mixture of both. They are labelled “Apples,” “Oranges,” and “Mixed,” but **every label is wrong**. You can pick one fruit from one box without looking inside. Which box should you pick from to correctly label all three boxes?",
+    "options": [
+      "The box labelled “Apples”",
+      "The box labelled “Oranges”",
+      "The box labelled “Mixed”",
+      "It is impossible with just one pick"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Pick one fruit from the box labelled **“Mixed”**.\n\nBecause every label is wrong, “Mixed” cannot contain a mixture — it must hold **only apples** or **only oranges**.\n\n- Suppose you draw an **apple**: then “Mixed” is actually **Apples**. The box labelled “Oranges” cannot be Oranges (wrong label) and cannot be Apples (already identified), so it must be **Mixed**. The remaining box (“Apples”) must be **Oranges**.\n- By symmetry, if you draw an **orange**, “Mixed” is **Oranges**, “Apples” is **Mixed**, and “Oranges” is **Apples**.",
+    "hints": [
+      "Use the fact that EVERY label is wrong — which box gives you the most certainty from a single fruit?",
+      "If a box cannot contain a mixture, one single fruit reveals its entire content."
+    ],
+    "tags": [
+      "interview",
+      "puzzle",
+      "deduction"
+    ],
+    "acceptanceRate": 78.9
+  },
+  {
+    "id": 458,
+    "title": "Eight Balls and Balance Scale",
+    "dayNumber": 56,
+    "topic": "56. Logical Puzzles",
+    "difficulty": "Medium",
+    "statement": "You have eight identical-looking balls. One is heavier than the others. You have a balance scale but no weights. What is the best first weighing to guarantee finding the heavier ball in just **two weighings**?",
+    "options": [
+      "Weigh 4 balls against 4 balls",
+      "Weigh 3 balls against 3 balls, leaving 2 aside",
+      "Weigh 2 balls against 2 balls, leaving 4 aside",
+      "Weigh 1 ball against 1 ball, leaving 6 aside"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Divide the 8 balls into groups of **3, 3, and 2**.\n\n**Weighing 1:** Weigh **3 vs 3**.\n- **Case A (balanced):** The heavier ball is among the 2 left aside. Weigh those 1 vs 1 in **Weighing 2** to find it.\n- **Case B (one side heavier):** The heavier ball is in the heavier group of 3. Pick any 2 from that group and weigh 1 vs 1 in **Weighing 2** — if balanced, the 3rd ball is heavier; otherwise, the heavier pan wins.\n\nSplitting into 4 vs 4 leaves 4 candidates after Weighing 1, which cannot be resolved in a single extra weighing.",
+    "hints": [
+      "A balance scale has three outcomes: left heavier, right heavier, or balanced.",
+      "In one weighing you can distinguish at most 3 candidates — so make sure no branch leaves more than 3 balls."
+    ],
+    "tags": [
+      "interview",
+      "puzzle",
+      "weighing"
+    ],
+    "acceptanceRate": 75.3
+  },
+  {
+    "id": 459,
+    "title": "Measuring 4 Litres with 3L and 5L Jugs",
+    "dayNumber": 56,
+    "topic": "56. Logical Puzzles",
+    "difficulty": "Medium",
+    "statement": "You have an empty 3-litre container and an empty 5-litre container, with no measurement markings. You have unlimited water and can fill, empty, or pour water between the containers. Which sequence successfully measures **exactly 4 litres**?",
+    "options": [
+      "Fill 3L → pour into 5L → fill 3L → pour into 5L until full (leaves 1L) → empty 5L → pour 1L into 5L → fill 3L → pour into 5L",
+      "Fill 5L → pour into 3L until full → empty 5L → pour 3L into 5L",
+      "Fill 3L → pour into 5L → empty 5L → fill 3L",
+      "Fill 5L → pour into 3L → pour 3L out → fill 5L again → stop"
+    ],
+    "correctAnswer": 0,
+    "explanation": "There are two classic valid sequences:\n\n**Method 1 (Starting with 3L — Option A):**\n1. Fill 3L → pour into 5L (5L has 3L).\n2. Fill 3L → pour 2L into 5L until full (3L has 1L left).\n3. Empty 5L → pour 1L from 3L into 5L.\n4. Fill 3L → pour into 5L → **1 + 3 = 4 litres** in the 5L container.\n\n**Method 2 (Starting with 5L — even shorter):**\n1. Fill 5L → pour into 3L (5L has 2L left).\n2. Empty 3L → pour 2L from 5L into 3L.\n3. Fill 5L → pour 1L into 3L until full → **4 litres remain** in the 5L container.",
+    "hints": [
+      "Use the difference between 5L and 3L (or 6L and 5L) to isolate 1L or 2L.",
+      "Once you hold 1L in the 5L jug, adding a full 3L jug gives 4L."
+    ],
+    "tags": [
+      "interview",
+      "puzzle",
+      "water-jug"
+    ],
+    "acceptanceRate": 81.7
+  },
+  {
+    "id": 461,
+    "title": "Lily Patch Doubling Problem",
+    "dayNumber": 56,
+    "topic": "56. Logical Puzzles",
+    "difficulty": "Easy",
+    "statement": "A lily patch on a pond doubles in size every day. It takes 48 days to cover the whole pond. On which day did it cover half the pond?",
+    "options": [
+      "Day 24",
+      "Day 46",
+      "Day 47",
+      "Day 45"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Because the patch **doubles in size every single day**, it must have been half the size of the pond on the **day immediately before** it covered the whole pond.\n\nFull pond on Day 48 → Half pond on **Day 47**.",
+    "hints": [
+      "Work backwards from Day 48 instead of starting from Day 1.",
+      "What happens when you reverse “doubling every day”?"
+    ],
+    "tags": [
+      "interview",
+      "puzzle",
+      "exponential"
+    ],
+    "acceptanceRate": 93.1
+  },
+  {
+    "id": 462,
+    "title": "Cooking 3 Rotis in Minimum Time",
+    "dayNumber": 56,
+    "topic": "56. Logical Puzzles",
+    "difficulty": "Medium",
+    "statement": "You need to cook 3 rotis. Each roti must be cooked 1 minute on each side, and the pan holds only 2 rotis at a time. What is the minimum time needed?",
+    "options": [
+      "3 minutes",
+      "4 minutes",
+      "5 minutes",
+      "6 minutes"
+    ],
+    "correctAnswer": 0,
+    "explanation": "There are 3 rotis × 2 sides = **6 roti-sides** to cook, and the pan cooks **2 sides per minute**:\n\n- **Minute 1:** Roti A (side 1) + Roti B (side 1)\n- **Minute 2:** Roti A (side 2) + Roti C (side 1)\n- **Minute 3:** Roti B (side 2) + Roti C (side 2)\n\nAll three rotis are cooked on both sides in **3 minutes**.",
+    "hints": [
+      "You do not have to keep the same roti in the pan for two consecutive minutes.",
+      "Count the total number of sides that need cooking and divide by the pan capacity."
+    ],
+    "tags": [
+      "interview",
+      "puzzle",
+      "scheduling"
+    ],
+    "acceptanceRate": 79.6
+  },
+  {
+    "id": 463,
+    "title": "Three Unevenly Burning Ropes (1 hr 15 min)",
+    "dayNumber": 56,
+    "topic": "56. Logical Puzzles",
+    "difficulty": "Hard",
+    "statement": "You have three ropes; each burns for exactly 60 minutes, but unevenly along its length. How can you measure **exactly 1 hour 15 minutes (75 minutes)**?",
+    "options": [
+      "Burn Rope 1 from one end, then Rope 2 halfway by cutting it",
+      "At t = 0, light Rope 1 at both ends and Rope 2 at one end; when Rope 1 finishes (30 min), light the other end of Rope 2; when Rope 2 finishes (45 min), light Rope 3 at both ends (finishes at 75 min)",
+      "Light all three ropes from both ends simultaneously",
+      "Light Rope 1 and Rope 2 at one end; when both finish, light Rope 3 at both ends"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Since the ropes burn unevenly, you **cannot** cut one in half to get 30 minutes. Instead, burning a rope from **both ends** guarantees it finishes in exactly **30 minutes**.\n\n1. **At t = 0 min:** Light **Rope 1 at both ends** and **Rope 2 at one end**.\n2. **At t = 30 min:** Rope 1 finishes. Rope 2 has 30 minutes of burn time left — immediately light **the other end of Rope 2**.\n3. **At t = 45 min:** Rope 2 finishes (15 minutes later). Immediately light **Rope 3 at both ends**.\n4. **At t = 75 min (1 hour 15 minutes):** Rope 3 finishes (30 minutes later).",
+    "hints": [
+      "Remember you cannot trust the midpoint of a rope because it burns unevenly.",
+      "Break 75 minutes into 45 minutes (using 2 ropes) + 30 minutes (using the 3rd rope lit at both ends)."
+    ],
+    "tags": [
+      "interview",
+      "puzzle",
+      "time-measurement"
+    ],
+    "acceptanceRate": 68.7
   },
   {
     "statement": "Doctor : Hospital :: Teacher : ?",
