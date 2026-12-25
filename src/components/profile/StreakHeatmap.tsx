@@ -1,0 +1,211 @@
+import { useMemo, useState } from 'react';
+import { Flame, CalendarCheck2, Trophy } from 'lucide-react';
+import type { ActivityEntry } from '../../store/useUserStore';
+import { buildHeatmapGrid, type HeatmapCell } from '../../utils/streak';
+import { cn } from '../../utils/cn';
+
+interface StreakHeatmapProps {
+  activityLog: ActivityEntry[];
+  streakOverride?: number;
+  className?: string;
+}
+
+const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
+  0: 'bg-[#19202e] border-white/[0.04]',
+  1: 'bg-[#0e4429] border-[#0e4429]/80',
+  2: 'bg-[#006d32] border-[#006d32]/80',
+  3: 'bg-[#26a641] border-[#26a641]/80',
+  4: 'bg-[#39d353] border-[#39d353]/90 shadow-[0_0_6px_rgba(57,211,83,0.35)]',
+};
+
+const DAY_LABELS: (string | null)[] = [null, 'Mon', null, 'Wed', null, 'Fri', null];
+
+export default function StreakHeatmap({
+  activityLog,
+  streakOverride,
+  className,
+}: StreakHeatmapProps) {
+  const { grid, stats } = useMemo(() => buildHeatmapGrid(activityLog, 53), [activityLog]);
+  const [hovered, setHovered] = useState<{ cell: HeatmapCell; x: number; y: number } | null>(null);
+
+  const displayCurrentStreak = Math.max(stats.currentStreak, streakOverride ?? 0);
+  const displayLongestStreak = Math.max(stats.longestStreak, displayCurrentStreak);
+
+  return (
+    <section
+      aria-label="Activity and streaks heatmap"
+      className={cn(
+        'relative rounded-2xl border border-white/[0.07] bg-[#131720]/90 overflow-hidden',
+        className
+      )}
+    >
+      {/* Subtle emerald top hairline */}
+      <div
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#26a641]/55 to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Header */}
+      <div className="px-5 sm:px-6 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-base sm:text-lg font-semibold text-white tracking-tight">
+            <span className="font-mono tabular-nums text-[#39d353]">
+              {stats.totalContributions.toLocaleString()}
+            </span>{' '}
+            {stats.totalContributions === 1 ? 'contribution' : 'contributions'} in the last year
+          </h2>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Every solved or attempted problem is logged daily.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+          <div className="flex items-center gap-1.5 text-slate-300">
+            <Flame className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+            <span className="text-slate-400">Current:</span>
+            <span className="font-mono font-semibold text-white tabular-nums">
+              {displayCurrentStreak}d
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-slate-300">
+            <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span className="text-slate-400">Longest:</span>
+            <span className="font-mono font-semibold text-white tabular-nums">
+              {displayLongestStreak}d
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-slate-300">
+            <CalendarCheck2 className="w-3.5 h-3.5 text-[#39d353] shrink-0" />
+            <span className="text-slate-400">Active:</span>
+            <span className="font-mono font-semibold text-white tabular-nums">
+              {stats.activeDays}d
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Heatmap Container */}
+      <div className="px-5 sm:px-6 pb-5">
+        <div className="rounded-xl border border-white/[0.06] bg-[#0D1117]/90 p-4 overflow-x-auto">
+          <div className="inline-block min-w-full">
+            {/* Month Labels */}
+            <div className="flex mb-2 pl-8 gap-[3px]">
+              {grid.map((week, wIdx) => (
+                <div
+                  key={wIdx}
+                  className="w-[11px] shrink-0 text-[10px] leading-none text-slate-400 font-medium overflow-visible whitespace-nowrap"
+                >
+                  {week.monthLabel ?? ''}
+                </div>
+              ))}
+            </div>
+
+            {/* Grid Rows */}
+            <div className="flex gap-2">
+              {/* Weekday labels */}
+              <div className="flex flex-col gap-[3px] shrink-0 w-6">
+                {DAY_LABELS.map((label, idx) => (
+                  <div
+                    key={idx}
+                    className="h-[11px] text-[10px] leading-[11px] text-slate-400 select-none text-right pr-0.5"
+                  >
+                    {label ?? ''}
+                  </div>
+                ))}
+              </div>
+
+              {/* 53 Week Columns */}
+              <div
+                className="flex gap-[3px] relative"
+                onMouseLeave={() => setHovered(null)}
+              >
+                {grid.map((week, wIdx) => (
+                  <div key={wIdx} className="flex flex-col gap-[3px] shrink-0">
+                    {week.cells.map((cell) => {
+                      if (cell.isFuture) {
+                        return (
+                          <div
+                            key={cell.date}
+                            className="w-[11px] h-[11px] rounded-[2px] bg-transparent"
+                            aria-hidden="true"
+                          />
+                        );
+                      }
+
+                      return (
+                        <button
+                          key={cell.date}
+                          type="button"
+                          aria-label={`${cell.count} ${cell.count === 1 ? 'contribution' : 'contributions'} on ${cell.label}`}
+                          onMouseEnter={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            setHovered({
+                              cell,
+                              x: rect.left + rect.width / 2,
+                              y: rect.top,
+                            });
+                          }}
+                          onFocus={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            setHovered({
+                              cell,
+                              x: rect.left + rect.width / 2,
+                              y: rect.top,
+                            });
+                          }}
+                          onBlur={() => setHovered(null)}
+                          className={cn(
+                            'w-[11px] h-[11px] rounded-[2px] border transition-transform duration-100 hover:scale-125 hover:z-10 focus:outline-none focus:ring-1 focus:ring-white/70',
+                            LEVEL_CLASSES[cell.level]
+                          )}
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer Legend */}
+            <div className="mt-3.5 pt-2.5 border-t border-white/[0.04] flex items-center justify-between gap-4 text-[11px] text-slate-400">
+              <span>
+                {stats.totalContributions === 0
+                  ? 'Solve your first problem today to light up your streak.'
+                  : `Showing 52-week consistency · ${stats.activeDays} active ${stats.activeDays === 1 ? 'day' : 'days'}`}
+              </span>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span>Less</span>
+                {([0, 1, 2, 3, 4] as const).map((lvl) => (
+                  <span
+                    key={lvl}
+                    className={cn('w-[11px] h-[11px] rounded-[2px] border', LEVEL_CLASSES[lvl])}
+                  />
+                ))}
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Floating Tooltip */}
+      {hovered && (
+        <div
+          role="tooltip"
+          style={{
+            left: hovered.x,
+            top: hovered.y - 10,
+          }}
+          className="fixed z-50 -translate-x-1/2 -translate-y-full pointer-events-none px-2.5 py-1.5 rounded-lg bg-[#0B0E14] border border-white/15 shadow-xl text-[11px] whitespace-nowrap"
+        >
+          <span className="font-semibold text-white">
+            {hovered.cell.count === 0
+              ? 'No contributions'
+              : `${hovered.cell.count} ${hovered.cell.count === 1 ? 'contribution' : 'contributions'}`}
+          </span>
+          <span className="text-slate-400 ml-1">on {hovered.cell.label}</span>
+        </div>
+      )}
+    </section>
+  );
+}

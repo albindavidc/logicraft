@@ -2,30 +2,58 @@
   "entities": {
     "UserProgress": {
       "title": "UserProgress",
-      "description": "Stores user progress and leaderboard stats",
+      "description": "Stores public non-PII user progress, profile handle, bio, and leaderboard stats",
       "type": "object",
       "properties": {
-        "uid": { "type": "string" },
-        "displayName": { "type": "string" },
-        "photoURL": { "type": "string" },
+        "uid": { "type": "string", "maxLength": 128 },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9][a-z0-9_-]*[a-z0-9]$"
+        },
+        "bio": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
         "xp": { "type": "number" },
         "streak": { "type": "number" },
         "accuracy": { "type": "number" },
         "solvedCount": { "type": "number" },
         "totalAttempts": { "type": "number" },
         "updatedAt": { "type": "number", "description": "Server timestamp" },
-        "activityLog": { 
+        "activityLog": {
           "type": "string",
-          "description": "Serialized JSON of activity history"
+          "maxLength": 10000,
+          "description": "Serialized JSON of daily activity history"
         }
       },
-      "required": ["uid", "xp", "streak"]
+      "required": ["uid", "xp", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Maps a unique lowercase public username slug to a user UID for direct profile URL lookup",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9][a-z0-9_-]*[a-z0-9]$"
+        },
+        "updatedAt": { "type": "number", "description": "Server timestamp" }
+      },
+      "required": ["uid", "username", "updatedAt"]
     }
   },
   "firestore": {
     "users/{userId}": {
       "schema": { "$ref": "#/entities/UserProgress" },
-      "description": "Stores individual user progress"
+      "description": "Stores individual public learner progress and profile metadata (no PII)"
+    },
+    "usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Stores unique username-to-UID mappings for /:username shareable profile routes"
     }
   }
 }

@@ -2,10 +2,11 @@ import { Search, Flame, Zap, Bell, Code2 } from 'lucide-react';
 import { useUserStore } from '../../store/useUserStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { signInWithGoogle, signOutUser } from '../../lib/firebase';
 
 export default function TopNavbar() {
-  const { streak, xp, authUser } = useUserStore();
+  const { streak, xp, authUser, username } = useUserStore();
   const [mounted, setMounted] = useState(false);
   
   useEffect(() => {
@@ -31,22 +32,40 @@ export default function TopNavbar() {
         </div>
       </div>
 
-      <div className="flex items-center gap-4 md:gap-6 ml-auto">
+      <div className="flex items-center gap-3 md:gap-5 ml-auto">
+        <Link
+          to={username ? `/${username}` : '/profile'}
+          title="View streak heatmap"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-[#1A1F2E] hover:bg-[#23293d] rounded-full border border-white/10 transition-colors"
+        >
+          <Flame className="w-3.5 h-3.5 text-orange-400" />
+          <span className="text-sm font-mono font-medium text-white tabular-nums">{streak}d</span>
+        </Link>
+
         <div className="flex items-center gap-2 px-3 py-1 bg-[#1A1F2E] rounded-full border border-white/10">
           <span className="text-[#00D4FF] font-bold">⚡</span>
           <span className="text-sm font-medium text-white">{xp.toLocaleString()} XP</span>
         </div>
 
-        <div className="flex items-center gap-3 ml-2">
+        <div className="flex items-center gap-3 ml-1">
           {authUser ? (
             <>
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold text-white max-w-[120px] truncate">{authUser.displayName || 'Learner'}</p>
+                <Link
+                  to={username ? `/${username}` : '/profile'}
+                  className="block text-sm font-bold text-white max-w-[120px] truncate hover:text-[var(--accent-cyan)] transition-colors"
+                >
+                  {authUser.displayName || 'Learner'}
+                </Link>
                 <button onClick={signOutUser} className="text-[10px] text-slate-500 uppercase hover:text-white transition-colors">Sign Out</button>
               </div>
-              <div className="w-10 h-10 rounded-full border-2 border-[var(--accent-violet)] bg-slate-800 flex items-center justify-center text-xs font-bold text-white overflow-hidden">
+              <Link
+                to={username ? `/${username}` : '/profile'}
+                aria-label="Open profile"
+                className="w-10 h-10 rounded-full border-2 border-[var(--accent-violet)] bg-slate-800 flex items-center justify-center text-xs font-bold text-white overflow-hidden hover:border-[var(--accent-cyan)] transition-colors"
+              >
                 {authUser.photoURL ? <img src={authUser.photoURL} alt="Avatar" className="w-full h-full object-cover" /> : (authUser.displayName || 'U')[0].toUpperCase()}
-              </div>
+              </Link>
             </>
           ) : (
             <button

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { User } from 'firebase/auth';
 import { syncUserProgressToCloud } from '../lib/firebase';
+import { normalizeUsername } from '../utils/streak';
 
 export interface ActivityEntry {
   date: string;
@@ -10,6 +11,8 @@ export interface ActivityEntry {
 
 interface UserState {
   authUser: User | null;
+  username: string;
+  bio: string;
   solvedProblems: number[];
   attemptedProblems: number[];
   topicProgress: Record<string, number>;
@@ -20,6 +23,7 @@ interface UserState {
   correctAttempts: number;
   activityLog: ActivityEntry[];
   
+  setProfileMeta: (meta: { username?: string; bio?: string }) => void;
   markSolved: (problemId: number, isCorrect: boolean, topicId: string, totalProblemsInTopic: number) => void;
   getTopicProgress: (topicId: string) => number;
 }
@@ -28,6 +32,8 @@ export const useUserStore = create<UserState>()(
   persist(
     (set, get) => ({
       authUser: null,
+      username: 'albindavid',
+      bio: 'Aspiring Logic Master',
       solvedProblems: [],
       attemptedProblems: [],
       topicProgress: {},
@@ -37,6 +43,13 @@ export const useUserStore = create<UserState>()(
       totalAttempts: 0,
       correctAttempts: 0,
       activityLog: [],
+
+      setProfileMeta: (meta) => {
+        set((state) => ({
+          username: meta.username !== undefined ? normalizeUsername(meta.username) || state.username : state.username,
+          bio: meta.bio !== undefined ? meta.bio.trim().slice(0, 160) : state.bio,
+        }));
+      },
       
       markSolved: (problemId, isCorrect, topicId, totalProblemsInTopic) => {
         set((state) => {
@@ -60,7 +73,7 @@ export const useUserStore = create<UserState>()(
 
           // Activity log and streak
           const today = new Date().toISOString().split('T')[0];
-          const log = [...state.activityLog];
+          const log = state.activityLog.map((e) => ({ ...e }));
           const todayEntryIndex = log.findIndex(e => e.date === today);
           let newStreak = state.streak;
 
@@ -112,6 +125,8 @@ export const useUserStore = create<UserState>()(
     {
       name: 'logicraft-user-storage',
       partialize: (state) => ({ 
+        username: state.username,
+        bio: state.bio,
         solvedProblems: state.solvedProblems,
         attemptedProblems: state.attemptedProblems,
         topicProgress: state.topicProgress,

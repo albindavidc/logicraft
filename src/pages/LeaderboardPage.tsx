@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Trophy, Medal, Star, Flame } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getLeaderboardData } from '../lib/firebase';
 import { useUserStore } from '../store/useUserStore';
 
@@ -18,6 +19,7 @@ export default function LeaderboardPage() {
           const formattedData = data.map((u: any, index: number) => ({
              rank: index + 1,
              name: u.displayName || 'Unknown User',
+             username: u.username || '',
              score: u.xp || 0,
              avatar: (u.displayName || 'U')[0].toUpperCase(),
              streak: u.streak || 0,
@@ -113,8 +115,18 @@ export default function LeaderboardPage() {
               <div className="w-10 h-10 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center text-xs font-bold mr-4 shrink-0">
                 {user.avatar}
               </div>
-              <div className="flex-1 font-medium text-white flex items-center gap-2">
-                {user.name} {user.isCurrentUser && <span className="text-xs bg-[var(--accent-cyan)]/20 text-[var(--accent-cyan)] px-2 py-0.5 rounded-full font-mono">YOU</span>}
+              <div className="flex-1 font-medium text-white flex items-center gap-2 min-w-0">
+                {user.username ? (
+                  <Link
+                    to={`/${user.username}`}
+                    className="hover:text-[var(--accent-cyan)] transition-colors truncate"
+                  >
+                    {user.name}
+                  </Link>
+                ) : (
+                  <span className="truncate">{user.name}</span>
+                )}
+                {user.isCurrentUser && <span className="text-xs bg-[var(--accent-cyan)]/20 text-[var(--accent-cyan)] px-2 py-0.5 rounded-full font-mono shrink-0">YOU</span>}
               </div>
               <div className="hidden sm:flex items-center gap-1.5 text-[var(--text-secondary)] text-sm mr-8 w-20">
                 <Flame className="w-4 h-4 text-orange-500" /> {user.streak}d
