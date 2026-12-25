@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, List, Map, LayoutDashboard, Trophy, User, Code2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Home, List, Map, Sigma, LayoutDashboard, Trophy, User, Code2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 interface SidebarProps {
@@ -12,6 +12,7 @@ const navItems = [
   { icon: Home, label: 'Home', path: '/' },
   { icon: List, label: 'Problems', path: '/problems' },
   { icon: Map, label: 'Topics & Roadmap', path: '/topics' },
+  { icon: Sigma, label: 'Cheat Sheet', path: '/formulas' },
   { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
   { icon: Trophy, label: 'Leaderboard', path: '/leaderboard' },
 ];

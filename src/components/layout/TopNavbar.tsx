@@ -1,4 +1,4 @@
-import { Search, Flame, Zap, Bell, Code2 } from 'lucide-react';
+import { Search, Flame, Zap, Bell, Code2, Sigma } from 'lucide-react';
 import { useUserStore } from '../../store/useUserStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
@@ -33,6 +33,14 @@ export default function TopNavbar() {
       </div>
 
       <div className="flex items-center gap-3 md:gap-5 ml-auto">
+        <Link
+          to="/formulas"
+          aria-label="Formula Cheat Sheet"
+          title="Formula Cheat Sheet"
+          className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#1A1F2E] hover:bg-[#23293d] border border-white/10 text-[#00D4FF] transition-colors"
+        >
+          <Sigma className="w-4 h-4" />
+        </Link>
         <Link
           to={username ? `/${username}` : '/profile'}
           title="View streak heatmap"

@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import ProblemsPage from './pages/ProblemsPage';
 import ProblemDetailPage from './pages/ProblemDetailPage';
 import TopicsPage from './pages/TopicsPage';
+import FormulasPage from './pages/FormulasPage';
 import DashboardPage from './pages/DashboardPage';
 import LeaderboardPage from './pages/LeaderboardPage';
 import ProfilePage from './pages/ProfilePage';
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="problems" element={<ProblemsPage />} />
           <Route path="problems/:id" element={<ProblemDetailPage />} />
           <Route path="topics" element={<TopicsPage />} />
+          <Route path="formulas" element={<FormulasPage />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="leaderboard" element={<LeaderboardPage />} />
           <Route path="profile" element={<ProfilePage />} />

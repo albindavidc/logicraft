@@ -4,6 +4,7 @@ import type { ActivityEntry } from '../store/useUserStore';
 export const RESERVED_ROUTES = new Set([
   'problems',
   'topics',
+  'formulas',
   'dashboard',
   'leaderboard',
   'profile',
