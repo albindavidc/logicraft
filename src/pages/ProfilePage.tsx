@@ -13,7 +13,6 @@ import {
   Link2,
   LogIn,
   Pencil,
-  Share,
   Target,
   Trophy,
   UserX,
@@ -526,15 +525,29 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
             <button
               type="button"
               onClick={handleCopyLink}
-              title={`Copy ${shareDisplay}`}
-              aria-label="Copy profile link"
-              className="relative w-9 h-9 aspect-square p-0 flex-none overflow-hidden leading-none rounded-lg bg-[#1A202E] hover:bg-[#232B3D] border border-white/[0.08] flex items-center justify-center text-slate-200 hover:text-white transition-colors"
+              title={copied ? 'Profile link copied!' : `Share ${shareDisplay}`}
+              aria-label={copied ? 'Profile link copied' : 'Share profile link'}
+              className="relative w-9 h-9 aspect-square p-0 flex-none overflow-hidden leading-none rounded-lg bg-[#1A202E] hover:bg-[#222B3E] active:scale-95 border border-white/[0.1] hover:border-[#00D4FF]/40 flex items-center justify-center text-slate-100 hover:text-[#00D4FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#131720] transition-all cursor-pointer"
             >
               {copied ? (
-                <Check className="w-[15px] h-[15px] shrink-0 block text-[#34D399]" strokeWidth={2.2} />
+                <Check className="w-4 h-4 shrink-0 block text-[#34D399]" strokeWidth={2.4} aria-hidden="true" />
               ) : (
-                <Share className="w-[15px] h-[15px] shrink-0 block" strokeWidth={2} />
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-[15px] h-[15px] shrink-0 block"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <line x1="6.4" y1="12" x2="17.8" y2="5.6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                  <line x1="6.4" y1="12" x2="17.8" y2="18.4" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                  <circle cx="5.8" cy="12" r="3.4" />
+                  <circle cx="18.2" cy="5.4" r="3.4" />
+                  <circle cx="18.2" cy="18.6" r="3.4" />
+                </svg>
               )}
+              <span className="sr-only" aria-live="polite">
+                {copied ? 'Profile link copied to clipboard' : ''}
+              </span>
             </button>
           </div>
 
