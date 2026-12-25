@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -10,6 +10,7 @@ import {
   Copy,
   Flame,
   Link2,
+  LogIn,
   Pencil,
   Target,
   Trophy,
@@ -21,12 +22,17 @@ import {
 import toast from 'react-hot-toast';
 import { useUserStore } from '../store/useUserStore';
 import {
-  deriveDefaultUsername,
   getUserProfileByUsername,
+  signInWithGoogle,
   updateProfileDetails,
   type PublicUserProfile,
 } from '../lib/firebase';
-import { computeStreakStats, isValidUsernameFormat, normalizeUsername } from '../utils/streak';
+import {
+  computeStreakStats,
+  getActiveUsername,
+  isValidUsernameFormat,
+  normalizeUsername,
+} from '../utils/streak';
 import StreakHeatmap from '../components/profile/StreakHeatmap';
 import { PROBLEMS } from '../data/problems';
 import { TOPICS } from '../data/topics';
@@ -61,8 +67,13 @@ function getInitials(name: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-export default function ProfilePage() {
+interface ProfilePageProps {
+  requireAuth?: boolean;
+}
+
+export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
   const { username: routeUsername } = useParams<{ username?: string }>();
+  const navigate = useNavigate();
   const {
     authUser,
     username: storedUsername,
@@ -75,15 +86,16 @@ export default function ProfilePage() {
     activityLog,
   } = useUserStore();
 
-  const ownDisplayName = authUser?.displayName || 'Albin David';
-  const ownUsername = useMemo(() => {
-    const clean = normalizeUsername(storedUsername || '');
-    if (isValidUsernameFormat(clean)) return clean;
-    return deriveDefaultUsername(ownDisplayName, authUser?.uid);
-  }, [storedUsername, ownDisplayName, authUser?.uid]);
+  const ownDisplayName = authUser?.displayName || 'Learner';
+  const ownUsername = useMemo(
+    () => getActiveUsername(authUser, storedUsername),
+    [authUser, storedUsername]
+  );
 
   const normalizedRouteSlug = routeUsername ? normalizeUsername(routeUsername) : null;
-  const isOwnProfile = !normalizedRouteSlug || normalizedRouteSlug === ownUsername;
+  const isOwnProfile = Boolean(
+    authUser && ownUsername && normalizedRouteSlug && normalizedRouteSlug === ownUsername
+  );
 
   const [remoteProfile, setRemoteProfile] = useState<PublicUserProfile | null>(null);
   const [isLoadingRemote, setIsLoadingRemote] = useState(false);
@@ -91,13 +103,13 @@ export default function ProfilePage() {
 
   const [copied, setCopied] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [editUsername, setEditUsername] = useState(ownUsername);
+  const [editUsername, setEditUsername] = useState(ownUsername || '');
   const [editBio, setEditBio] = useState(storedBio);
   const [editError, setEditError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    setEditUsername(ownUsername);
+    setEditUsername(ownUsername || '');
     setEditBio(storedBio);
   }, [ownUsername, storedBio]);
 
@@ -131,13 +143,13 @@ export default function ProfilePage() {
   }, [isOwnProfile, normalizedRouteSlug]);
 
   const profile: PublicUserProfile | null = useMemo(() => {
-    if (isOwnProfile) {
+    if (isOwnProfile && authUser && ownUsername) {
       return {
-        uid: authUser?.uid || 'local',
+        uid: authUser.uid,
         username: ownUsername,
         displayName: ownDisplayName,
         bio: storedBio || 'Aspiring Logic Master',
-        photoURL: authUser?.photoURL || '',
+        photoURL: authUser.photoURL || '',
         xp,
         streak,
         accuracy,
@@ -221,15 +233,59 @@ export default function ProfilePage() {
     }
     setIsSaving(true);
     try {
-      await updateProfileDetails(cleaned, editBio);
+      const saved = await updateProfileDetails(cleaned, editBio);
       setIsEditing(false);
       toast.success('Profile updated');
+      if (saved.username !== normalizedRouteSlug) {
+        navigate(`/${saved.username}`, { replace: true });
+      }
     } catch (err) {
       setEditError(err instanceof Error ? err.message : 'Failed to update profile');
     } finally {
       setIsSaving(false);
     }
   };
+
+  if (requireAuth && !authUser) {
+    return (
+      <div className="max-w-lg mx-auto py-20 text-center space-y-5">
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-[#00D4FF]/12 border border-[#00D4FF]/30 flex items-center justify-center text-[#00D4FF]">
+          <LogIn className="w-7 h-7" />
+        </div>
+        <div className="space-y-2">
+          <h1 className="font-display text-2xl font-bold text-white">Sign in to view your profile</h1>
+          <p className="text-sm text-slate-400">
+            Profiles and shareable <span className="font-mono text-slate-200">/username</span> links are only created for signed-in learners.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await signInWithGoogle();
+              } catch {
+                toast.error('Sign in failed. Please try again.');
+              }
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00D4FF] text-[#0D0F14] font-semibold text-sm hover:brightness-110 transition-all"
+          >
+            <LogIn className="w-4 h-4" /> Sign in with Google
+          </button>
+          <Link
+            to="/leaderboard"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors"
+          >
+            View Leaderboard
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (authUser && ownUsername && !normalizedRouteSlug) {
+    return <Navigate to={`/${ownUsername}`} replace />;
+  }
 
   if (isLoadingRemote) {
     return (
@@ -424,7 +480,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => {
-                  setEditUsername(ownUsername);
+                  setEditUsername(ownUsername || '');
                   setEditBio(storedBio);
                   setEditError('');
                   setIsEditing(false);

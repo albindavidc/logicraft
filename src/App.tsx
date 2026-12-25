@@ -13,6 +13,19 @@ import { useEffect, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, syncUserProgressToCloud } from './lib/firebase';
 import { useUserStore } from './store/useUserStore';
+import { getActiveUsername } from './utils/streak';
+
+function ProfileRedirect() {
+  const authUser = useUserStore((s) => s.authUser);
+  const storedUsername = useUserStore((s) => s.username);
+  const activeUsername = getActiveUsername(authUser, storedUsername);
+
+  if (authUser && activeUsername) {
+    return <Navigate to={`/${activeUsername}`} replace />;
+  }
+
+  return <ProfilePage requireAuth />;
+}
 
 export default function App() {
   const [isAuthReady, setIsAuthReady] = useState(false);
@@ -20,11 +33,14 @@ export default function App() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       useUserStore.setState({ authUser: user || null });
-      setIsAuthReady(true);
       if (user) {
-        // Sync to cloud initially on load
+        // Sync and hydrate cloud profile username/bio
         syncUserProgressToCloud();
+      } else {
+        // Clear cached handle so signed-out visitors never inherit another user's username
+        useUserStore.getState().setProfileMeta({ username: '' });
       }
+      setIsAuthReady(true);
     });
     
     return unsubscribe;
@@ -43,7 +59,7 @@ export default function App() {
           <Route path="formulas" element={<FormulasPage />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="leaderboard" element={<LeaderboardPage />} />
-          <Route path="profile" element={<ProfilePage />} />
+          <Route path="profile" element={<ProfileRedirect />} />
           <Route path=":username" element={<ProfilePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

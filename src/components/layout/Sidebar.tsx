@@ -1,7 +1,10 @@
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, List, Map, Sigma, LayoutDashboard, Trophy, User, Code2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Home, List, Map, Sigma, LayoutDashboard, Trophy, User, Code2, ChevronLeft, ChevronRight, LogIn } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { useUserStore } from '../../store/useUserStore';
+import { getActiveUsername } from '../../utils/streak';
+import { signInWithGoogle } from '../../lib/firebase';
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -18,6 +21,10 @@ const navItems = [
 ];
 
 export default function Sidebar({ isCollapsed, toggleCollapse }: SidebarProps) {
+  const authUser = useUserStore((s) => s.authUser);
+  const storedUsername = useUserStore((s) => s.username);
+  const activeUsername = getActiveUsername(authUser, storedUsername);
+
   return (
     <motion.aside
       initial={{ width: isCollapsed ? 72 : 280 }}
@@ -71,8 +78,9 @@ export default function Sidebar({ isCollapsed, toggleCollapse }: SidebarProps) {
 
       {/* Bottom Profile / Collapse */}
       <div className="p-3 mt-auto space-y-2 border-t border-[var(--border-subtle)]">
-        <NavLink
-            to="/profile"
+        {authUser && activeUsername ? (
+          <NavLink
+            to={`/${activeUsername}`}
             className={({ isActive }) => cn(
               "flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group relative",
               isActive 
@@ -84,7 +92,19 @@ export default function Sidebar({ isCollapsed, toggleCollapse }: SidebarProps) {
             {!isCollapsed && (
               <span className="whitespace-nowrap">Profile</span>
             )}
-        </NavLink>
+          </NavLink>
+        ) : (
+          <button
+            type="button"
+            onClick={signInWithGoogle}
+            className="flex items-center gap-3 px-3 py-3 rounded-xl w-full text-[var(--accent-cyan)] hover:bg-[var(--accent-cyan)]/10 transition-colors"
+          >
+            <LogIn className="w-5 h-5 flex-shrink-0" />
+            {!isCollapsed && (
+              <span className="whitespace-nowrap text-sm font-medium">Sign In</span>
+            )}
+          </button>
+        )}
         
         <button
           onClick={toggleCollapse}

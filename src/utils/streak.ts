@@ -32,6 +32,26 @@ export function isValidUsernameFormat(username: string): boolean {
   return /^[a-z0-9][a-z0-9_-]*[a-z0-9]$/.test(username) || /^[a-z0-9]{3}$/.test(username);
 }
 
+export function deriveDefaultUsername(displayName?: string | null, uid?: string): string {
+  const fromName = normalizeUsername(displayName || '');
+  if (isValidUsernameFormat(fromName)) return fromName;
+  if (uid) {
+    const fallback = normalizeUsername(`user${uid.slice(0, 8)}`);
+    if (isValidUsernameFormat(fallback)) return fallback;
+  }
+  return 'learner';
+}
+
+export function getActiveUsername(
+  authUser: { displayName?: string | null; uid?: string } | null,
+  storedUsername?: string | null
+): string | null {
+  if (!authUser) return null;
+  const clean = normalizeUsername(storedUsername || '');
+  if (isValidUsernameFormat(clean)) return clean;
+  return deriveDefaultUsername(authUser.displayName, authUser.uid);
+}
+
 export function parseActivityLog(raw: unknown): ActivityEntry[] {
   if (Array.isArray(raw)) {
     return raw.filter(
@@ -72,6 +92,8 @@ export function computeStreakStats(activityLog: ActivityEntry[]): StreakStats {
   const today = startOfDay(new Date());
   const oneYearAgo = subDays(today, 364);
   const minKey = format(oneYearAgo, 'yyyy-MM-dd');
+  // Allow +1 day so previously logged UTC ISO dates ahead of local time still count today
+  const maxKey = format(addDays(today, 1), 'yyyy-MM-dd');
 
   let totalContributions = 0;
   let activeDays = 0;
@@ -80,7 +102,7 @@ export function computeStreakStats(activityLog: ActivityEntry[]): StreakStats {
   for (const [dateStr, count] of countMap.entries()) {
     if (count > 0) {
       activeDates.push(dateStr);
-      if (dateStr >= minKey && dateStr <= format(today, 'yyyy-MM-dd')) {
+      if (dateStr >= minKey && dateStr <= maxKey) {
         totalContributions += count;
         activeDays += 1;
       }

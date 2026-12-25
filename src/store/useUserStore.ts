@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { User } from 'firebase/auth';
 import { syncUserProgressToCloud } from '../lib/firebase';
+import { format } from 'date-fns';
 import { normalizeUsername } from '../utils/streak';
 
 export interface ActivityEntry {
@@ -32,7 +33,7 @@ export const useUserStore = create<UserState>()(
   persist(
     (set, get) => ({
       authUser: null,
-      username: 'albindavid',
+      username: '',
       bio: 'Aspiring Logic Master',
       solvedProblems: [],
       attemptedProblems: [],
@@ -46,7 +47,7 @@ export const useUserStore = create<UserState>()(
 
       setProfileMeta: (meta) => {
         set((state) => ({
-          username: meta.username !== undefined ? normalizeUsername(meta.username) || state.username : state.username,
+          username: meta.username !== undefined ? (meta.username === '' ? '' : normalizeUsername(meta.username) || state.username) : state.username,
           bio: meta.bio !== undefined ? meta.bio.trim().slice(0, 160) : state.bio,
         }));
       },
@@ -71,8 +72,8 @@ export const useUserStore = create<UserState>()(
             newCorrectAttempts += 1;
           }
 
-          // Activity log and streak
-          const today = new Date().toISOString().split('T')[0];
+          // Activity log and streak (local calendar date to match heatmap grid)
+          const today = format(new Date(), 'yyyy-MM-dd');
           const log = state.activityLog.map((e) => ({ ...e }));
           const todayEntryIndex = log.findIndex(e => e.date === today);
           let newStreak = state.streak;

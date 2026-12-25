@@ -4,9 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { signInWithGoogle, signOutUser } from '../../lib/firebase';
+import { getActiveUsername } from '../../utils/streak';
 
 export default function TopNavbar() {
   const { streak, xp, authUser, username } = useUserStore();
+  const activeUsername = getActiveUsername(authUser, username);
   const [mounted, setMounted] = useState(false);
   
   useEffect(() => {
@@ -41,14 +43,21 @@ export default function TopNavbar() {
         >
           <Sigma className="w-4 h-4" />
         </Link>
-        <Link
-          to={username ? `/${username}` : '/profile'}
-          title="View streak heatmap"
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-[#1A1F2E] hover:bg-[#23293d] rounded-full border border-white/10 transition-colors"
-        >
-          <Flame className="w-3.5 h-3.5 text-orange-400" />
-          <span className="text-sm font-mono font-medium text-white tabular-nums">{streak}d</span>
-        </Link>
+        {activeUsername ? (
+          <Link
+            to={`/${activeUsername}`}
+            title="View streak heatmap"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-[#1A1F2E] hover:bg-[#23293d] rounded-full border border-white/10 transition-colors"
+          >
+            <Flame className="w-3.5 h-3.5 text-orange-400" />
+            <span className="text-sm font-mono font-medium text-white tabular-nums">{streak}d</span>
+          </Link>
+        ) : (
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-[#1A1F2E] rounded-full border border-white/10">
+            <Flame className="w-3.5 h-3.5 text-orange-400" />
+            <span className="text-sm font-mono font-medium text-white tabular-nums">{streak}d</span>
+          </div>
+        )}
 
         <div className="flex items-center gap-2 px-3 py-1 bg-[#1A1F2E] rounded-full border border-white/10">
           <span className="text-[#00D4FF] font-bold">⚡</span>
@@ -56,11 +65,11 @@ export default function TopNavbar() {
         </div>
 
         <div className="flex items-center gap-3 ml-1">
-          {authUser ? (
+          {authUser && activeUsername ? (
             <>
               <div className="text-right hidden sm:block">
                 <Link
-                  to={username ? `/${username}` : '/profile'}
+                  to={`/${activeUsername}`}
                   className="block text-sm font-bold text-white max-w-[120px] truncate hover:text-[var(--accent-cyan)] transition-colors"
                 >
                   {authUser.displayName || 'Learner'}
@@ -68,7 +77,7 @@ export default function TopNavbar() {
                 <button onClick={signOutUser} className="text-[10px] text-slate-500 uppercase hover:text-white transition-colors">Sign Out</button>
               </div>
               <Link
-                to={username ? `/${username}` : '/profile'}
+                to={`/${activeUsername}`}
                 aria-label="Open profile"
                 className="w-10 h-10 rounded-full border-2 border-[var(--accent-violet)] bg-slate-800 flex items-center justify-center text-xs font-bold text-white overflow-hidden hover:border-[var(--accent-cyan)] transition-colors"
               >

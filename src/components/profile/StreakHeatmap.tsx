@@ -30,6 +30,8 @@ export default function StreakHeatmap({
 
   const displayCurrentStreak = Math.max(stats.currentStreak, streakOverride ?? 0);
   const displayLongestStreak = Math.max(stats.longestStreak, displayCurrentStreak);
+  const displayActiveDays = Math.max(stats.activeDays, displayCurrentStreak);
+  const displayContributions = Math.max(stats.totalContributions, displayActiveDays);
 
   return (
     <section
@@ -50,12 +52,13 @@ export default function StreakHeatmap({
         <div>
           <h2 className="font-display text-base sm:text-lg font-semibold text-white tracking-tight">
             <span className="font-mono tabular-nums text-[#39d353]">
-              {stats.totalContributions.toLocaleString()}
+              {displayContributions.toLocaleString()}
             </span>{' '}
-            {stats.totalContributions === 1 ? 'contribution' : 'contributions'} in the last year
+            {displayContributions === 1 ? 'contribution' : 'contributions'} this year
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Every solved or attempted problem is logged daily.
+            <span className="font-mono text-slate-200 tabular-nums">{displayActiveDays}</span>{' '}
+            active {displayActiveDays === 1 ? 'day' : 'days'} recorded · Every solved or attempted problem is logged daily.
           </p>
         </div>
 
@@ -78,55 +81,58 @@ export default function StreakHeatmap({
             <CalendarCheck2 className="w-3.5 h-3.5 text-[#39d353] shrink-0" />
             <span className="text-slate-400">Active:</span>
             <span className="font-mono font-semibold text-white tabular-nums">
-              {stats.activeDays}d
+              {displayActiveDays}d
             </span>
           </div>
         </div>
       </div>
 
-      {/* Heatmap Container */}
+      {/* Heatmap Container — fluid full width */}
       <div className="px-5 sm:px-6 pb-5">
         <div className="rounded-xl border border-white/[0.06] bg-[#0D1117]/90 p-4 overflow-x-auto">
-          <div className="inline-block min-w-full">
-            {/* Month Labels */}
-            <div className="flex mb-2 pl-8 gap-[3px]">
-              {grid.map((week, wIdx) => (
-                <div
-                  key={wIdx}
-                  className="w-[11px] shrink-0 text-[10px] leading-none text-slate-400 font-medium overflow-visible whitespace-nowrap"
-                >
-                  {week.monthLabel ?? ''}
-                </div>
-              ))}
+          <div className="w-full min-w-[680px]">
+            {/* Month Labels aligned to 53-column grid */}
+            <div className="flex gap-2 mb-2">
+              <div className="w-7 shrink-0" aria-hidden="true" />
+              <div className="flex-1 grid grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px]">
+                {grid.map((week, wIdx) => (
+                  <div
+                    key={wIdx}
+                    className="text-[10px] leading-none text-slate-400 font-medium overflow-visible whitespace-nowrap"
+                  >
+                    {week.monthLabel ?? ''}
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Grid Rows */}
-            <div className="flex gap-2">
-              {/* Weekday labels */}
-              <div className="flex flex-col gap-[3px] shrink-0 w-6">
+            <div className="flex gap-2 items-stretch">
+              {/* Weekday labels evenly matched to 7 rows */}
+              <div className="grid grid-rows-7 gap-[3px] shrink-0 w-7">
                 {DAY_LABELS.map((label, idx) => (
                   <div
                     key={idx}
-                    className="h-[11px] text-[10px] leading-[11px] text-slate-400 select-none text-right pr-0.5"
+                    className="flex items-center justify-end text-[10px] leading-none text-slate-400 select-none pr-0.5"
                   >
                     {label ?? ''}
                   </div>
                 ))}
               </div>
 
-              {/* 53 Week Columns */}
+              {/* 53 Week Columns filling 100% width */}
               <div
-                className="flex gap-[3px] relative"
+                className="flex-1 grid grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px] relative"
                 onMouseLeave={() => setHovered(null)}
               >
                 {grid.map((week, wIdx) => (
-                  <div key={wIdx} className="flex flex-col gap-[3px] shrink-0">
+                  <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
                     {week.cells.map((cell) => {
                       if (cell.isFuture) {
                         return (
                           <div
                             key={cell.date}
-                            className="w-[11px] h-[11px] rounded-[2px] bg-transparent"
+                            className="w-full aspect-square rounded-[2px] bg-transparent"
                             aria-hidden="true"
                           />
                         );
@@ -155,7 +161,7 @@ export default function StreakHeatmap({
                           }}
                           onBlur={() => setHovered(null)}
                           className={cn(
-                            'w-[11px] h-[11px] rounded-[2px] border transition-transform duration-100 hover:scale-125 hover:z-10 focus:outline-none focus:ring-1 focus:ring-white/70',
+                            'w-full aspect-square rounded-[2px] border transition-transform duration-100 hover:scale-125 hover:z-10 focus:outline-none focus:ring-1 focus:ring-white/70',
                             LEVEL_CLASSES[cell.level]
                           )}
                         />
@@ -169,16 +175,16 @@ export default function StreakHeatmap({
             {/* Footer Legend */}
             <div className="mt-3.5 pt-2.5 border-t border-white/[0.04] flex items-center justify-between gap-4 text-[11px] text-slate-400">
               <span>
-                {stats.totalContributions === 0
+                {displayContributions === 0
                   ? 'Solve your first problem today to light up your streak.'
-                  : `Showing 52-week consistency · ${stats.activeDays} active ${stats.activeDays === 1 ? 'day' : 'days'}`}
+                  : `${displayActiveDays} active ${displayActiveDays === 1 ? 'day' : 'days'} · ${displayContributions} ${displayContributions === 1 ? 'contribution' : 'contributions'} this year`}
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
                 <span>Less</span>
                 {([0, 1, 2, 3, 4] as const).map((lvl) => (
                   <span
                     key={lvl}
-                    className={cn('w-[11px] h-[11px] rounded-[2px] border', LEVEL_CLASSES[lvl])}
+                    className={cn('w-3 h-3 rounded-[2px] border', LEVEL_CLASSES[lvl])}
                   />
                 ))}
                 <span>More</span>

@@ -17,7 +17,13 @@ import {
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 import { useUserStore } from '../store/useUserStore';
-import { isValidUsernameFormat, normalizeUsername, parseActivityLog } from '../utils/streak';
+import {
+  deriveDefaultUsername,
+  isValidUsernameFormat,
+  normalizeUsername,
+  parseActivityLog,
+} from '../utils/streak';
+export { deriveDefaultUsername };
 import type { ActivityEntry } from '../store/useUserStore';
 
 export const app = initializeApp(firebaseConfig);
@@ -121,16 +127,6 @@ export const signOutUser = async () => {
   }
 };
 
-export const deriveDefaultUsername = (displayName?: string | null, uid?: string): string => {
-  const fromName = normalizeUsername(displayName || '');
-  if (isValidUsernameFormat(fromName)) return fromName;
-  if (uid) {
-    const fallback = normalizeUsername(`user${uid.slice(0, 8)}`);
-    if (isValidUsernameFormat(fallback)) return fallback;
-  }
-  return 'learner';
-};
-
 export const syncUserProgressToCloud = async () => {
   if (!auth.currentUser) return;
 
@@ -138,36 +134,64 @@ export const syncUserProgressToCloud = async () => {
   const userId = auth.currentUser.uid;
   const userPath = `users/${userId}`;
 
-  // Use stored username if valid, otherwise derive from Google displayName
-  let targetUsername = normalizeUsername(state.username || '');
-  if (!isValidUsernameFormat(targetUsername)) {
-    targetUsername = deriveDefaultUsername(auth.currentUser.displayName, userId);
-  }
-
-  // Safely check if username claim belongs to someone else; if free, claim it
-  let canIncludeUsername = false;
+  // Hydrate existing cloud username/bio first so returning users keep their handle across devices
+  let existingData: Record<string, any> | null = null;
   try {
-    const claimSnap = await getDoc(doc(db, 'usernames', targetUsername));
-    if (!claimSnap.exists()) {
-      const claimRef = doc(db, 'usernames', targetUsername);
-      await setDoc(claimRef, {
-        uid: userId,
-        username: targetUsername,
-        updatedAt: serverTimestamp(),
-      });
-      canIncludeUsername = true;
-    } else if (claimSnap.data().uid === userId) {
-      canIncludeUsername = true;
+    const existingSnap = await getDoc(doc(db, 'users', userId));
+    if (existingSnap.exists()) {
+      existingData = existingSnap.data();
     }
   } catch (error) {
-    console.warn('Could not verify username claim during sync', error);
+    console.warn('Could not read existing user profile during sync', error);
+  }
+
+  const cloudUsername = existingData?.username ? normalizeUsername(String(existingData.username)) : '';
+  const localUsername = normalizeUsername(state.username || '');
+  let targetUsername = isValidUsernameFormat(cloudUsername)
+    ? cloudUsername
+    : isValidUsernameFormat(localUsername)
+      ? localUsername
+      : deriveDefaultUsername(auth.currentUser.displayName, userId);
+
+  const effectiveBio =
+    typeof existingData?.bio === 'string' && existingData.bio.trim().length > 0 && (!state.bio || state.bio === 'Aspiring Logic Master')
+      ? existingData.bio.trim().slice(0, 160)
+      : (state.bio || 'Aspiring Logic Master').slice(0, 160);
+
+  // Safely check if username claim belongs to someone else; if free, claim it; if taken, append short uid suffix
+  let claimedUsername: string | null = null;
+  const candidates = [
+    targetUsername,
+    normalizeUsername(`${targetUsername.slice(0, 25)}-${userId.slice(0, 4)}`),
+    normalizeUsername(`user${userId.slice(0, 8)}`),
+  ].filter((c, i, arr) => isValidUsernameFormat(c) && arr.indexOf(c) === i);
+
+  for (const candidate of candidates) {
+    try {
+      const claimSnap = await getDoc(doc(db, 'usernames', candidate));
+      if (!claimSnap.exists()) {
+        await setDoc(doc(db, 'usernames', candidate), {
+          uid: userId,
+          username: candidate,
+          updatedAt: serverTimestamp(),
+        });
+        claimedUsername = candidate;
+        break;
+      } else if (claimSnap.data().uid === userId) {
+        claimedUsername = candidate;
+        break;
+      }
+    } catch (error) {
+      console.warn('Could not verify username claim during sync', error);
+      break;
+    }
   }
 
   const payload: Record<string, unknown> = {
     uid: userId,
     displayName: (auth.currentUser.displayName || 'Unknown User').slice(0, 100),
     photoURL: (auth.currentUser.photoURL || '').slice(0, 1000),
-    bio: (state.bio || '').slice(0, 160),
+    bio: effectiveBio,
     xp: Math.max(0, state.xp),
     streak: Math.max(0, state.streak),
     accuracy: Math.min(100, Math.max(0, state.accuracy)),
@@ -177,8 +201,14 @@ export const syncUserProgressToCloud = async () => {
     updatedAt: serverTimestamp(),
   };
 
-  if (canIncludeUsername) {
-    payload.username = targetUsername;
+  if (claimedUsername) {
+    payload.username = claimedUsername;
+    useUserStore.getState().setProfileMeta({
+      username: claimedUsername,
+      bio: effectiveBio,
+    });
+  } else {
+    useUserStore.getState().setProfileMeta({ bio: effectiveBio });
   }
 
   try {
@@ -196,10 +226,9 @@ export const updateProfileDetails = async (rawUsername: string, rawBio: string):
     throw new Error('Username must be 3–30 characters using only letters, numbers, underscores, or hyphens.');
   }
 
-  // If signed out, update local store only
+  // Require signed-in account for profile updates
   if (!auth.currentUser) {
-    useUserStore.getState().setProfileMeta({ username: newUsername, bio: newBio });
-    return { username: newUsername, bio: newBio };
+    throw new Error('Please sign in to customize your profile.');
   }
 
   const userId = auth.currentUser.uid;
