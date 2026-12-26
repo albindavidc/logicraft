@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Search, Flame, Code2, Sigma } from 'lucide-react';
 import { useUserStore } from '../../store/useUserStore';
 import { Link } from 'react-router-dom';
@@ -7,6 +8,21 @@ import { getActiveUsername } from '../../utils/streak';
 export default function TopNavbar() {
   const { streak, xp, authUser, username } = useUserStore();
   const activeUsername = getActiveUsername(authUser, username);
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   return (
     <header className="h-16 px-4 md:px-8 flex items-center justify-between border-b border-white/5 bg-[var(--bg-primary)]/50 backdrop-blur-sm sticky top-0 z-10 w-full">
@@ -57,42 +73,102 @@ export default function TopNavbar() {
           <span className="text-sm font-medium text-white">{xp.toLocaleString()} XP</span>
         </div>
 
-        <div className="flex items-center gap-3 ml-1">
+        <div className="flex items-center gap-3 ml-1 pl-3 border-l border-white/10">
           {authUser && activeUsername ? (
             <>
               <div className="text-right hidden sm:block">
                 <Link
                   to={`/${activeUsername}`}
-                  className="block text-sm font-bold text-white max-w-[120px] truncate hover:text-[var(--accent-cyan)] transition-colors"
+                  className="block text-sm font-bold text-white leading-tight max-w-[140px] truncate hover:text-[var(--accent-cyan)] transition-colors"
                 >
                   {authUser.displayName || 'Learner'}
                 </Link>
-                <button onClick={signOutUser} className="text-[10px] text-slate-500 uppercase hover:text-white transition-colors">Sign Out</button>
+                <div className="flex items-center justify-end gap-1.5 mt-0.5">
+                  <span
+                    className={`inline-flex items-center gap-1 text-[10px] font-medium tracking-wide ${
+                      isOnline ? 'text-emerald-400' : 'text-rose-400'
+                    }`}
+                    aria-live="polite"
+                  >
+                    <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                      {isOnline && (
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      )}
+                      <span
+                        className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
+                          isOnline ? 'bg-emerald-400' : 'bg-rose-400'
+                        }`}
+                      />
+                    </span>
+                    {isOnline ? 'Online' : 'Offline'}
+                  </span>
+                  <span className="text-slate-600 text-[10px]" aria-hidden="true">·</span>
+                  <button
+                    onClick={signOutUser}
+                    className="text-[10px] text-slate-400 uppercase tracking-wide hover:text-white transition-colors"
+                  >
+                    Sign Out
+                  </button>
+                </div>
               </div>
-              <Link
-                to={`/${activeUsername}`}
-                aria-label="Open profile"
-                className="w-10 h-10 rounded-full border-2 border-[var(--accent-violet)] bg-slate-800 flex items-center justify-center text-xs font-bold text-white overflow-hidden hover:border-[var(--accent-cyan)] transition-colors"
-              >
-                {authUser.photoURL ? (
-                  <img
-                    src={authUser.photoURL}
-                    alt={authUser.displayName || 'Avatar'}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  (authUser.displayName || 'U')[0].toUpperCase()
-                )}
-              </Link>
+              <div className="relative shrink-0">
+                <Link
+                  to={`/${activeUsername}`}
+                  aria-label="Open profile"
+                  className="w-10 h-10 rounded-full border-2 border-[var(--accent-violet)] bg-slate-800 flex items-center justify-center text-xs font-bold text-white overflow-hidden hover:border-[var(--accent-cyan)] transition-colors"
+                >
+                  {authUser.photoURL ? (
+                    <img
+                      src={authUser.photoURL}
+                      alt={authUser.displayName || 'Avatar'}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    (authUser.displayName || 'U')[0].toUpperCase()
+                  )}
+                </Link>
+                <span
+                  title={isOnline ? 'Online' : 'Offline'}
+                  aria-label={isOnline ? 'Status: Online' : 'Status: Offline'}
+                  className={`absolute bottom-0 right-0 w-3 h-3 rounded-full ring-2 ring-[var(--bg-primary)] ${
+                    isOnline
+                      ? 'bg-[var(--accent-green)] shadow-[0_0_8px_rgba(16,185,129,0.7)]'
+                      : 'bg-[var(--accent-rose)] shadow-[0_0_8px_rgba(244,63,94,0.6)]'
+                  }`}
+                />
+              </div>
             </>
           ) : (
-            <button
-              onClick={signInWithGoogle}
-              className="px-4 py-2 bg-[var(--accent-cyan)]/20 hover:bg-[var(--accent-cyan)]/30 text-[var(--accent-cyan)] text-sm font-medium rounded-lg transition-colors border border-[var(--accent-cyan)]/30"
-            >
-              Sign In
-            </button>
+            <div className="flex items-center gap-2.5">
+              <span
+                title={isOnline ? 'Online' : 'Offline'}
+                aria-live="polite"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
+                  isOnline
+                    ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
+                    : 'bg-rose-500/10 border-rose-500/25 text-rose-400'
+                }`}
+              >
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  {isOnline && (
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  )}
+                  <span
+                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                      isOnline ? 'bg-emerald-400' : 'bg-rose-400'
+                    }`}
+                  />
+                </span>
+                <span className="hidden sm:inline">{isOnline ? 'Online' : 'Offline'}</span>
+              </span>
+              <button
+                onClick={signInWithGoogle}
+                className="px-4 py-2 bg-[var(--accent-cyan)]/20 hover:bg-[var(--accent-cyan)]/30 text-[var(--accent-cyan)] text-sm font-medium rounded-lg transition-colors border border-[var(--accent-cyan)]/30"
+              >
+                Sign In
+              </button>
+            </div>
           )}
         </div>
       </div>
