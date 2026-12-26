@@ -25,6 +25,7 @@ import {
 } from '../utils/streak';
 export { deriveDefaultUsername };
 import type { ActivityEntry } from '../store/useUserStore';
+import toast from 'react-hot-toast';
 
 export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -112,9 +113,33 @@ export const signInWithGoogle = async () => {
   try {
     const result = await signInWithPopup(auth, googleProvider);
     return result.user;
-  } catch (error) {
+  } catch (error: unknown) {
+    const code =
+      typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code: unknown }).code)
+        : '';
+
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      return null;
+    }
+
+    if (code === 'auth/unauthorized-domain') {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+      toast.error(
+        `Domain "${host}" is not authorized in Firebase Authentication. Add it under Settings → Authorized domains.`,
+        { duration: 6000 }
+      );
+      return null;
+    }
+
+    if (code === 'auth/popup-blocked') {
+      toast.error('Sign-in popup was blocked by your browser. Please allow popups and try again.');
+      return null;
+    }
+
     console.error('Error signing in with Google', error);
-    throw error;
+    toast.error('Could not sign in with Google. Please try again.');
+    return null;
   }
 };
 
@@ -123,7 +148,7 @@ export const signOutUser = async () => {
     await firebaseSignOut(auth);
   } catch (error) {
     console.error('Error signing out', error);
-    throw error;
+    toast.error('Could not sign out. Please try again.');
   }
 };
 

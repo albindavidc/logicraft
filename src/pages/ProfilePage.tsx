@@ -327,12 +327,8 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           <button
             type="button"
-            onClick={async () => {
-              try {
-                await signInWithGoogle();
-              } catch {
-                toast.error('Sign in failed. Please try again.');
-              }
+            onClick={() => {
+              void signInWithGoogle();
             }}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00D4FF] text-[#0D0F14] font-semibold text-sm hover:brightness-110 transition-all"
           >
