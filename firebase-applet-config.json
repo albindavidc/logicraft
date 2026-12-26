@@ -1,10 +1,10 @@
 {
-  "projectId": "project-adc09d8a-a524-496d-b25",
-  "appId": "1:533721002816:web:22222f4ea474eb87d780a5",
-  "apiKey": "AIzaSyCz8HomxpoN5oh7C5CtXgTAtI8sPtJ746E",
-  "authDomain": "project-adc09d8a-a524-496d-b25.firebaseapp.com",
+  "projectId": "logi-craft",
+  "appId": "1:30385566837:web:17a17af81f00894f6b743c",
+  "apiKey": "AIzaSyAzvXBZmfcVdl1HXgrJBpmU7SWrkg_mRpI",
+  "authDomain": "logi-craft.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-c6e13caf-3d3b-4133-aa29-d6542ae1529a",
-  "storageBucket": "project-adc09d8a-a524-496d-b25.firebasestorage.app",
-  "messagingSenderId": "533721002816",
+  "storageBucket": "logi-craft.firebasestorage.app",
+  "messagingSenderId": "30385566837",
   "measurementId": ""
 }
