@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
+  AlertTriangle,
   ArrowLeft,
   BrainCircuit,
   BookOpenText,
@@ -13,6 +15,7 @@ import {
   Link2,
   LogIn,
   Pencil,
+  RotateCcw,
   Target,
   Trophy,
   UserX,
@@ -25,6 +28,7 @@ import { useFilterStore } from '../store/useFilterStore';
 import {
   getLeaderboardData,
   getUserProfileByUsername,
+  resetUserProgressToCloud,
   signInWithGoogle,
   updateProfileDetails,
   type PublicUserProfile,
@@ -135,6 +139,33 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
   const [editBio, setEditBio] = useState(storedBio);
   const [editError, setEditError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [isResetting, setIsResetting] = useState(false);
+
+  useEffect(() => {
+    if (!isResetModalOpen || isResetting) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsResetModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isResetModalOpen, isResetting]);
+
+  const handleConfirmReset = async () => {
+    setIsResetting(true);
+    setEditError('');
+    try {
+      await resetUserProgressToCloud();
+      setIsResetModalOpen(false);
+      toast.success('All stats have been reset to 0.');
+    } catch (err) {
+      console.error('Failed to reset progress', err);
+      setEditError('Could not reset progress. Please try again.');
+      setIsResetModalOpen(false);
+    } finally {
+      setIsResetting(false);
+    }
+  };
 
   useEffect(() => {
     setEditUsername(ownUsername || '');
@@ -599,6 +630,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
                     setEditUsername(ownUsername || '');
                     setEditBio(storedBio);
                     setEditError('');
+                    setIsResetModalOpen(false);
                     setIsEditing(false);
                   }}
                   className="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-400 hover:text-white transition-colors"
@@ -607,10 +639,22 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
                 </button>
                 <button
                   type="submit"
-                  disabled={isSaving}
+                  disabled={isSaving || isResetting}
                   className="px-3 py-1 rounded-md bg-[#00D4FF] text-[#0D0F14] font-semibold text-[11px] hover:brightness-110 transition-all disabled:opacity-50"
                 >
                   {isSaving ? 'Saving...' : 'Save'}
+                </button>
+              </div>
+
+              <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                <span className="text-[10px] text-slate-500">Clear XP, streak & heatmap</span>
+                <button
+                  type="button"
+                  onClick={() => setIsResetModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/25 text-[10px] font-medium text-rose-300 hover:bg-rose-500/20 hover:border-rose-500/40 transition-all cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Reset Progress
                 </button>
               </div>
             </form>
@@ -926,6 +970,132 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
           }}
         />
       </div>
+
+      {/* Reset Progress Confirmation Dialog */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {isResetModalOpen && (
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby="reset-dialog-title"
+                aria-describedby="reset-dialog-desc"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  onClick={() => {
+                    if (!isResetting) setIsResetModalOpen(false);
+                  }}
+                  className="absolute inset-0 bg-[#07090D]/75 backdrop-blur-sm"
+                />
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 8 }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  className="relative w-full max-w-[420px] rounded-2xl border border-white/[0.1] bg-[#131720]/95 shadow-[0_24px_64px_rgba(0,0,0,0.65)] overflow-hidden"
+                >
+                  {/* Subtle top danger glow */}
+                  <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-40 rounded-full bg-rose-500/20 blur-3xl" />
+
+                  <div className="relative p-6 space-y-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-11 h-11 rounded-xl bg-rose-500/12 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 shadow-[0_0_24px_rgba(244,63,94,0.18)]">
+                          <AlertTriangle className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h3
+                            id="reset-dialog-title"
+                            className="font-display text-lg font-semibold text-white tracking-tight leading-snug"
+                          >
+                            Reset all stats?
+                          </h3>
+                          <p className="text-xs text-rose-300/90 mt-0.5 font-medium">
+                            This action cannot be undone
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={isResetting}
+                        onClick={() => setIsResetModalOpen(false)}
+                        aria-label="Close confirmation dialog"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors disabled:opacity-40 cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div id="reset-dialog-desc" className="space-y-3 text-sm text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-slate-300/95">
+                        Confirming will permanently reset your progress in both this browser and your cloud profile to <span className="font-mono font-semibold text-white">0</span>.
+                      </p>
+
+                      <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#0D0F14]/70 border border-white/[0.06] p-3">
+                        <div className="text-center">
+                          <div className="font-mono text-sm font-semibold text-white tabular-nums">
+                            {profile.xp.toLocaleString()}
+                          </div>
+                          <div className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
+                            XP → 0
+                          </div>
+                        </div>
+                        <div className="text-center border-x border-white/[0.06]">
+                          <div className="font-mono text-sm font-semibold text-white tabular-nums">
+                            {profile.streak}d
+                          </div>
+                          <div className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
+                            Streak → 0
+                          </div>
+                        </div>
+                        <div className="text-center">
+                          <div className="font-mono text-sm font-semibold text-white tabular-nums">
+                            {profile.solvedCount}
+                          </div>
+                          <div className="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">
+                            Solved → 0
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-[11px] text-slate-400">
+                        Your username, bio, and profile photo will stay untouched.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-end gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        disabled={isResetting}
+                        onClick={() => setIsResetModalOpen(false)}
+                        className="px-4 py-2 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-slate-200 hover:text-white transition-colors disabled:opacity-40 cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isResetting}
+                        onClick={handleConfirmReset}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 active:scale-[0.98] text-xs font-semibold text-white shadow-[0_0_20px_rgba(244,63,94,0.3)] transition-all disabled:opacity-60 cursor-pointer"
+                      >
+                        <RotateCcw className={`w-3.5 h-3.5 ${isResetting ? 'animate-spin' : ''}`} />
+                        {isResetting ? 'Resetting...' : 'Yes, Reset Stats'}
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </motion.div>
   );
 }

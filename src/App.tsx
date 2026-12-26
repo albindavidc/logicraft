@@ -34,13 +34,13 @@ export default function App() {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       useUserStore.setState({ authUser: user || null });
       if (user) {
-        // Sync and hydrate cloud profile username/bio
-        syncUserProgressToCloud().catch((err) => {
+        // Hydrate profile and progress from the active Firestore database
+        syncUserProgressToCloud({ mode: 'hydrate' }).catch((err) => {
           console.error('Cloud sync failed:', err);
         });
       } else {
-        // Clear cached handle so signed-out visitors never inherit another user's username
-        useUserStore.getState().setProfileMeta({ username: '' });
+        // Clear cached progress and handle so signed-out visitors never inherit another user's data
+        useUserStore.getState().resetProgress(false);
       }
       setIsAuthReady(true);
     });

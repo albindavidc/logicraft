@@ -150,20 +150,28 @@ export const signInWithGoogle = async () => {
 export const signOutUser = async () => {
   try {
     await firebaseSignOut(auth);
+    useUserStore.getState().resetProgress(false);
   } catch (error) {
     console.error('Error signing out', error);
     toast.error('Could not sign out. Please try again.');
   }
 };
 
-export const syncUserProgressToCloud = async () => {
+export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'push' }) => {
   if (!auth.currentUser) return;
 
-  const state = useUserStore.getState();
+  const mode = options?.mode ?? 'push';
   const userId = auth.currentUser.uid;
   const userPath = `users/${userId}`;
 
-  // Hydrate existing cloud username/bio first so returning users keep their handle across devices
+  // Never let cached local progress from another account bleed into this user's cloud record
+  if (useUserStore.getState().lastSyncedUid && useUserStore.getState().lastSyncedUid !== userId) {
+    useUserStore.getState().resetProgress(false);
+  }
+
+  const state = useUserStore.getState();
+
+  // Read existing cloud profile from the active Firestore database
   let existingData: Record<string, any> | null = null;
   try {
     const existingSnap = await getDoc(doc(db, 'users', userId));
@@ -176,7 +184,7 @@ export const syncUserProgressToCloud = async () => {
 
   const cloudUsername = existingData?.username ? normalizeUsername(String(existingData.username)) : '';
   const localUsername = normalizeUsername(state.username || '');
-  let targetUsername = isValidUsernameFormat(cloudUsername)
+  const targetUsername = isValidUsernameFormat(cloudUsername)
     ? cloudUsername
     : isValidUsernameFormat(localUsername)
       ? localUsername
@@ -216,37 +224,81 @@ export const syncUserProgressToCloud = async () => {
     }
   }
 
-  // Merge cloud and local progress so signing in on a new domain/browser never overwrites saved contributions
   const cloudLog = parseActivityLog(existingData?.activityLog);
-  const mergedLog = mergeActivityLogs(cloudLog, state.activityLog);
-  const mergedStats = computeStreakStats(mergedLog);
-
   const cloudXp = typeof existingData?.xp === 'number' ? Math.max(0, existingData.xp) : 0;
   const cloudStreak = typeof existingData?.streak === 'number' ? Math.max(0, existingData.streak) : 0;
   const cloudSolvedCount = typeof existingData?.solvedCount === 'number' ? Math.max(0, existingData.solvedCount) : 0;
   const cloudTotalAttempts = typeof existingData?.totalAttempts === 'number' ? Math.max(0, existingData.totalAttempts) : 0;
   const cloudAccuracy = typeof existingData?.accuracy === 'number' ? Math.min(100, Math.max(0, existingData.accuracy)) : 0;
 
-  const mergedXp = Math.max(cloudXp, state.xp);
-  const mergedStreak = Math.max(cloudStreak, state.streak, mergedStats.currentStreak);
-  const mergedSolvedCount = Math.max(cloudSolvedCount, state.solvedProblems.length);
-  const mergedTotalAttempts = Math.max(cloudTotalAttempts, state.totalAttempts);
-  const mergedAccuracy =
-    cloudTotalAttempts > state.totalAttempts
-      ? cloudAccuracy
-      : Math.min(100, Math.max(0, state.accuracy));
+  let nextLog: ActivityEntry[];
+  let nextXp: number;
+  let nextStreak: number;
+  let nextSolvedCount: number;
+  let nextTotalAttempts: number;
+  let nextAccuracy: number;
 
-  // Hydrate merged progress into local store so UI reflects cloud contributions immediately
-  useUserStore.getState().hydrateFromCloud({
-    xp: mergedXp,
-    streak: mergedStreak,
-    accuracy: mergedAccuracy,
-    totalAttempts: mergedTotalAttempts,
-    activityLog: mergedLog,
-  });
+  if (mode === 'hydrate' && existingData) {
+    // Cloud is the authoritative source of truth on sign-in / reload so stale local cache never resurrects old data
+    nextLog = cloudLog;
+    nextXp = cloudXp;
+    nextStreak = cloudStreak;
+    nextSolvedCount = cloudSolvedCount;
+    nextTotalAttempts = cloudTotalAttempts;
+    nextAccuracy = cloudAccuracy;
+
+    useUserStore.getState().hydrateFromCloud({
+      xp: nextXp,
+      streak: nextStreak,
+      accuracy: nextAccuracy,
+      totalAttempts: nextTotalAttempts,
+      activityLog: nextLog,
+      lastSyncedUid: userId,
+      replace: true,
+    });
+  } else if (mode === 'hydrate' && !existingData) {
+    // Fresh user document in this database: initialize from clean local state (0s unless user solved right before sign-in)
+    nextLog = state.lastSyncedUid === userId ? state.activityLog : [];
+    nextXp = state.lastSyncedUid === userId ? Math.max(0, state.xp) : 0;
+    nextStreak = state.lastSyncedUid === userId ? Math.max(0, state.streak) : 0;
+    nextSolvedCount = state.lastSyncedUid === userId ? state.solvedProblems.length : 0;
+    nextTotalAttempts = state.lastSyncedUid === userId ? Math.max(0, state.totalAttempts) : 0;
+    nextAccuracy = state.lastSyncedUid === userId ? Math.min(100, Math.max(0, state.accuracy)) : 0;
+
+    useUserStore.getState().hydrateFromCloud({
+      xp: nextXp,
+      streak: nextStreak,
+      accuracy: nextAccuracy,
+      totalAttempts: nextTotalAttempts,
+      activityLog: nextLog,
+      lastSyncedUid: userId,
+      replace: true,
+    });
+  } else {
+    // Active push after user solves or attempts a problem
+    nextLog = mergeActivityLogs(cloudLog, state.activityLog);
+    const mergedStats = computeStreakStats(nextLog);
+    nextXp = Math.max(cloudXp, state.xp);
+    nextStreak = Math.max(cloudStreak, state.streak, mergedStats.currentStreak);
+    nextSolvedCount = Math.max(cloudSolvedCount, state.solvedProblems.length);
+    nextTotalAttempts = Math.max(cloudTotalAttempts, state.totalAttempts);
+    nextAccuracy =
+      cloudTotalAttempts > state.totalAttempts
+        ? cloudAccuracy
+        : Math.min(100, Math.max(0, state.accuracy));
+
+    useUserStore.getState().hydrateFromCloud({
+      xp: nextXp,
+      streak: nextStreak,
+      accuracy: nextAccuracy,
+      totalAttempts: nextTotalAttempts,
+      activityLog: nextLog,
+      lastSyncedUid: userId,
+    });
+  }
 
   // Guard activityLog JSON length to stay within Firestore rule maxLength (10000 chars)
-  let trimmedLog = mergedLog;
+  let trimmedLog = nextLog;
   let serializedLog = JSON.stringify(trimmedLog);
   while (serializedLog.length > 10000 && trimmedLog.length > 0) {
     trimmedLog = trimmedLog.slice(1);
@@ -258,11 +310,11 @@ export const syncUserProgressToCloud = async () => {
     displayName: (auth.currentUser.displayName || 'Unknown User').slice(0, 100),
     photoURL: (auth.currentUser.photoURL || '').slice(0, 1000),
     bio: effectiveBio,
-    xp: mergedXp,
-    streak: mergedStreak,
-    accuracy: mergedAccuracy,
-    solvedCount: mergedSolvedCount,
-    totalAttempts: mergedTotalAttempts,
+    xp: nextXp,
+    streak: nextStreak,
+    accuracy: nextAccuracy,
+    solvedCount: nextSolvedCount,
+    totalAttempts: nextTotalAttempts,
     activityLog: serializedLog,
     updatedAt: serverTimestamp(),
   };
@@ -279,6 +331,44 @@ export const syncUserProgressToCloud = async () => {
 
   try {
     await setDoc(doc(db, 'users', userId), payload, { merge: true });
+    useUserStore.getState().setLastSyncedUid(userId);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, userPath);
+  }
+};
+
+export const resetUserProgressToCloud = async () => {
+  if (!auth.currentUser) {
+    useUserStore.getState().resetProgress(true);
+    return;
+  }
+
+  const userId = auth.currentUser.uid;
+  const userPath = `users/${userId}`;
+  const state = useUserStore.getState();
+
+  const resetPayload: Record<string, unknown> = {
+    uid: userId,
+    displayName: (auth.currentUser.displayName || 'Unknown User').slice(0, 100),
+    photoURL: (auth.currentUser.photoURL || '').slice(0, 1000),
+    bio: (state.bio || 'Aspiring Logic Master').slice(0, 160),
+    xp: 0,
+    streak: 0,
+    accuracy: 0,
+    solvedCount: 0,
+    totalAttempts: 0,
+    activityLog: '[]',
+    updatedAt: serverTimestamp(),
+  };
+
+  if (isValidUsernameFormat(normalizeUsername(state.username || ''))) {
+    resetPayload.username = normalizeUsername(state.username);
+  }
+
+  try {
+    await setDoc(doc(db, 'users', userId), resetPayload, { merge: true });
+    useUserStore.getState().resetProgress(true);
+    useUserStore.getState().setLastSyncedUid(userId);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, userPath);
   }

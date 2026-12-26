@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { User } from 'firebase/auth';
+import firebaseConfig from '../../firebase-applet-config.json';
 import { syncUserProgressToCloud } from '../lib/firebase';
 import { format } from 'date-fns';
 import { normalizeUsername } from '../utils/streak';
@@ -10,8 +11,11 @@ export interface ActivityEntry {
   count: number;
 }
 
+const STORAGE_KEY = `logicraft-user-storage:${firebaseConfig.projectId}:${firebaseConfig.firestoreDatabaseId || 'default'}`;
+
 interface UserState {
   authUser: User | null;
+  lastSyncedUid: string;
   username: string;
   bio: string;
   solvedProblems: number[];
@@ -25,12 +29,16 @@ interface UserState {
   activityLog: ActivityEntry[];
   
   setProfileMeta: (meta: { username?: string; bio?: string }) => void;
+  setLastSyncedUid: (uid: string) => void;
+  resetProgress: (keepProfileMeta?: boolean) => void;
   hydrateFromCloud: (data: {
     xp?: number;
     streak?: number;
     accuracy?: number;
     totalAttempts?: number;
     activityLog?: ActivityEntry[];
+    lastSyncedUid?: string;
+    replace?: boolean;
   }) => void;
   markSolved: (problemId: number, isCorrect: boolean, topicId: string, totalProblemsInTopic: number, xpReward?: number) => void;
   getTopicProgress: (topicId: string) => number;
@@ -40,6 +48,7 @@ export const useUserStore = create<UserState>()(
   persist(
     (set, get) => ({
       authUser: null,
+      lastSyncedUid: '',
       username: '',
       bio: 'Aspiring Logic Master',
       solvedProblems: [],
@@ -59,20 +68,55 @@ export const useUserStore = create<UserState>()(
         }));
       },
 
-      hydrateFromCloud: (data) => {
+      setLastSyncedUid: (uid) => {
+        set({ lastSyncedUid: uid });
+      },
+
+      resetProgress: (keepProfileMeta = false) => {
         set((state) => ({
-          xp: data.xp !== undefined ? Math.max(state.xp, data.xp) : state.xp,
-          streak: data.streak !== undefined ? Math.max(state.streak, data.streak) : state.streak,
-          accuracy:
-            data.accuracy !== undefined && (data.totalAttempts ?? 0) > state.totalAttempts
-              ? data.accuracy
-              : state.accuracy,
-          totalAttempts:
-            data.totalAttempts !== undefined
-              ? Math.max(state.totalAttempts, data.totalAttempts)
-              : state.totalAttempts,
-          activityLog: data.activityLog !== undefined ? data.activityLog : state.activityLog,
+          lastSyncedUid: keepProfileMeta ? state.lastSyncedUid : '',
+          username: keepProfileMeta ? state.username : '',
+          bio: keepProfileMeta ? state.bio : 'Aspiring Logic Master',
+          solvedProblems: [],
+          attemptedProblems: [],
+          topicProgress: {},
+          streak: 0,
+          xp: 0,
+          accuracy: 0,
+          totalAttempts: 0,
+          correctAttempts: 0,
+          activityLog: [],
         }));
+      },
+
+      hydrateFromCloud: (data) => {
+        set((state) => {
+          if (data.replace) {
+            return {
+              xp: data.xp !== undefined ? Math.max(0, data.xp) : 0,
+              streak: data.streak !== undefined ? Math.max(0, data.streak) : 0,
+              accuracy: data.accuracy !== undefined ? Math.min(100, Math.max(0, data.accuracy)) : 0,
+              totalAttempts: data.totalAttempts !== undefined ? Math.max(0, data.totalAttempts) : 0,
+              activityLog: data.activityLog ?? [],
+              lastSyncedUid: data.lastSyncedUid ?? state.lastSyncedUid,
+            };
+          }
+
+          return {
+            xp: data.xp !== undefined ? Math.max(state.xp, data.xp) : state.xp,
+            streak: data.streak !== undefined ? Math.max(state.streak, data.streak) : state.streak,
+            accuracy:
+              data.accuracy !== undefined && (data.totalAttempts ?? 0) > state.totalAttempts
+                ? data.accuracy
+                : state.accuracy,
+            totalAttempts:
+              data.totalAttempts !== undefined
+                ? Math.max(state.totalAttempts, data.totalAttempts)
+                : state.totalAttempts,
+            activityLog: data.activityLog !== undefined ? data.activityLog : state.activityLog,
+            lastSyncedUid: data.lastSyncedUid ?? state.lastSyncedUid,
+          };
+        });
       },
       
       markSolved: (problemId, isCorrect, topicId, totalProblemsInTopic, xpReward = 10) => {
@@ -138,9 +182,9 @@ export const useUserStore = create<UserState>()(
           };
         });
 
-        // Trigger sync after state update
+        // Trigger cloud push after user solves/attempts a problem
         if (get().authUser) {
-          syncUserProgressToCloud().catch((err) => {
+          syncUserProgressToCloud({ mode: 'push' }).catch((err) => {
             console.error('Cloud sync failed:', err);
           });
         }
@@ -151,8 +195,9 @@ export const useUserStore = create<UserState>()(
       }
     }),
     {
-      name: 'logicraft-user-storage',
+      name: STORAGE_KEY,
       partialize: (state) => ({ 
+        lastSyncedUid: state.lastSyncedUid,
         username: state.username,
         bio: state.bio,
         solvedProblems: state.solvedProblems,
