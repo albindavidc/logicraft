@@ -18,8 +18,10 @@ import {
 import firebaseConfig from '../../firebase-applet-config.json';
 import { useUserStore } from '../store/useUserStore';
 import {
+  computeStreakStats,
   deriveDefaultUsername,
   isValidUsernameFormat,
+  mergeActivityLogs,
   normalizeUsername,
   parseActivityLog,
 } from '../utils/streak';
@@ -212,17 +214,54 @@ export const syncUserProgressToCloud = async () => {
     }
   }
 
+  // Merge cloud and local progress so signing in on a new domain/browser never overwrites saved contributions
+  const cloudLog = parseActivityLog(existingData?.activityLog);
+  const mergedLog = mergeActivityLogs(cloudLog, state.activityLog);
+  const mergedStats = computeStreakStats(mergedLog);
+
+  const cloudXp = typeof existingData?.xp === 'number' ? Math.max(0, existingData.xp) : 0;
+  const cloudStreak = typeof existingData?.streak === 'number' ? Math.max(0, existingData.streak) : 0;
+  const cloudSolvedCount = typeof existingData?.solvedCount === 'number' ? Math.max(0, existingData.solvedCount) : 0;
+  const cloudTotalAttempts = typeof existingData?.totalAttempts === 'number' ? Math.max(0, existingData.totalAttempts) : 0;
+  const cloudAccuracy = typeof existingData?.accuracy === 'number' ? Math.min(100, Math.max(0, existingData.accuracy)) : 0;
+
+  const mergedXp = Math.max(cloudXp, state.xp);
+  const mergedStreak = Math.max(cloudStreak, state.streak, mergedStats.currentStreak);
+  const mergedSolvedCount = Math.max(cloudSolvedCount, state.solvedProblems.length);
+  const mergedTotalAttempts = Math.max(cloudTotalAttempts, state.totalAttempts);
+  const mergedAccuracy =
+    cloudTotalAttempts > state.totalAttempts
+      ? cloudAccuracy
+      : Math.min(100, Math.max(0, state.accuracy));
+
+  // Hydrate merged progress into local store so UI reflects cloud contributions immediately
+  useUserStore.getState().hydrateFromCloud({
+    xp: mergedXp,
+    streak: mergedStreak,
+    accuracy: mergedAccuracy,
+    totalAttempts: mergedTotalAttempts,
+    activityLog: mergedLog,
+  });
+
+  // Guard activityLog JSON length to stay within Firestore rule maxLength (10000 chars)
+  let trimmedLog = mergedLog;
+  let serializedLog = JSON.stringify(trimmedLog);
+  while (serializedLog.length > 10000 && trimmedLog.length > 0) {
+    trimmedLog = trimmedLog.slice(1);
+    serializedLog = JSON.stringify(trimmedLog);
+  }
+
   const payload: Record<string, unknown> = {
     uid: userId,
     displayName: (auth.currentUser.displayName || 'Unknown User').slice(0, 100),
     photoURL: (auth.currentUser.photoURL || '').slice(0, 1000),
     bio: effectiveBio,
-    xp: Math.max(0, state.xp),
-    streak: Math.max(0, state.streak),
-    accuracy: Math.min(100, Math.max(0, state.accuracy)),
-    solvedCount: Math.max(0, state.solvedProblems.length),
-    totalAttempts: Math.max(0, state.totalAttempts),
-    activityLog: JSON.stringify(state.activityLog).slice(0, 10000),
+    xp: mergedXp,
+    streak: mergedStreak,
+    accuracy: mergedAccuracy,
+    solvedCount: mergedSolvedCount,
+    totalAttempts: mergedTotalAttempts,
+    activityLog: serializedLog,
     updatedAt: serverTimestamp(),
   };
 

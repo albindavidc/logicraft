@@ -74,6 +74,21 @@ export function parseActivityLog(raw: unknown): ActivityEntry[] {
   return [];
 }
 
+/** Merge two activity logs by date, keeping the higher count per day and sorting chronologically. */
+export function mergeActivityLogs(a: ActivityEntry[], b: ActivityEntry[]): ActivityEntry[] {
+  const map = new Map<string, number>();
+  for (const entry of [...a, ...b]) {
+    if (!entry || typeof entry.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date)) {
+      continue;
+    }
+    if (typeof entry.count !== 'number' || entry.count <= 0) continue;
+    map.set(entry.date, Math.max(map.get(entry.date) ?? 0, Math.floor(entry.count)));
+  }
+  return Array.from(map.entries())
+    .sort(([d1], [d2]) => d1.localeCompare(d2))
+    .map(([date, count]) => ({ date, count }));
+}
+
 export interface StreakStats {
   totalContributions: number;
   activeDays: number;
@@ -183,7 +198,11 @@ export function buildHeatmapGrid(activityLog: ActivityEntry[], weeks = 53): {
   const startDate = subDays(endDate, weeks * 7 - 1);
 
   const grid: HeatmapWeek[] = [];
+  const todayKey = format(today, 'yyyy-MM-dd');
+  const tomorrowKey = format(addDays(today, 1), 'yyyy-MM-dd');
+  const tomorrowUtcAheadCount = stats.countMap.get(tomorrowKey) ?? 0;
   let lastMonth = -1;
+  let lastLabelWeek = -99;
 
   for (let w = 0; w < weeks; w++) {
     const cells: HeatmapCell[] = [];
@@ -193,13 +212,18 @@ export function buildHeatmapGrid(activityLog: ActivityEntry[], weeks = 53): {
       const date = addDays(startDate, w * 7 + d);
       const key = format(date, 'yyyy-MM-dd');
       const isFuture = date.getTime() > today.getTime();
-      const count = isFuture ? 0 : stats.countMap.get(key) ?? 0;
+      const baseCount = isFuture ? 0 : stats.countMap.get(key) ?? 0;
+      // Fold any legacy UTC-ahead (+1 day) entry onto today so it always shows visibly
+      const count = key === todayKey ? baseCount + tomorrowUtcAheadCount : baseCount;
 
-      // Label the month on the first week containing the 1st of that month
+      // Label each month when entering a new month, leaving at least 2 columns gap to prevent overlap (e.g. "DecJan")
       if (d === 0 || date.getDate() === 1) {
         const m = date.getMonth();
-        if (m !== lastMonth && (w > 0 || d === 0)) {
-          monthLabel = format(date, 'MMM');
+        if (m !== lastMonth) {
+          if (w - lastLabelWeek >= 2) {
+            monthLabel = format(date, 'MMM');
+            lastLabelWeek = w;
+          }
           lastMonth = m;
         }
       }

@@ -25,6 +25,13 @@ interface UserState {
   activityLog: ActivityEntry[];
   
   setProfileMeta: (meta: { username?: string; bio?: string }) => void;
+  hydrateFromCloud: (data: {
+    xp?: number;
+    streak?: number;
+    accuracy?: number;
+    totalAttempts?: number;
+    activityLog?: ActivityEntry[];
+  }) => void;
   markSolved: (problemId: number, isCorrect: boolean, topicId: string, totalProblemsInTopic: number, xpReward?: number) => void;
   getTopicProgress: (topicId: string) => number;
 }
@@ -49,6 +56,22 @@ export const useUserStore = create<UserState>()(
         set((state) => ({
           username: meta.username !== undefined ? (meta.username === '' ? '' : normalizeUsername(meta.username) || state.username) : state.username,
           bio: meta.bio !== undefined ? meta.bio.trim().slice(0, 160) : state.bio,
+        }));
+      },
+
+      hydrateFromCloud: (data) => {
+        set((state) => ({
+          xp: data.xp !== undefined ? Math.max(state.xp, data.xp) : state.xp,
+          streak: data.streak !== undefined ? Math.max(state.streak, data.streak) : state.streak,
+          accuracy:
+            data.accuracy !== undefined && (data.totalAttempts ?? 0) > state.totalAttempts
+              ? data.accuracy
+              : state.accuracy,
+          totalAttempts:
+            data.totalAttempts !== undefined
+              ? Math.max(state.totalAttempts, data.totalAttempts)
+              : state.totalAttempts,
+          activityLog: data.activityLog !== undefined ? data.activityLog : state.activityLog,
         }));
       },
       
@@ -82,14 +105,16 @@ export const useUserStore = create<UserState>()(
             log[todayEntryIndex].count += 1;
           } else {
             log.push({ date: today, count: 1 });
-            // Calculate streak
+            log.sort((a, b) => a.date.localeCompare(b.date));
+            // Calculate streak using local calendar dates
             if (log.length > 1) {
               const prevDateStr = log[log.length - 2].date;
-              const prevDate = new Date(prevDateStr);
-              const currentDate = new Date(today);
-              const diffTime = Math.abs(currentDate.getTime() - prevDate.getTime());
-              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
-              
+              const [py, pm, pd] = prevDateStr.split('-').map(Number);
+              const [cy, cm, cd] = today.split('-').map(Number);
+              const prevTime = new Date(py, pm - 1, pd).getTime();
+              const currentTime = new Date(cy, cm - 1, cd).getTime();
+              const diffDays = Math.round((currentTime - prevTime) / (1000 * 60 * 60 * 24));
+
               if (diffDays === 1) {
                 newStreak += 1;
               } else if (diffDays > 1) {

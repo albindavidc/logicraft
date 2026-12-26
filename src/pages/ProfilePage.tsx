@@ -399,8 +399,8 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
 
   const displayCurrentStreak = Math.max(streakStats.currentStreak, profile.streak);
   const displayLongestStreak = Math.max(streakStats.longestStreak, displayCurrentStreak);
-  const displayActiveDays = Math.max(streakStats.activeDays, displayCurrentStreak);
-  const displayContributions = Math.max(streakStats.totalContributions, displayActiveDays);
+  const displayActiveDays = streakStats.activeDays;
+  const displayContributions = streakStats.totalContributions;
   const overallProgress =
     PROBLEMS.length > 0 ? Math.round((profile.solvedCount / PROBLEMS.length) * 100) : 0;
   const sharePath = `/${profile.username}`;

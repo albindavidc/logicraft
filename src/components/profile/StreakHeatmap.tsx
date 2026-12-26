@@ -30,8 +30,8 @@ export default function StreakHeatmap({
 
   const displayCurrentStreak = Math.max(stats.currentStreak, streakOverride ?? 0);
   const displayLongestStreak = Math.max(stats.longestStreak, displayCurrentStreak);
-  const displayActiveDays = Math.max(stats.activeDays, displayCurrentStreak);
-  const displayContributions = Math.max(stats.totalContributions, displayActiveDays);
+  const displayActiveDays = stats.activeDays;
+  const displayContributions = stats.totalContributions;
 
   return (
     <section
@@ -176,7 +176,7 @@ export default function StreakHeatmap({
             <div className="mt-3.5 pt-2.5 border-t border-white/[0.04] flex items-center justify-between gap-4 text-[11px] text-slate-400">
               <span>
                 {displayContributions === 0
-                  ? 'Solve your first problem today to light up your streak.'
+                  ? 'No daily activity dates logged yet — solve a problem today to light up your grid.'
                   : `${displayActiveDays} active ${displayActiveDays === 1 ? 'day' : 'days'} · ${displayContributions} ${displayContributions === 1 ? 'contribution' : 'contributions'} this year`}
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
