@@ -74,7 +74,16 @@ export default function TopNavbar() {
                 aria-label="Open profile"
                 className="w-10 h-10 rounded-full border-2 border-[var(--accent-violet)] bg-slate-800 flex items-center justify-center text-xs font-bold text-white overflow-hidden hover:border-[var(--accent-cyan)] transition-colors"
               >
-                {authUser.photoURL ? <img src={authUser.photoURL} alt="Avatar" className="w-full h-full object-cover" /> : (authUser.displayName || 'U')[0].toUpperCase()}
+                {authUser.photoURL ? (
+                  <img
+                    src={authUser.photoURL}
+                    alt={authUser.displayName || 'Avatar'}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  (authUser.displayName || 'U')[0].toUpperCase()
+                )}
               </Link>
             </>
           ) : (

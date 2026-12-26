@@ -1,9 +1,52 @@
 import { motion } from 'framer-motion';
-import { Trophy, Medal, Star, Flame } from 'lucide-react';
+import { Trophy, Medal, Flame } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getLeaderboardData } from '../lib/firebase';
 import { useUserStore } from '../store/useUserStore';
+
+function getSafePhotoUrl(raw?: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+  return '';
+}
+
+interface LeaderboardAvatarProps {
+  photoURL: string;
+  name: string;
+  fallback: string;
+  className: string;
+}
+
+function LeaderboardAvatar({ photoURL, name, fallback, className }: LeaderboardAvatarProps) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [photoURL]);
+
+  const showImage = Boolean(photoURL) && !failed;
+
+  return (
+    <div className={className}>
+      {showImage ? (
+        <img
+          src={photoURL}
+          alt={name}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <span>{fallback}</span>
+      )}
+    </div>
+  );
+}
 
 export default function LeaderboardPage() {
   const [leaderboardData, setLeaderboardData] = useState<any[]>([]);
@@ -16,15 +59,23 @@ export default function LeaderboardPage() {
         setIsLoading(true);
         const data = await getLeaderboardData();
         if (data && data.length > 0) {
-          const formattedData = data.map((u: any, index: number) => ({
-             rank: index + 1,
-             name: u.displayName || 'Unknown User',
-             username: u.username || '',
-             score: u.xp || 0,
-             avatar: (u.displayName || 'U')[0].toUpperCase(),
-             streak: u.streak || 0,
-             isCurrentUser: currentUser && u.uid === currentUser.uid
-          }));
+          const formattedData = data.map((u: any, index: number) => {
+            const isCurrent = Boolean(currentUser && u.uid === currentUser.uid);
+            const photoURL = getSafePhotoUrl(
+              u.photoURL || (isCurrent ? currentUser?.photoURL : '')
+            );
+            return {
+              rank: index + 1,
+              uid: u.uid || '',
+              name: u.displayName || 'Unknown User',
+              username: u.username || '',
+              score: u.xp || 0,
+              photoURL,
+              avatar: (u.displayName || 'U')[0].toUpperCase(),
+              streak: u.streak || 0,
+              isCurrentUser: isCurrent,
+            };
+          });
           
           formattedData.sort((a,b) => b.score - a.score);
           formattedData.forEach((item, idx) => item.rank = idx + 1);
@@ -43,7 +94,6 @@ export default function LeaderboardPage() {
   }, [currentUser]);
 
   const top3 = leaderboardData.slice(0, 3);
-  const rest = leaderboardData.slice(3);
 
   return (
     <div className="max-w-4xl mx-auto pb-12">
@@ -57,32 +107,65 @@ export default function LeaderboardPage() {
         <div className="flex justify-center items-end gap-2 md:gap-4 mb-12 h-64">
           {/* Rank 2 */}
           <motion.div initial={{y: 50, opacity: 0}} animate={{y:0, opacity: 1}} transition={{delay: 0.1}} className="w-24 md:w-32 flex flex-col items-center relative">
-            <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[var(--bg-secondary)] border-2 border-slate-300 flex items-center justify-center text-lg font-bold text-slate-300 mb-3 z-10">{top3[1]?.avatar}</div>
-             <Medal className="w-6 h-6 text-slate-300 absolute -top-4" />
+            <LeaderboardAvatar
+              photoURL={top3[1]?.photoURL || ''}
+              name={top3[1]?.name || 'Rank 2'}
+              fallback={top3[1]?.avatar || 'U'}
+              className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[var(--bg-secondary)] border-2 border-slate-300 overflow-hidden flex items-center justify-center text-lg font-bold text-slate-300 mb-3 z-10"
+            />
+            <Medal className="w-6 h-6 text-slate-300 absolute -top-4" />
             <div className="w-full h-32 bg-gradient-to-t from-slate-300/20 to-slate-300/5 border border-slate-300/20 rounded-t-lg flex justify-center pt-2">
               <span className="text-slate-300 font-bold text-xl">2</span>
             </div>
-            <div className="mt-2 text-center text-sm font-medium text-[var(--text-secondary)]">{top3[1]?.name}</div>
+            <div className="mt-2 text-center text-sm font-medium text-[var(--text-secondary)] truncate w-full">
+              {top3[1]?.username ? (
+                <Link to={`/${top3[1].username}`} className="hover:text-[var(--accent-cyan)] transition-colors">
+                  {top3[1]?.name}
+                </Link>
+              ) : top3[1]?.name}
+            </div>
           </motion.div>
 
           {/* Rank 1 */}
           <motion.div initial={{y: 50, opacity: 0}} animate={{y:0, opacity: 1}} className="w-28 md:w-40 flex flex-col items-center relative z-10">
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[var(--bg-secondary)] border-2 border-yellow-400 flex items-center justify-center text-xl font-bold text-yellow-400 mb-3 shadow-[0_0_20px_rgba(250,204,21,0.3)]">{top3[0]?.avatar}</div>
+            <LeaderboardAvatar
+              photoURL={top3[0]?.photoURL || ''}
+              name={top3[0]?.name || 'Rank 1'}
+              fallback={top3[0]?.avatar || 'U'}
+              className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[var(--bg-secondary)] border-2 border-yellow-400 overflow-hidden flex items-center justify-center text-xl font-bold text-yellow-400 mb-3 shadow-[0_0_20px_rgba(250,204,21,0.3)]"
+            />
             <Trophy className="w-8 h-8 text-yellow-400 absolute -top-6" />
             <div className="w-full h-40 bg-gradient-to-t from-yellow-400/20 to-yellow-400/5 border border-yellow-400/30 shadow-[0_0_20px_rgba(250,204,21,0.1)] rounded-t-lg flex justify-center pt-2">
               <span className="text-yellow-400 font-bold text-2xl drop-shadow-md">1</span>
             </div>
-            <div className="mt-2 text-center text-sm font-bold text-white">{top3[0]?.name}</div>
+            <div className="mt-2 text-center text-sm font-bold text-white truncate w-full">
+              {top3[0]?.username ? (
+                <Link to={`/${top3[0].username}`} className="hover:text-[var(--accent-cyan)] transition-colors">
+                  {top3[0]?.name}
+                </Link>
+              ) : top3[0]?.name}
+            </div>
           </motion.div>
 
           {/* Rank 3 */}
           <motion.div initial={{y: 50, opacity: 0}} animate={{y:0, opacity: 1}} transition={{delay: 0.2}} className="w-24 md:w-32 flex flex-col items-center relative">
-            <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[var(--bg-secondary)] border-2 border-amber-600 flex items-center justify-center text-lg font-bold text-amber-600 mb-3 z-10">{top3[2]?.avatar}</div>
-             <Medal className="w-5 h-5 text-amber-600 absolute -top-3" />
+            <LeaderboardAvatar
+              photoURL={top3[2]?.photoURL || ''}
+              name={top3[2]?.name || 'Rank 3'}
+              fallback={top3[2]?.avatar || 'U'}
+              className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[var(--bg-secondary)] border-2 border-amber-600 overflow-hidden flex items-center justify-center text-lg font-bold text-amber-600 mb-3 z-10"
+            />
+            <Medal className="w-5 h-5 text-amber-600 absolute -top-3" />
             <div className="w-full h-24 bg-gradient-to-t from-amber-600/20 to-amber-600/5 border border-amber-600/20 rounded-t-lg flex justify-center pt-2">
               <span className="text-amber-600 font-bold text-lg">3</span>
             </div>
-            <div className="mt-2 text-center text-sm font-medium text-[var(--text-secondary)]">{top3[2]?.name}</div>
+            <div className="mt-2 text-center text-sm font-medium text-[var(--text-secondary)] truncate w-full">
+              {top3[2]?.username ? (
+                <Link to={`/${top3[2].username}`} className="hover:text-[var(--accent-cyan)] transition-colors">
+                  {top3[2]?.name}
+                </Link>
+              ) : top3[2]?.name}
+            </div>
           </motion.div>
         </div>
       )}
@@ -112,9 +195,12 @@ export default function LeaderboardPage() {
               className={`flex items-center px-6 py-4 border-b border-[var(--border-subtle)] last:border-0 hover:bg-white/[0.02] transition-colors ${user.isCurrentUser ? 'bg-[var(--accent-cyan)]/5 border-l-2 border-l-[var(--accent-cyan)]' : ''}`}
             >
               <div className="w-8 text-center font-mono text-[var(--text-muted)] font-medium mr-4">{user.rank}</div>
-              <div className="w-10 h-10 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center text-xs font-bold mr-4 shrink-0">
-                {user.avatar}
-              </div>
+              <LeaderboardAvatar
+                photoURL={user.photoURL}
+                name={user.name}
+                fallback={user.avatar}
+                className="w-10 h-10 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] overflow-hidden flex items-center justify-center text-xs font-bold text-slate-200 mr-4 shrink-0"
+              />
               <div className="flex-1 font-medium text-white flex items-center gap-2 min-w-0">
                 {user.username ? (
                   <Link

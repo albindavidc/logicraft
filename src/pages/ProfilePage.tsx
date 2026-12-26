@@ -438,6 +438,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
                   <img
                     src={profile.photoURL}
                     alt={profile.displayName}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
                 ) : (
