@@ -693,8 +693,8 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5 text-[#00D4FF] shrink-0" />
-                <h2 className="font-display text-sm font-semibold text-white tracking-tight">
-                  XP System
+                <h2 className="font-display text-[13px] font-semibold text-white tracking-tight leading-tight">
+                  Experience Point (XP) System
                 </h2>
               </div>
               <span
