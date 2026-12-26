@@ -75,7 +75,7 @@ export const useUserStore = create<UserState>()(
         }));
       },
       
-      markSolved: (problemId, isCorrect, topicId, totalProblemsInTopic, xpReward = 300) => {
+      markSolved: (problemId, isCorrect, topicId, totalProblemsInTopic, xpReward = 10) => {
         set((state) => {
           const solved = new Set(state.solvedProblems);
           const attempted = new Set(state.attemptedProblems);
@@ -140,7 +140,9 @@ export const useUserStore = create<UserState>()(
 
         // Trigger sync after state update
         if (get().authUser) {
-          syncUserProgressToCloud();
+          syncUserProgressToCloud().catch((err) => {
+            console.error('Cloud sync failed:', err);
+          });
         }
       },
 

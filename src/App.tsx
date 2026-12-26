@@ -35,7 +35,9 @@ export default function App() {
       useUserStore.setState({ authUser: user || null });
       if (user) {
         // Sync and hydrate cloud profile username/bio
-        syncUserProgressToCloud();
+        syncUserProgressToCloud().catch((err) => {
+          console.error('Cloud sync failed:', err);
+        });
       } else {
         // Clear cached handle so signed-out visitors never inherit another user's username
         useUserStore.getState().setProfileMeta({ username: '' });

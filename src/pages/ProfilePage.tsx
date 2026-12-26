@@ -37,6 +37,8 @@ import {
 } from '../utils/streak';
 import StreakHeatmap from '../components/profile/StreakHeatmap';
 import SolvedGaugeCard, { type SolvedCategoryStat } from '../components/profile/SolvedGaugeCard';
+import ExperienceCard from '../components/profile/ExperienceCard';
+import LevelProgressionCard from '../components/profile/LevelProgressionCard';
 import { PROBLEMS } from '../data/problems';
 import { TOPICS } from '../data/topics';
 import { XP_TIERS } from '../utils/xp';
@@ -652,7 +654,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
                 </h2>
               </div>
               <span
-                title="Earn XP the first time you solve each problem based on difficulty. Click a tier to practice."
+                title="Earn base XP plus a bonus when you solve a problem on your first attempt. Click a tier to practice."
                 className="text-slate-500 hover:text-slate-300 transition-colors cursor-help inline-flex"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
@@ -686,17 +688,20 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
                       {tier.difficulty}
                     </span>
                   </span>
-                  <span
-                    className={cn(
-                      'font-mono text-xs font-semibold tabular-nums whitespace-nowrap',
-                      tier.textClass
-                    )}
-                  >
-                    {tier.xp} XP
+                  <span className="flex items-baseline gap-1.5 font-mono tabular-nums whitespace-nowrap">
+                    <span className={cn('text-xs font-semibold', tier.textClass)}>
+                      {tier.baseXp} XP
+                    </span>
+                    <span className="text-[10px] text-slate-500">
+                      +{tier.firstAttemptBonus}
+                    </span>
                   </span>
                 </button>
               ))}
             </div>
+            <p className="text-[10px] text-slate-500 text-center">
+              +Bonus awarded on 1st-attempt solves
+            </p>
           </div>
 
           {/* Community / Profile Stats Section */}
@@ -756,9 +761,9 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
 
       {/* Right Main Column — Full-Width Stats & Activity */}
       <div className="min-w-0 space-y-4">
-        {/* Problems Solved Gauge + Total XP & Total Streak */}
+        {/* Problems Solved Gauge + Experience Level Card & Total Streak */}
         <section className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
-          <div className="xl:col-span-7">
+          <div className="xl:col-span-6">
             <SolvedGaugeCard
               totalSolved={profile.solvedCount}
               totalProblems={PROBLEMS.length}
@@ -769,80 +774,52 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
             />
           </div>
 
-          <div className="xl:col-span-5 flex flex-col gap-3">
-            {/* Total XP Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex-1 rounded-2xl border border-white/[0.07] bg-[#131720]/90 overflow-hidden px-4 py-3.5 sm:px-5 sm:py-3.5 flex flex-col justify-between"
-            >
-              <div
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00D4FF]/50 to-transparent"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute -top-14 -right-12 w-36 h-36 rounded-full bg-[#00D4FF]/[0.07] blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
+          <div className="xl:col-span-6 flex flex-col gap-3">
+            {/* Circular Experience & Level Card */}
+            <ExperienceCard
+              totalXp={profile.xp}
+              onViewLevels={() => {
+                document
+                  .getElementById('level-progression')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            />
 
-              <div className="relative z-10 flex items-center justify-between gap-2.5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                  Total XP
-                </span>
-                <div className="w-7 h-7 rounded-lg bg-[#00D4FF]/12 border border-[#00D4FF]/25 flex items-center justify-center text-[#00D4FF]">
-                  <Zap className="w-3.5 h-3.5" />
-                </div>
-              </div>
-
-              <div className="relative z-10 mt-2">
-                <div className="font-mono text-2xl sm:text-[26px] font-bold text-white tabular-nums tracking-tight leading-none">
-                  {profile.xp.toLocaleString()}
-                  <span className="font-sans text-xs font-medium text-slate-400 ml-1.5">XP</span>
-                </div>
-                <p className="mt-1.5 text-[11px] text-slate-400 tabular-nums">
-                  {profile.accuracy}% accuracy · {profile.totalAttempts.toLocaleString()} total{' '}
-                  {profile.totalAttempts === 1 ? 'attempt' : 'attempts'}
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Total Streak Count Card */}
+            {/* Compact Total Streak Strip */}
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex-1 rounded-2xl border border-white/[0.07] bg-[#131720]/90 overflow-hidden px-4 py-3.5 sm:px-5 sm:py-3.5 flex flex-col justify-between"
+              className="relative shrink-0 rounded-2xl border border-white/[0.07] bg-[#131720]/90 overflow-hidden px-4 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-3"
             >
               <div
                 className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/50 to-transparent"
                 aria-hidden="true"
               />
               <div
-                className="absolute -top-14 -right-12 w-36 h-36 rounded-full bg-orange-500/[0.07] blur-3xl pointer-events-none"
+                className="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-orange-500/[0.07] blur-2xl pointer-events-none"
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 flex items-center justify-between gap-2.5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                  Total Streak
-                </span>
-                <div className="w-7 h-7 rounded-lg bg-orange-500/12 border border-orange-500/25 flex items-center justify-center text-orange-400">
-                  <Flame className="w-3.5 h-3.5" />
+              <div className="relative z-10 flex items-center gap-3 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-orange-500/12 border border-orange-500/25 flex items-center justify-center text-orange-400 shrink-0">
+                  <Flame className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-300 leading-tight">
+                    Total Streak
+                  </div>
+                  <p className="text-[11px] text-slate-500 tabular-nums truncate mt-0.5">
+                    {displayActiveDays} active · Best {displayLongestStreak}d
+                  </p>
                 </div>
               </div>
 
-              <div className="relative z-10 mt-2">
-                <div className="font-mono text-2xl sm:text-[26px] font-bold text-white tabular-nums tracking-tight leading-none">
-                  {displayCurrentStreak}
-                  <span className="font-sans text-xs font-medium text-slate-400 ml-1.5">
-                    {displayCurrentStreak === 1 ? 'day' : 'days'}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-[11px] text-slate-400 tabular-nums">
-                  {displayActiveDays} active {displayActiveDays === 1 ? 'day' : 'days'} · Best{' '}
-                  {displayLongestStreak}d
-                </p>
+              <div className="relative z-10 font-mono text-xl sm:text-2xl font-bold text-white tabular-nums tracking-tight leading-none shrink-0">
+                {displayCurrentStreak}
+                <span className="font-sans text-xs font-medium text-slate-400 ml-1">
+                  {displayCurrentStreak === 1 ? 'day' : 'days'}
+                </span>
               </div>
             </motion.div>
           </div>
@@ -939,6 +916,15 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
             </div>
           </section>
         )}
+
+        {/* Level Progression & XP Rewards Roadmap */}
+        <LevelProgressionCard
+          totalXp={profile.xp}
+          onPracticeDifficulty={(difficulty) => {
+            useFilterStore.getState().setDifficultyFilter(difficulty);
+            navigate('/problems');
+          }}
+        />
       </div>
     </motion.div>
   );

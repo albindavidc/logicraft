@@ -21,7 +21,7 @@ export default function ProblemDetailPage() {
   const problemIndex = PROBLEMS.findIndex(p => p.id === problemId);
   const problem = problemIndex >= 0 ? PROBLEMS[problemIndex] : undefined;
   
-  const { solvedProblems, markSolved } = useUserStore();
+  const { solvedProblems, attemptedProblems, markSolved } = useUserStore();
   const isSolved = solvedProblems.includes(problemId);
   
   const [activeTab, setActiveTab] = useState<'problem' | 'hints' | 'solution'>('problem');
@@ -49,13 +49,19 @@ export default function ProblemDetailPage() {
     
     const topicObj = TOPICS.find(t => t.name === problem.topic);
     const topicTotal = PROBLEMS.filter(p => p.topic === problem.topic).length || 1;
-    const rewardXp = getProblemXp(problem.difficulty);
+    const isFirstAttempt = !attemptedProblems.includes(problem.id);
+    const wasAlreadySolved = solvedProblems.includes(problem.id);
+    const reward = getProblemXp(problem.difficulty, isFirstAttempt);
     // Call zustand store
-    markSolved(problem.id, isCorrect, topicObj?.id ?? problem.topic, topicTotal, rewardXp);
+    markSolved(problem.id, isCorrect, topicObj?.id ?? problem.topic, topicTotal, reward.total);
     
     if (isCorrect) {
-      if (!solvedProblems.includes(problem.id)) {
-        toast.success(`+${rewardXp} XP! Brilliant job.`, { icon: '⚡' });
+      if (!wasAlreadySolved) {
+        if (reward.bonus > 0) {
+          toast.success(`+${reward.total} XP (${reward.base} + ${reward.bonus} 1st try)!`, { icon: '⚡' });
+        } else {
+          toast.success(`+${reward.total} XP! Brilliant job.`, { icon: '⚡' });
+        }
       } else {
         toast.success('Correct!');
       }
