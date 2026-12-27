@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -26,6 +26,7 @@ import {
 } from '../components/formulas/ReferenceBlocks';
 import DownloadMenu, { type DownloadOption } from '../components/formulas/DownloadMenu';
 import PosterLightbox from '../components/formulas/PosterLightbox';
+import LazySheetBody from '../components/formulas/LazySheetBody';
 import {
   downloadCategoryMarkdown,
   downloadCategoryPrintableHtml,
@@ -84,6 +85,7 @@ export default function FormulasPage() {
   const [viewMode, setViewMode] = useState<ViewMode>('cards');
   const [sheetOverrides, setSheetOverrides] = useState<Record<string, 'poster' | 'structured'>>({});
   const [collapsedSheets, setCollapsedSheets] = useState<Record<string, boolean>>({});
+  const [eagerSheets, setEagerSheets] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [failedPosters, setFailedPosters] = useState<Record<string, boolean>>({});
   const [lightboxSheetId, setLightboxSheetId] = useState<string | null>(null);
@@ -272,7 +274,7 @@ export default function FormulasPage() {
     }
   };
 
-  const handleCopy = async (id: string, text: string) => {
+  const handleCopy = useCallback(async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedId(id);
@@ -283,9 +285,10 @@ export default function FormulasPage() {
     } catch {
       toast.error('Could not copy formula');
     }
-  };
+  }, []);
 
   const toggleSheetCollapsed = (id: string) => {
+    setEagerSheets((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
     setCollapsedSheets((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
@@ -446,6 +449,7 @@ export default function FormulasPage() {
                 key={sheet.id}
                 href={`#sheet-${sheet.id}`}
                 onClick={() => {
+                  setEagerSheets((prev) => (prev[sheet.id] ? prev : { ...prev, [sheet.id]: true }));
                   if (collapsedSheets[sheet.id]) {
                     setCollapsedSheets((prev) => ({ ...prev, [sheet.id]: false }));
                   }
@@ -600,8 +604,10 @@ export default function FormulasPage() {
       ) : (
         /* Structured Cards (4x5 grid + Worked Sections + Reference Tables) or Compact Table View */
         <section aria-label="Formula sheets" className="space-y-6">
-          {filteredSheets.map((sheet) => {
+          {filteredSheets.map((sheet, sheetIdx) => {
             const isCollapsed = Boolean(collapsedSheets[sheet.id]);
+            const isEager =
+              sheetIdx < 2 || hasFilters || Boolean(eagerSheets[sheet.id]);
             const showInlinePoster =
               sheetOverrides[sheet.id] === 'poster' &&
               Boolean(sheet.posterUrl) &&
@@ -612,7 +618,7 @@ export default function FormulasPage() {
               <article
                 key={sheet.id}
                 id={`sheet-${sheet.id}`}
-                className="bg-[#131720]/95 border border-white/[0.08] rounded-xl overflow-hidden scroll-mt-20"
+                className="bg-[#131720]/95 border border-white/[0.08] rounded-xl overflow-hidden scroll-mt-20 [content-visibility:auto] [contain-intrinsic-size:auto_360px]"
               >
                 {/* Sheet Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 border-b border-white/[0.06]">
@@ -716,7 +722,13 @@ export default function FormulasPage() {
                         </button>
                       </div>
                     ) : (
-                      <div className="p-4 space-y-4">
+                      <LazySheetBody
+                        eager={isEager}
+                        placeholderCount={
+                          sheet.formulas.length || (sheet.sections?.length ?? 2) * 2
+                        }
+                      >
+                        <div className="p-4 space-y-4">
                         {/* Quick Formulas (Cards or Table) */}
                         {sheet.formulas.length > 0 &&
                           (viewMode === 'cards' ? (
@@ -827,7 +839,8 @@ export default function FormulasPage() {
                           tips={sheet.tips}
                           commonMistakes={sheet.commonMistakes}
                         />
-                      </div>
+                        </div>
+                      </LazySheetBody>
                     )}
                   </>
                 )}

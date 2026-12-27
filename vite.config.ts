@@ -1,11 +1,32 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+/**
+ * Rewrites KaTeX's default `font-display:block` to `font-display:swap` so
+ * equations remain legible immediately instead of flashing blank boxes with
+ * floating fraction bars while math fonts download.
+ */
+function katexFontDisplaySwap(): Plugin {
+  return {
+    name: 'katex-font-display-swap',
+    enforce: 'pre',
+    transform(code, id) {
+      if (/node_modules[\\/]+katex[\\/]+dist[\\/]+katex(\.min)?\.css/.test(id)) {
+        return {
+          code: code.replaceAll('font-display:block', 'font-display:swap'),
+          map: null,
+        };
+      }
+      return null;
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [katexFontDisplaySwap(), react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

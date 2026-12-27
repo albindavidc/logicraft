@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Check, Copy } from 'lucide-react';
 import MathFormula from './MathFormula';
 import type { FormulaEntry } from '../../data/formulas';
@@ -38,7 +39,12 @@ interface FormulaCardProps {
   onCopy: (id: string, text: string) => void;
 }
 
-export default function FormulaCard({ entry, index, isCopied, onCopy }: FormulaCardProps) {
+const FormulaCard = memo(function FormulaCard({
+  entry,
+  index,
+  isCopied,
+  onCopy,
+}: FormulaCardProps) {
   const theme = ACCENT_CYCLE[index % ACCENT_CYCLE.length];
 
   return (
@@ -111,4 +117,6 @@ export default function FormulaCard({ entry, index, isCopied, onCopy }: FormulaC
       </div>
     </div>
   );
-}
+});
+
+export default FormulaCard;
