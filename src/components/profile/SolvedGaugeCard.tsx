@@ -144,7 +144,10 @@ export default function SolvedGaugeCard({
   const overallProgressPath =
     totalSolved > 0 ? describeArc(CX, CY, RADIUS, START_ANGLE, overallProgressEnd) : '';
 
-  const hoveredSegment = showCategorySolved
+  const hasCategoryBreakdown =
+    showCategorySolved && (totalSolved === 0 || categories.some((cat) => cat.solved > 0));
+
+  const hoveredSegment = hasCategoryBreakdown
     ? segments.find((s) => s.key === hoveredKey) ?? null
     : null;
 
@@ -203,7 +206,7 @@ export default function SolvedGaugeCard({
               transition={{ duration: prefersReducedMotion ? 0 : 0.38, ease: 'easeOut' }}
             />
 
-            {showCategorySolved ? (
+            {hasCategoryBreakdown ? (
               segments.map((seg, idx) => {
                 const isDimmed = hoveredKey !== null && hoveredKey !== seg.key;
                 const isActive = hoveredKey === seg.key;
@@ -378,11 +381,11 @@ export default function SolvedGaugeCard({
                   delay: ready ? 0.1 + idx * 0.08 : 0,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                onMouseEnter={() => ready && showCategorySolved && setHoveredKey(seg.key)}
+                onMouseEnter={() => ready && hasCategoryBreakdown && setHoveredKey(seg.key)}
                 onMouseLeave={() => setHoveredKey(null)}
                 className={cn(
                   'rounded-lg bg-[#1A202E]/80 border border-white/[0.06] px-2.5 py-1.5 sm:px-3 sm:py-2 flex flex-col items-center justify-center text-center transition-all duration-200',
-                  showCategorySolved && ready && 'cursor-pointer hover:bg-[#1F2738]',
+                  hasCategoryBreakdown && ready && 'cursor-pointer hover:bg-[#1F2738]',
                   isActive && seg.activeBorderClass
                 )}
               >
@@ -391,7 +394,7 @@ export default function SolvedGaugeCard({
                 </span>
                 <div className="mt-0.5 font-mono text-xs sm:text-[13px] font-bold tabular-nums leading-tight">
                   <span className="text-white">
-                    {!ready ? '—' : showCategorySolved ? seg.solved : '—'}
+                    {!ready ? '—' : hasCategoryBreakdown ? seg.solved : '—'}
                   </span>
                   <span className="text-slate-400 font-medium">/{seg.total}</span>
                 </div>

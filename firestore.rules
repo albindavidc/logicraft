@@ -27,7 +27,7 @@ service cloud.firestore {
              data.keys().hasOnly([
                'uid', 'username', 'bio', 'displayName', 'photoURL',
                'xp', 'streak', 'accuracy', 'solvedCount',
-               'totalAttempts', 'activityLog', 'updatedAt'
+               'totalAttempts', 'activityLog', 'solvedIds', 'attemptedIds', 'updatedAt'
              ]) &&
              data.uid is string && data.uid.size() <= 128 &&
              data.uid == userId &&
@@ -41,7 +41,9 @@ service cloud.firestore {
              (!('accuracy' in data) || (data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100)) &&
              (!('solvedCount' in data) || (data.solvedCount is number && data.solvedCount >= 0)) &&
              (!('totalAttempts' in data) || (data.totalAttempts is number && data.totalAttempts >= 0)) &&
-             (!('activityLog' in data) || (data.activityLog is string && data.activityLog.size() <= 10000));
+             (!('activityLog' in data) || (data.activityLog is string && data.activityLog.size() <= 10000)) &&
+             (!('solvedIds' in data) || (data.solvedIds is string && data.solvedIds.size() <= 5000)) &&
+             (!('attemptedIds' in data) || (data.attemptedIds is string && data.attemptedIds.size() <= 5000));
     }
 
     function isValidUsernameClaim(data, handle) {
@@ -72,7 +74,7 @@ service cloud.firestore {
                        incoming().diff(existing()).affectedKeys().hasOnly([
                          'username', 'bio', 'displayName', 'photoURL',
                          'xp', 'streak', 'accuracy', 'solvedCount',
-                         'totalAttempts', 'activityLog', 'updatedAt'
+                         'totalAttempts', 'activityLog', 'solvedIds', 'attemptedIds', 'updatedAt'
                        ]);
     }
 

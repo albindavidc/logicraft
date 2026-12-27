@@ -25,6 +25,16 @@
           "type": "string",
           "maxLength": 10000,
           "description": "Serialized JSON of daily activity history"
+        },
+        "solvedIds": {
+          "type": "string",
+          "maxLength": 5000,
+          "description": "Serialized JSON array of solved problem IDs"
+        },
+        "attemptedIds": {
+          "type": "string",
+          "maxLength": 5000,
+          "description": "Serialized JSON array of attempted problem IDs"
         }
       },
       "required": ["uid", "xp", "updatedAt"]

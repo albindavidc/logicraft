@@ -112,6 +112,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
     streak,
     accuracy,
     solvedProblems,
+    solvedCount,
     attemptedProblems,
     totalAttempts,
     activityLog,
@@ -212,7 +213,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
         xp,
         streak,
         accuracy,
-        solvedCount: solvedProblems.length,
+        solvedCount: Math.max(solvedProblems.length, solvedCount),
         totalAttempts,
         activityLog,
       };
@@ -228,6 +229,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
     streak,
     accuracy,
     solvedProblems.length,
+    solvedCount,
     totalAttempts,
     activityLog,
     remoteProfile,
@@ -257,8 +259,13 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
     [profile?.activityLog]
   );
 
+  const activeSolvedIds = isOwnProfile
+    ? solvedProblems
+    : (remoteProfile?.solvedProblems ?? []);
+  const hasCategoryData = isOwnProfile || activeSolvedIds.length > 0;
+
   const categoryMastery = useMemo(() => {
-    const solvedSet = new Set(isOwnProfile ? solvedProblems : []);
+    const solvedSet = new Set(activeSolvedIds);
     const topicToCategory = new Map<string, Topic['category']>();
     for (const t of TOPICS) topicToCategory.set(t.name, t.category);
 
@@ -272,7 +279,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
       const cat = topicToCategory.get(p.topic);
       if (!cat) continue;
       counts[cat].total += 1;
-      if (isOwnProfile && solvedSet.has(p.id)) counts[cat].solved += 1;
+      if (solvedSet.has(p.id)) counts[cat].solved += 1;
     }
 
     return (Object.keys(counts) as Topic['category'][]).map((category) => {
@@ -285,7 +292,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
         meta: CATEGORY_META[category],
       };
     });
-  }, [isOwnProfile, solvedProblems]);
+  }, [activeSolvedIds]);
 
   const attemptingCount = useMemo(() => {
     if (!isOwnProfile) return 0;
@@ -435,7 +442,14 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
   const displayActiveDays = streakStats.activeDays;
   const displayContributions = streakStats.totalContributions;
   const overallProgress =
-    PROBLEMS.length > 0 ? Math.round((profile.solvedCount / PROBLEMS.length) * 100) : 0;
+    PROBLEMS.length > 0
+      ? (() => {
+          const pct = (profile.solvedCount / PROBLEMS.length) * 100;
+          if (pct <= 0) return 0;
+          if (pct < 10) return Number(pct.toFixed(1));
+          return Math.round(pct);
+        })()
+      : 0;
   const sharePath = `/${profile.username}`;
   const shareDisplay = `${window.location.host}${sharePath}`;
 
@@ -814,7 +828,7 @@ export default function ProfilePage({ requireAuth = false }: ProfilePageProps) {
               attemptingCount={attemptingCount}
               fallbackSubtitle={`${overallProgress}% overall · ${profile.accuracy}% accuracy`}
               categories={gaugeCategories}
-              showCategorySolved={isOwnProfile}
+              showCategorySolved={hasCategoryData}
             />
           </div>
 

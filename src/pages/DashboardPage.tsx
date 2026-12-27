@@ -6,7 +6,8 @@ import { TOPICS } from '../data/topics';
 import { PROBLEMS } from '../data/problems';
 
 export default function DashboardPage() {
-  const { streak, xp, accuracy, solvedProblems } = useUserStore();
+  const { streak, xp, accuracy, solvedProblems, solvedCount } = useUserStore();
+  const totalSolved = Math.max(solvedProblems.length, solvedCount);
 
   const solvedSet = new Set(solvedProblems);
   const problemStats = PROBLEMS.reduce<Record<string, { total: number; solved: number }>>((acc, p) => {
@@ -54,11 +55,11 @@ export default function DashboardPage() {
         <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="glass-card p-5 border-l-4 border-l-[var(--accent-cyan)]">
           <p className="text-xs text-[var(--text-secondary)] font-semibold mb-1 uppercase tracking-wider">Solved</p>
           <div className="flex items-end gap-2">
-            <h2 className="text-3xl font-display font-bold text-white">{solvedProblems.length}</h2>
+            <h2 className="text-3xl font-display font-bold text-white">{totalSolved}</h2>
             <p className="text-xs text-[var(--text-muted)] mb-1.5">/ {PROBLEMS.length}</p>
           </div>
           <div className="mt-3 h-1 w-full bg-[var(--bg-secondary)] rounded-full">
-            <div className="h-1 bg-[var(--accent-cyan)] rounded-full" style={{ width: `${PROBLEMS.length > 0 ? Math.min(100, (solvedProblems.length / PROBLEMS.length) * 100) : 0}%` }}></div>
+            <div className="h-1 bg-[var(--accent-cyan)] rounded-full" style={{ width: `${PROBLEMS.length > 0 ? Math.min(100, (totalSolved / PROBLEMS.length) * 100) : 0}%` }}></div>
           </div>
         </motion.div>
         

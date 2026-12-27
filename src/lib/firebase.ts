@@ -99,6 +99,59 @@ async function testConnection() {
 }
 testConnection();
 
+function parseIdList(raw: unknown): number[] {
+  if (!raw) return [];
+  let arr: unknown = raw;
+  if (typeof raw === 'string') {
+    try {
+      arr = JSON.parse(raw);
+    } catch {
+      return [];
+    }
+  }
+  if (!Array.isArray(arr)) return [];
+  const valid = arr
+    .map((n) => (typeof n === 'number' ? Math.trunc(n) : Number(n)))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  return Array.from(new Set(valid)).sort((a, b) => a - b);
+}
+
+function serializeIdList(ids: number[], maxLen = 5000): string {
+  const unique = Array.from(new Set(ids.filter((n) => Number.isFinite(n) && n > 0))).sort((a, b) => a - b);
+  let trimmed = unique;
+  let out = JSON.stringify(trimmed);
+  while (out.length > maxLen && trimmed.length > 0) {
+    trimmed = trimmed.slice(1);
+    out = JSON.stringify(trimmed);
+  }
+  return out;
+}
+
+async function writeUserDocWithFallback(
+  userId: string,
+  basePayload: Record<string, unknown>,
+  extendedFields: Record<string, unknown>
+) {
+  const ref = doc(db, 'users', userId);
+  try {
+    await setDoc(ref, { ...basePayload, ...extendedFields }, { merge: true });
+  } catch (error: unknown) {
+    const code =
+      typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code: unknown }).code)
+        : '';
+    // Backwards-compatibility fallback if Firestore rules in Console don't yet include solvedIds/attemptedIds
+    if (code === 'permission-denied') {
+      console.warn(
+        'Firestore rules do not yet allow solvedIds/attemptedIds; falling back to core stats sync. Publish updated firestore.rules to enable full cross-device category & curriculum sync.'
+      );
+      await setDoc(ref, basePayload, { merge: true });
+      return;
+    }
+    throw error;
+  }
+}
+
 export interface PublicUserProfile {
   uid: string;
   username: string;
@@ -111,6 +164,7 @@ export interface PublicUserProfile {
   solvedCount: number;
   totalAttempts: number;
   activityLog: ActivityEntry[];
+  solvedProblems?: number[];
 }
 
 export const signInWithGoogle = async () => {
@@ -225,6 +279,10 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
   }
 
   const cloudLog = parseActivityLog(existingData?.activityLog);
+  const hasCloudSolvedIds = typeof existingData?.solvedIds === 'string';
+  const hasCloudAttemptedIds = typeof existingData?.attemptedIds === 'string';
+  const cloudSolvedIds = parseIdList(existingData?.solvedIds);
+  const cloudAttemptedIds = parseIdList(existingData?.attemptedIds);
   const cloudXp = typeof existingData?.xp === 'number' ? Math.max(0, existingData.xp) : 0;
   const cloudStreak = typeof existingData?.streak === 'number' ? Math.max(0, existingData.streak) : 0;
   const cloudSolvedCount = typeof existingData?.solvedCount === 'number' ? Math.max(0, existingData.solvedCount) : 0;
@@ -232,6 +290,8 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
   const cloudAccuracy = typeof existingData?.accuracy === 'number' ? Math.min(100, Math.max(0, existingData.accuracy)) : 0;
 
   let nextLog: ActivityEntry[];
+  let nextSolvedIds: number[];
+  let nextAttemptedIds: number[];
   let nextXp: number;
   let nextStreak: number;
   let nextSolvedCount: number;
@@ -241,15 +301,28 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
   if (mode === 'hydrate' && existingData) {
     // Cloud is the authoritative source of truth on sign-in / reload so stale local cache never resurrects old data
     nextLog = cloudLog;
+    nextSolvedIds = hasCloudSolvedIds
+      ? cloudSolvedIds
+      : state.lastSyncedUid === userId
+        ? state.solvedProblems
+        : [];
+    nextAttemptedIds = hasCloudAttemptedIds
+      ? cloudAttemptedIds
+      : state.lastSyncedUid === userId
+        ? state.attemptedProblems
+        : [];
     nextXp = cloudXp;
     nextStreak = cloudStreak;
-    nextSolvedCount = cloudSolvedCount;
+    nextSolvedCount = Math.max(cloudSolvedCount, nextSolvedIds.length);
     nextTotalAttempts = cloudTotalAttempts;
     nextAccuracy = cloudAccuracy;
 
     useUserStore.getState().hydrateFromCloud({
       xp: nextXp,
       streak: nextStreak,
+      solvedCount: nextSolvedCount,
+      solvedProblems: nextSolvedIds,
+      attemptedProblems: nextAttemptedIds,
       accuracy: nextAccuracy,
       totalAttempts: nextTotalAttempts,
       activityLog: nextLog,
@@ -259,15 +332,23 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
   } else if (mode === 'hydrate' && !existingData) {
     // Fresh user document in this database: initialize from clean local state (0s unless user solved right before sign-in)
     nextLog = state.lastSyncedUid === userId ? state.activityLog : [];
+    nextSolvedIds = state.lastSyncedUid === userId ? state.solvedProblems : [];
+    nextAttemptedIds = state.lastSyncedUid === userId ? state.attemptedProblems : [];
     nextXp = state.lastSyncedUid === userId ? Math.max(0, state.xp) : 0;
     nextStreak = state.lastSyncedUid === userId ? Math.max(0, state.streak) : 0;
-    nextSolvedCount = state.lastSyncedUid === userId ? state.solvedProblems.length : 0;
+    nextSolvedCount =
+      state.lastSyncedUid === userId
+        ? Math.max(state.solvedCount, state.solvedProblems.length)
+        : 0;
     nextTotalAttempts = state.lastSyncedUid === userId ? Math.max(0, state.totalAttempts) : 0;
     nextAccuracy = state.lastSyncedUid === userId ? Math.min(100, Math.max(0, state.accuracy)) : 0;
 
     useUserStore.getState().hydrateFromCloud({
       xp: nextXp,
       streak: nextStreak,
+      solvedCount: nextSolvedCount,
+      solvedProblems: nextSolvedIds,
+      attemptedProblems: nextAttemptedIds,
       accuracy: nextAccuracy,
       totalAttempts: nextTotalAttempts,
       activityLog: nextLog,
@@ -277,10 +358,12 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
   } else {
     // Active push after user solves or attempts a problem
     nextLog = mergeActivityLogs(cloudLog, state.activityLog);
+    nextSolvedIds = Array.from(new Set([...cloudSolvedIds, ...state.solvedProblems])).sort((a, b) => a - b);
+    nextAttemptedIds = Array.from(new Set([...cloudAttemptedIds, ...state.attemptedProblems])).sort((a, b) => a - b);
     const mergedStats = computeStreakStats(nextLog);
     nextXp = Math.max(cloudXp, state.xp);
     nextStreak = Math.max(cloudStreak, state.streak, mergedStats.currentStreak);
-    nextSolvedCount = Math.max(cloudSolvedCount, state.solvedProblems.length);
+    nextSolvedCount = Math.max(cloudSolvedCount, state.solvedCount, nextSolvedIds.length);
     nextTotalAttempts = Math.max(cloudTotalAttempts, state.totalAttempts);
     nextAccuracy =
       cloudTotalAttempts > state.totalAttempts
@@ -290,6 +373,9 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
     useUserStore.getState().hydrateFromCloud({
       xp: nextXp,
       streak: nextStreak,
+      solvedCount: nextSolvedCount,
+      solvedProblems: nextSolvedIds,
+      attemptedProblems: nextAttemptedIds,
       accuracy: nextAccuracy,
       totalAttempts: nextTotalAttempts,
       activityLog: nextLog,
@@ -305,7 +391,7 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
     serializedLog = JSON.stringify(trimmedLog);
   }
 
-  const payload: Record<string, unknown> = {
+  const basePayload: Record<string, unknown> = {
     uid: userId,
     displayName: (auth.currentUser.displayName || 'Unknown User').slice(0, 100),
     photoURL: (auth.currentUser.photoURL || '').slice(0, 1000),
@@ -319,8 +405,13 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
     updatedAt: serverTimestamp(),
   };
 
+  const extendedFields: Record<string, unknown> = {
+    solvedIds: serializeIdList(nextSolvedIds),
+    attemptedIds: serializeIdList(nextAttemptedIds),
+  };
+
   if (claimedUsername) {
-    payload.username = claimedUsername;
+    basePayload.username = claimedUsername;
     useUserStore.getState().setProfileMeta({
       username: claimedUsername,
       bio: effectiveBio,
@@ -330,7 +421,7 @@ export const syncUserProgressToCloud = async (options?: { mode?: 'hydrate' | 'pu
   }
 
   try {
-    await setDoc(doc(db, 'users', userId), payload, { merge: true });
+    await writeUserDocWithFallback(userId, basePayload, extendedFields);
     useUserStore.getState().setLastSyncedUid(userId);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, userPath);
@@ -347,7 +438,7 @@ export const resetUserProgressToCloud = async () => {
   const userPath = `users/${userId}`;
   const state = useUserStore.getState();
 
-  const resetPayload: Record<string, unknown> = {
+  const baseResetPayload: Record<string, unknown> = {
     uid: userId,
     displayName: (auth.currentUser.displayName || 'Unknown User').slice(0, 100),
     photoURL: (auth.currentUser.photoURL || '').slice(0, 1000),
@@ -361,12 +452,17 @@ export const resetUserProgressToCloud = async () => {
     updatedAt: serverTimestamp(),
   };
 
+  const extendedResetFields: Record<string, unknown> = {
+    solvedIds: '[]',
+    attemptedIds: '[]',
+  };
+
   if (isValidUsernameFormat(normalizeUsername(state.username || ''))) {
-    resetPayload.username = normalizeUsername(state.username);
+    baseResetPayload.username = normalizeUsername(state.username);
   }
 
   try {
-    await setDoc(doc(db, 'users', userId), resetPayload, { merge: true });
+    await writeUserDocWithFallback(userId, baseResetPayload, extendedResetFields);
     useUserStore.getState().resetProgress(true);
     useUserStore.getState().setLastSyncedUid(userId);
   } catch (error) {
@@ -525,6 +621,7 @@ export const getUserProfileByUsername = async (rawUsername: string): Promise<Pub
     solvedCount: typeof data.solvedCount === 'number' ? data.solvedCount : 0,
     totalAttempts: typeof data.totalAttempts === 'number' ? data.totalAttempts : 0,
     activityLog: parseActivityLog(data.activityLog),
+    solvedProblems: parseIdList(data.solvedIds),
   };
 };
 

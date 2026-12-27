@@ -19,6 +19,7 @@ interface UserState {
   username: string;
   bio: string;
   solvedProblems: number[];
+  solvedCount: number;
   attemptedProblems: number[];
   topicProgress: Record<string, number>;
   streak: number;
@@ -34,6 +35,9 @@ interface UserState {
   hydrateFromCloud: (data: {
     xp?: number;
     streak?: number;
+    solvedCount?: number;
+    solvedProblems?: number[];
+    attemptedProblems?: number[];
     accuracy?: number;
     totalAttempts?: number;
     activityLog?: ActivityEntry[];
@@ -52,6 +56,7 @@ export const useUserStore = create<UserState>()(
       username: '',
       bio: 'Aspiring Logic Master',
       solvedProblems: [],
+      solvedCount: 0,
       attemptedProblems: [],
       topicProgress: {},
       streak: 0,
@@ -78,6 +83,7 @@ export const useUserStore = create<UserState>()(
           username: keepProfileMeta ? state.username : '',
           bio: keepProfileMeta ? state.bio : 'Aspiring Logic Master',
           solvedProblems: [],
+          solvedCount: 0,
           attemptedProblems: [],
           topicProgress: {},
           streak: 0,
@@ -92,9 +98,22 @@ export const useUserStore = create<UserState>()(
       hydrateFromCloud: (data) => {
         set((state) => {
           if (data.replace) {
+            const nextSolvedProblems =
+              data.solvedProblems !== undefined ? data.solvedProblems : state.solvedProblems;
+            const nextAttemptedProblems =
+              data.attemptedProblems !== undefined
+                ? data.attemptedProblems
+                : state.attemptedProblems;
+            const hydratedSolvedCount =
+              data.solvedCount !== undefined
+                ? Math.max(data.solvedCount, nextSolvedProblems.length)
+                : nextSolvedProblems.length;
             return {
               xp: data.xp !== undefined ? Math.max(0, data.xp) : 0,
               streak: data.streak !== undefined ? Math.max(0, data.streak) : 0,
+              solvedProblems: nextSolvedProblems,
+              attemptedProblems: nextAttemptedProblems,
+              solvedCount: hydratedSolvedCount,
               accuracy: data.accuracy !== undefined ? Math.min(100, Math.max(0, data.accuracy)) : 0,
               totalAttempts: data.totalAttempts !== undefined ? Math.max(0, data.totalAttempts) : 0,
               activityLog: data.activityLog ?? [],
@@ -102,9 +121,24 @@ export const useUserStore = create<UserState>()(
             };
           }
 
+          const mergedSolved =
+            data.solvedProblems !== undefined
+              ? Array.from(new Set([...state.solvedProblems, ...data.solvedProblems])).sort((a, b) => a - b)
+              : state.solvedProblems;
+          const mergedAttempted =
+            data.attemptedProblems !== undefined
+              ? Array.from(new Set([...state.attemptedProblems, ...data.attemptedProblems])).sort((a, b) => a - b)
+              : state.attemptedProblems;
+
           return {
             xp: data.xp !== undefined ? Math.max(state.xp, data.xp) : state.xp,
             streak: data.streak !== undefined ? Math.max(state.streak, data.streak) : state.streak,
+            solvedProblems: mergedSolved,
+            attemptedProblems: mergedAttempted,
+            solvedCount:
+              data.solvedCount !== undefined
+                ? Math.max(state.solvedCount, mergedSolved.length, data.solvedCount)
+                : Math.max(state.solvedCount, mergedSolved.length),
             accuracy:
               data.accuracy !== undefined && (data.totalAttempts ?? 0) > state.totalAttempts
                 ? data.accuracy
@@ -125,6 +159,7 @@ export const useUserStore = create<UserState>()(
           const attempted = new Set(state.attemptedProblems);
           const topicProgressMap = { ...state.topicProgress };
           let currentXp = state.xp;
+          let newSolvedCount = Math.max(state.solvedCount, state.solvedProblems.length);
           let newCorrectAttempts = state.correctAttempts;
           const newTotalAttempts = state.totalAttempts + 1;
           
@@ -133,6 +168,7 @@ export const useUserStore = create<UserState>()(
           if (isCorrect) {
             if (!solved.has(problemId)) {
               solved.add(problemId);
+              newSolvedCount = Math.max(solved.size, newSolvedCount + 1);
               currentXp += xpReward;
               topicProgressMap[topicId] = Math.min(100, Math.floor(((topicProgressMap[topicId] || 0) + (100 / totalProblemsInTopic))));
             }
@@ -171,6 +207,7 @@ export const useUserStore = create<UserState>()(
 
           return {
             solvedProblems: Array.from(solved),
+            solvedCount: newSolvedCount,
             attemptedProblems: Array.from(attempted),
             xp: currentXp,
             correctAttempts: newCorrectAttempts,
@@ -201,6 +238,7 @@ export const useUserStore = create<UserState>()(
         username: state.username,
         bio: state.bio,
         solvedProblems: state.solvedProblems,
+        solvedCount: state.solvedCount,
         attemptedProblems: state.attemptedProblems,
         topicProgress: state.topicProgress,
         streak: state.streak,
