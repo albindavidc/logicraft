@@ -243,3 +243,17 @@ export const FORMULA_SHEETS: FormulaSheet[] = [
   ...ADVANCED_QUANT_SHEETS,
   ...PREP_SHEETS,
 ];
+
+/** Simple in-app lookup map — all equations are bundled directly in code (no database). */
+export const FORMULA_SHEETS_BY_ID: Record<string, FormulaSheet> = Object.fromEntries(
+  FORMULA_SHEETS.map((sheet) => [sheet.id, sheet])
+);
+
+export function getFormulaSheetById(id: string): FormulaSheet | undefined {
+  return FORMULA_SHEETS_BY_ID[id];
+}
+
+export function getFormulaSheetsByCategory(category: FormulaCategory): FormulaSheet[] {
+  return FORMULA_SHEETS.filter((sheet) => sheet.category === category);
+}
+
