@@ -1,358 +1,1041 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  AlertCircle,
+  BookOpen,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  Layers,
+  LayoutGrid,
+  Search,
+  X,
+} from 'lucide-react';
 import { useFilterStore } from '../store/useFilterStore';
 import { useUserStore } from '../store/useUserStore';
-import { PROBLEMS } from '../data/problems';
+import { ORDERED_PROBLEMS, PROBLEMS, getProblemDisplayNumber } from '../data/problems';
 import { TOPICS } from '../data/topics';
-import { AlertCircle, Search, Filter, CheckCircle2, Circle, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import {
+  getTopicOrderCode,
+  groupTopicProblems,
+  stripTopicPrefix,
+  type ProblemSection,
+} from '../utils/problemGrouping';
+import ProblemSectionGroup from '../components/problems/ProblemSectionGroup';
 import { cn } from '../utils/cn';
+import type { Problem, Topic } from '../types';
+
+type SectionScope = 'all' | 'types' | 'other' | string;
+
+const CATEGORIES: Topic['category'][] = [
+  'Quantitative Aptitude',
+  'Logical Reasoning',
+  'Verbal Ability',
+];
+
+const DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'] as const;
+
+const DIFFICULTY_TEXT: Record<string, string> = {
+  Easy: 'text-emerald-400',
+  Medium: 'text-amber-400',
+  Hard: 'text-rose-400',
+};
 
 export default function ProblemsPage() {
-  const { 
-    searchQuery, setSearchQuery, 
-    difficultyFilter, setDifficultyFilter,
-    topicFilter, setTopicFilter,
-    categoryFilter, setCategoryFilter,
-    statusFilter, setStatusFilter
+  const {
+    searchQuery,
+    setSearchQuery,
+    difficultyFilter,
+    setDifficultyFilter,
+    topicFilter,
+    setTopicFilter,
+    categoryFilter,
+    setCategoryFilter,
+    statusFilter,
+    setStatusFilter,
   } = useFilterStore();
-  
-  const { solvedProblems } = useUserStore();
+
+  const { solvedProblems, attemptedProblems } = useUserStore();
   const navigate = useNavigate();
+  const topAnchorRef = useRef<HTMLDivElement>(null);
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState<number | 'All'>(10);
+  const [activeScope, setActiveScope] = useState<SectionScope>('all');
+  const [collapsedKeys, setCollapsedKeys] = useState<Record<string, boolean>>({});
+  const [searchAllTopics, setSearchAllTopics] = useState(false);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchQuery, difficultyFilter, topicFilter, categoryFilter, statusFilter, itemsPerPage]);
+  const solvedSet = useMemo(() => new Set(solvedProblems), [solvedProblems]);
+  const attemptedSet = useMemo(() => new Set(attemptedProblems), [attemptedProblems]);
 
-  const filteredProblems = PROBLEMS.filter(p => {
-    // Search
-    if (searchQuery && !p.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
-    
-    // Difficulty
-    if (difficultyFilter !== 'All' && p.difficulty !== difficultyFilter) return false;
-    
-    // Category
-    if (categoryFilter !== 'All') {
-      const topicObj = TOPICS.find(t => t.name === p.topic);
-      if (topicObj && topicObj.category !== categoryFilter) return false;
+  // Precompute problem counts per topic name
+  const topicCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const p of PROBLEMS) {
+      map[p.topic] = (map[p.topic] ?? 0) + 1;
     }
-    
-    // Topic
-    if (topicFilter !== 'All' && p.topic !== topicFilter) return false;
-    
-    // Status
-    const isSolved = solvedProblems.includes(p.id);
+    return map;
+  }, []);
+
+  // Topics eligible for pagination (respects active category filter if user filtered from elsewhere)
+  const navigableTopics = useMemo(() => {
+    if (categoryFilter === 'All') return TOPICS;
+    const filtered = TOPICS.filter((t) => t.category === categoryFilter);
+    return filtered.length > 0 ? filtered : TOPICS;
+  }, [categoryFilter]);
+
+  // Determine the active topic for this single-topic page view
+  const activeTopicIndex = useMemo(() => {
+    if (topicFilter !== 'All') {
+      const idx = navigableTopics.findIndex((t) => t.name === topicFilter);
+      if (idx >= 0) return idx;
+      const globalIdx = TOPICS.findIndex((t) => t.name === topicFilter);
+      if (globalIdx >= 0) {
+        return globalIdx;
+      }
+    }
+    return 0;
+  }, [topicFilter, navigableTopics]);
+
+  const activeTopicList = useMemo(() => {
+    if (
+      topicFilter !== 'All' &&
+      categoryFilter !== 'All' &&
+      !navigableTopics.some((t) => t.name === topicFilter)
+    ) {
+      return TOPICS;
+    }
+    return navigableTopics;
+  }, [topicFilter, categoryFilter, navigableTopics]);
+
+  const activeTopic = activeTopicList[activeTopicIndex] ?? TOPICS[0];
+  const prevTopic = activeTopicIndex > 0 ? activeTopicList[activeTopicIndex - 1] : null;
+  const nextTopic =
+    activeTopicIndex < activeTopicList.length - 1 ? activeTopicList[activeTopicIndex + 1] : null;
+
+  // Next topic with at least 1 question (used in pending topic empty state)
+  const nextAvailableTopic = useMemo(() => {
+    for (let i = activeTopicIndex + 1; i < activeTopicList.length; i++) {
+      if ((topicCounts[activeTopicList[i].name] ?? 0) > 0) return activeTopicList[i];
+    }
+    for (let i = 0; i < activeTopicIndex; i++) {
+      if ((topicCounts[activeTopicList[i].name] ?? 0) > 0) return activeTopicList[i];
+    }
+    return null;
+  }, [activeTopicIndex, activeTopicList, topicCounts]);
+
+  // All problems belonging to the active topic (in canonical order)
+  const activeTopicProblems = useMemo(() => {
+    if (!activeTopic) return [];
+    return ORDERED_PROBLEMS.filter((p) => p.topic === activeTopic.name);
+  }, [activeTopic]);
+
+  // Group ALL problems of the active topic to populate Type & Other tabs with accurate counts
+  const fullGrouping = useMemo(() => {
+    if (!activeTopic) {
+      return { hasStructuredGroups: false, typeSections: [], otherSections: [], allSections: [] };
+    }
+    return groupTopicProblems(activeTopic.name, activeTopicProblems);
+  }, [activeTopic, activeTopicProblems]);
+
+  // Reset per-topic UI state when switching topics
+  useEffect(() => {
+    setActiveScope('all');
+    setCollapsedKeys({});
+    setSearchAllTopics(false);
+  }, [activeTopic?.name]);
+
+  // Disable cross-topic search mode automatically when query is cleared
+  useEffect(() => {
+    if (!searchQuery.trim() && searchAllTopics) {
+      setSearchAllTopics(false);
+    }
+  }, [searchQuery, searchAllTopics]);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const matchesFilters = (problem: Problem) => {
+    if (difficultyFilter !== 'All' && problem.difficulty !== difficultyFilter) return false;
+    const isSolved = solvedSet.has(problem.id);
     if (statusFilter === 'Solved' && !isSolved) return false;
     if (statusFilter === 'Unsolved' && isSolved) return false;
-    
+    if (normalizedQuery) {
+      const displayNum = String(getProblemDisplayNumber(problem.id));
+      const matchesTitle = problem.title.toLowerCase().includes(normalizedQuery);
+      const matchesTag = problem.tags?.some((t) => t.toLowerCase().includes(normalizedQuery));
+      const matchesNumber = displayNum === normalizedQuery || `#${displayNum}` === normalizedQuery;
+      const matchesStatement = problem.statement.toLowerCase().includes(normalizedQuery);
+      if (!matchesTitle && !matchesTag && !matchesNumber && !matchesStatement) return false;
+    }
     return true;
-  });
+  };
 
-  const totalItems = filteredProblems.length;
-  const totalPages = itemsPerPage === 'All' ? 1 : Math.ceil(totalItems / itemsPerPage);
+  // Filtered problems within the active topic
+  const filteredTopicProblems = useMemo(
+    () => activeTopicProblems.filter(matchesFilters),
+    [activeTopicProblems, difficultyFilter, statusFilter, solvedSet, normalizedQuery]
+  );
 
-  const topicCounts = PROBLEMS.reduce<Record<string, number>>((acc, p) => {
-    acc[p.topic] = (acc[p.topic] ?? 0) + 1;
-    return acc;
-  }, {});
-  const isSelectedTopicPending = topicFilter !== 'All' && (topicCounts[topicFilter] ?? 0) === 0;
+  // Filtered grouping for rendering
+  const filteredGrouping = useMemo(() => {
+    if (!activeTopic) {
+      return { hasStructuredGroups: false, typeSections: [], otherSections: [], allSections: [] };
+    }
+    return groupTopicProblems(activeTopic.name, filteredTopicProblems);
+  }, [activeTopic, filteredTopicProblems]);
 
-  const paginatedProblems = itemsPerPage === 'All' 
-    ? filteredProblems 
-    : filteredProblems.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  // Cross-topic search matches count (so user can jump to global search if desired)
+  const globalSearchMatches = useMemo(() => {
+    if (!normalizedQuery) return [];
+    return ORDERED_PROBLEMS.filter(matchesFilters);
+  }, [normalizedQuery, difficultyFilter, statusFilter, solvedSet]);
+
+  const otherTopicMatchesCount = useMemo(() => {
+    if (!normalizedQuery || !activeTopic) return 0;
+    return globalSearchMatches.filter((p) => p.topic !== activeTopic.name).length;
+  }, [globalSearchMatches, normalizedQuery, activeTopic]);
+
+  // Group global search results by topic when user activates "All Topics" search
+  const globalMatchesByTopic = useMemo(() => {
+    if (!searchAllTopics) return [];
+    const map = new Map<string, Problem[]>();
+    for (const problem of globalSearchMatches) {
+      const arr = map.get(problem.topic);
+      if (arr) arr.push(problem);
+      else map.set(problem.topic, [problem]);
+    }
+    return Array.from(map.entries()).map(([topicName, problems], idx) => ({
+      key: `search-topic-${idx}`,
+      code: getTopicOrderCode(topicName, idx + 1),
+      title: stripTopicPrefix(topicName),
+      description: `${problems.length} matching ${problems.length === 1 ? 'problem' : 'problems'}`,
+      kind: 'other' as const,
+      order: idx,
+      problems,
+    }));
+  }, [searchAllTopics, globalSearchMatches]);
+
+  // Decide which sections are visible based on activeScope
+  const visibleTypeSections = useMemo(() => {
+    if (activeScope === 'other') return [];
+    if (activeScope === 'all' || activeScope === 'types') return filteredGrouping.typeSections;
+    return filteredGrouping.typeSections.filter((s) => s.key === activeScope);
+  }, [activeScope, filteredGrouping.typeSections]);
+
+  const visibleOtherSections = useMemo(() => {
+    if (activeScope === 'types') return [];
+    if (activeScope === 'all' || activeScope === 'other') return filteredGrouping.otherSections;
+    return filteredGrouping.otherSections.filter((s) => s.key === activeScope);
+  }, [activeScope, filteredGrouping.otherSections]);
+
+  const visibleSectionKeys = useMemo(
+    () => [...visibleTypeSections, ...visibleOtherSections].map((s) => s.key),
+    [visibleTypeSections, visibleOtherSections]
+  );
+
+  const allVisibleCollapsed =
+    visibleSectionKeys.length > 0 && visibleSectionKeys.every((k) => Boolean(collapsedKeys[k]));
+
+  const handleToggleAllSections = () => {
+    if (visibleSectionKeys.length === 0) return;
+    if (allVisibleCollapsed) {
+      setCollapsedKeys((prev) => {
+        const next = { ...prev };
+        for (const k of visibleSectionKeys) delete next[k];
+        return next;
+      });
+    } else {
+      setCollapsedKeys((prev) => {
+        const next = { ...prev };
+        for (const k of visibleSectionKeys) next[k] = true;
+        return next;
+      });
+    }
+  };
+
+  const handleSelectTopic = (topic: Topic) => {
+    setTopicFilter(topic.name);
+    if (categoryFilter !== 'All' && topic.category !== categoryFilter) {
+      setCategoryFilter('All');
+    }
+    topAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleScopeClick = (scope: SectionScope) => {
+    setActiveScope((prev) => (prev === scope && scope !== 'all' ? 'all' : scope));
+    // Ensure the selected section opens immediately
+    if (scope !== 'all' && scope !== 'types' && scope !== 'other') {
+      setCollapsedKeys((prev) => {
+        const next = { ...prev };
+        delete next[scope];
+        return next;
+      });
+    }
+  };
+
+  const handleClearFilters = () => {
+    setSearchQuery('');
+    setDifficultyFilter('All');
+    setStatusFilter('All');
+    setActiveScope('all');
+    setSearchAllTopics(false);
+  };
+
+  // Summary metrics for active topic
+  const topicTotalCount = activeTopicProblems.length;
+  const topicSolvedCount = useMemo(
+    () => activeTopicProblems.reduce((sum, p) => (solvedSet.has(p.id) ? sum + 1 : sum), 0),
+    [activeTopicProblems, solvedSet]
+  );
+  const topicPercent =
+    topicTotalCount > 0 ? Math.round((topicSolvedCount / topicTotalCount) * 100) : 0;
+
+  const displayRange = useMemo(() => {
+    if (activeTopicProblems.length === 0) return null;
+    const first = getProblemDisplayNumber(activeTopicProblems[0].id);
+    const last = getProblemDisplayNumber(activeTopicProblems[activeTopicProblems.length - 1].id);
+    return first === last ? `#${first}` : `#${first}–#${last}`;
+  }, [activeTopicProblems]);
+
+  const typesTotalProblems = useMemo(
+    () => fullGrouping.typeSections.reduce((sum, s) => sum + s.problems.length, 0),
+    [fullGrouping.typeSections]
+  );
+  const otherTotalProblems = useMemo(
+    () => fullGrouping.otherSections.reduce((sum, s) => sum + s.problems.length, 0),
+    [fullGrouping.otherSections]
+  );
+
+  const visibleTypesSolved = useMemo(
+    () =>
+      visibleTypeSections.reduce(
+        (sum, s) => sum + s.problems.filter((p) => solvedSet.has(p.id)).length,
+        0
+      ),
+    [visibleTypeSections, solvedSet]
+  );
+  const visibleTypesCount = useMemo(
+    () => visibleTypeSections.reduce((sum, s) => sum + s.problems.length, 0),
+    [visibleTypeSections]
+  );
+  const visibleOtherSolved = useMemo(
+    () =>
+      visibleOtherSections.reduce(
+        (sum, s) => sum + s.problems.filter((p) => solvedSet.has(p.id)).length,
+        0
+      ),
+    [visibleOtherSections, solvedSet]
+  );
+  const visibleOtherCount = useMemo(
+    () => visibleOtherSections.reduce((sum, s) => sum + s.problems.length, 0),
+    [visibleOtherSections]
+  );
+
+  const hasActiveFilters =
+    normalizedQuery.length > 0 ||
+    difficultyFilter !== 'All' ||
+    statusFilter !== 'All' ||
+    activeScope !== 'all';
+
+  const topicOrderCode = activeTopic ? getTopicOrderCode(activeTopic.name, activeTopic.day) : '01';
+  const cleanTopicName = activeTopic ? stripTopicPrefix(activeTopic.name) : 'Problems';
+  const topicPositionPercent =
+    activeTopicList.length > 0
+      ? Math.round(((activeTopicIndex + 1) / activeTopicList.length) * 100)
+      : 0;
+
+  const isSectionComplete = (section: ProblemSection) =>
+    section.problems.length > 0 && section.problems.every((p) => solvedSet.has(p.id));
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 10 }}
+    <motion.div
+      ref={topAnchorRef}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="max-w-6xl mx-auto flex flex-col md:flex-row gap-6 pb-12"
+      transition={{ duration: 0.18 }}
+      className="max-w-6xl mx-auto space-y-6 pb-14"
     >
-      {/* Left Sidebar Filters */}
-      <aside className="w-full md:w-64 flex-shrink-0 space-y-6">
-        <div className="glass-card p-5">
-          <div className="flex items-center gap-2 font-display font-semibold mb-4 text-white">
-            <Filter className="w-5 h-5" /> Filters
+      {/* 1. TOP TOPIC PAGINATION BAR (Prev / Jump Selector / Next Topic) */}
+      <nav
+        aria-label="Topic pagination"
+        className="relative rounded-2xl border border-white/[0.08] bg-[#131720]/90 overflow-hidden"
+      >
+        <div className="px-3 sm:px-5 py-3 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Previous Topic */}
+          <button
+            type="button"
+            disabled={!prevTopic}
+            onClick={() => prevTopic && handleSelectTopic(prevTopic)}
+            title={prevTopic ? `Previous: ${prevTopic.name}` : 'Already at the first topic'}
+            className={cn(
+              'inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors border min-h-[40px]',
+              prevTopic
+                ? 'bg-white/[0.03] border-white/[0.09] text-slate-200 hover:bg-white/[0.07] hover:text-white hover:border-white/[0.18]'
+                : 'bg-transparent border-white/[0.04] text-slate-600 cursor-not-allowed'
+            )}
+          >
+            <ChevronLeft className="w-4 h-4 shrink-0" />
+            <span>Prev Topic</span>
+          </button>
+
+          {/* Center: Topic Jump Selector */}
+          <div className="relative flex-1 max-w-md min-w-0">
+            <label htmlFor="topic-jump-select" className="sr-only">
+              Select topic page
+            </label>
+            <select
+              id="topic-jump-select"
+              value={activeTopic?.name ?? ''}
+              onChange={(e) => {
+                const chosen = activeTopicList.find((t) => t.name === e.target.value);
+                if (chosen) handleSelectTopic(chosen);
+              }}
+              className="w-full appearance-none bg-[#0D0F14]/80 border border-white/[0.09] hover:border-white/[0.2] focus:border-[#00D4FF]/60 rounded-xl pl-3.5 pr-9 py-2 text-xs sm:text-sm font-medium text-white outline-none cursor-pointer truncate min-h-[40px] transition-colors"
+            >
+              {categoryFilter === 'All'
+                ? CATEGORIES.map((cat) => (
+                    <optgroup key={cat} label={cat} className="bg-[#0D0F14] text-slate-400">
+                      {activeTopicList
+                        .filter((t) => t.category === cat)
+                        .map((t) => {
+                          const count = topicCounts[t.name] ?? 0;
+                          return (
+                            <option
+                              key={t.id}
+                              value={t.name}
+                              className="bg-[#131720] text-white"
+                            >
+                              {t.name} ({count})
+                            </option>
+                          );
+                        })}
+                    </optgroup>
+                  ))
+                : activeTopicList.map((t) => {
+                    const count = topicCounts[t.name] ?? 0;
+                    return (
+                      <option key={t.id} value={t.name} className="bg-[#131720] text-white">
+                        {t.name} ({count})
+                      </option>
+                    );
+                  })}
+            </select>
+            <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
-          
-          {/* Search */}
-          <div className="mb-6">
-            <label className="text-xs text-[var(--text-muted)] font-medium mb-1.5 block uppercase tracking-wider">Search</label>
-            <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-              <input 
-                type="text" 
-                placeholder="Problem name..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded-lg pl-9 pr-3 py-2 text-sm text-white focus:border-[var(--accent-cyan)] outline-none"
+
+          {/* Next Topic — Primary Top Action */}
+          <button
+            type="button"
+            disabled={!nextTopic}
+            onClick={() => nextTopic && handleSelectTopic(nextTopic)}
+            title={nextTopic ? `Next: ${nextTopic.name}` : 'Already at the last topic'}
+            className={cn(
+              'inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors border min-h-[40px]',
+              nextTopic
+                ? 'bg-[#00D4FF]/15 border-[#00D4FF]/45 text-[#00D4FF] hover:bg-[#00D4FF]/25 hover:border-[#00D4FF]/70'
+                : 'bg-transparent border-white/[0.04] text-slate-600 cursor-not-allowed'
+            )}
+          >
+            <span>Next Topic</span>
+            <ChevronRight className="w-4 h-4 shrink-0" />
+          </button>
+        </div>
+
+        {/* Hairline curriculum page progress bar */}
+        <div className="h-[2px] w-full bg-white/[0.05]">
+          <div
+            className="h-full bg-gradient-to-r from-[#00D4FF] to-[#7C3AED] transition-all duration-300"
+            style={{ width: `${topicPositionPercent}%` }}
+          />
+        </div>
+      </nav>
+
+      {/* 2. TOPIC HEADER & PROGRESS OVERVIEW */}
+      <header className="px-1 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="space-y-2.5 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span className="font-mono tabular-nums text-slate-300">
+              Topic {activeTopicIndex + 1} of {activeTopicList.length}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{activeTopic?.category}</span>
+            <span aria-hidden="true">·</span>
+            <span className={DIFFICULTY_TEXT[activeTopic?.difficulty ?? 'Easy']}>
+              {activeTopic?.difficulty}
+            </span>
+            {displayRange && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono tabular-nums">{displayRange}</span>
+              </>
+            )}
+          </div>
+
+          <h1
+            className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white flex items-baseline gap-3"
+            style={{ textWrap: 'balance' }}
+          >
+            <span className="font-mono text-lg sm:text-2xl font-medium text-[#00D4FF]/90 tabular-nums shrink-0">
+              {topicOrderCode}
+            </span>
+            <span>{cleanTopicName}</span>
+          </h1>
+
+          <p className="text-sm text-slate-400 max-w-2xl">
+            {fullGrouping.hasStructuredGroups
+              ? `All ${topicTotalCount} problems on one page, organized into ${fullGrouping.typeSections.length} question types and ${fullGrouping.otherSections.length} additional practice groups.`
+              : topicTotalCount > 0
+                ? `Showing all ${topicTotalCount} ${topicTotalCount === 1 ? 'problem' : 'problems'} for this topic on one page.`
+                : 'No questions have been added to this topic yet. Use Next Topic above to continue.'}
+          </p>
+        </div>
+
+        {/* Right: Topic Solved Readout + Formulas Link */}
+        <div className="flex flex-wrap items-center gap-5 shrink-0">
+          <div className="min-w-[180px] space-y-1.5">
+            <div className="flex items-baseline justify-between gap-4 text-xs">
+              <span className="text-slate-400">Topic progress</span>
+              <span className="font-mono font-semibold text-white tabular-nums">
+                {topicSolvedCount}/{topicTotalCount}{' '}
+                <span className="text-[#00D4FF] font-normal">({topicPercent}%)</span>
+              </span>
+            </div>
+            <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+              <div
+                className={cn(
+                  'h-full rounded-full transition-all duration-300',
+                  topicTotalCount > 0 && topicSolvedCount === topicTotalCount
+                    ? 'bg-emerald-400'
+                    : 'bg-[#00D4FF]'
+                )}
+                style={{ width: `${topicPercent}%` }}
               />
             </div>
           </div>
 
-          {/* Category */}
-          <div className="mb-6">
-            <label className="text-xs text-[var(--text-muted)] font-medium mb-2 block uppercase tracking-wider">Category</label>
-            <select 
-              value={categoryFilter}
-              onChange={(e) => {
-                setCategoryFilter(e.target.value);
-                setTopicFilter('All'); // Reset topic when category changes
-              }}
-              className="w-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-1 rounded-lg px-3 py-2 text-sm text-white focus:border-[var(--accent-cyan)] outline-none appearance-none cursor-pointer"
-            >
-              <option value="All" className="bg-[var(--bg-primary)] text-white">All Categories</option>
-              <option value="Quantitative Aptitude" className="bg-[var(--bg-primary)] text-white">Quantitative Aptitude</option>
-              <option value="Logical Reasoning" className="bg-[var(--bg-primary)] text-white">Logical Reasoning</option>
-              <option value="Verbal Ability" className="bg-[var(--bg-primary)] text-white">Verbal Ability</option>
-            </select>
+          <button
+            type="button"
+            onClick={() => navigate('/formulas')}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/[0.18] text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+          >
+            <BookOpen className="w-4 h-4 text-[#00D4FF]" />
+            <span>Equations</span>
+          </button>
+        </div>
+      </header>
+
+      {/* 3. INLINE FILTER TOOLBAR */}
+      {topicTotalCount > 0 && (
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
+          {/* Search Input */}
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`Search in ${cleanTopicName}...`}
+              aria-label="Search problems"
+              className="w-full bg-[#131720] border border-white/[0.08] focus:border-[#00D4FF]/60 rounded-xl pl-10 pr-9 py-2 text-sm text-white placeholder:text-slate-500 outline-none transition-colors min-h-[40px]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSearchAllTopics(false);
+                }}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
-          {/* Difficulty */}
-          <div className="mb-6">
-            <label className="text-xs text-[var(--text-muted)] font-medium mb-2 block uppercase tracking-wider">Difficulty</label>
-            <div className="flex flex-wrap gap-2">
-              {['All', 'Easy', 'Medium', 'Hard'].map(diff => (
-                <button
-                  key={diff}
-                  onClick={() => setDifficultyFilter(diff)}
-                  className={cn(
-                    "px-3 py-1.5 rounded-full text-xs font-medium transition-colors border",
-                    difficultyFilter === diff 
-                      ? "bg-[var(--accent-cyan)]/20 border-[var(--accent-cyan)] text-[var(--accent-cyan)]"
-                      : "bg-[var(--bg-secondary)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-white"
-                  )}
-                >
-                  {diff}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Status */}
-          <div className="mb-6">
-            <label className="text-xs text-[var(--text-muted)] font-medium mb-2 block uppercase tracking-wider">Status</label>
-            <select 
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-1 rounded-lg px-3 py-2 text-sm text-white focus:border-[var(--accent-cyan)] outline-none appearance-none cursor-pointer"
+          {/* Segmented Filters */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Difficulty segmented buttons */}
+            <div
+              role="group"
+              aria-label="Filter by difficulty"
+              className="inline-flex items-center p-1 rounded-xl bg-[#131720] border border-white/[0.07]"
             >
-              <option value="All" className="bg-[var(--bg-primary)] text-white">All</option>
-              <option value="Solved" className="bg-[var(--bg-primary)] text-white">Solved</option>
-              <option value="Unsolved" className="bg-[var(--bg-primary)] text-white">Unsolved</option>
-            </select>
-          </div>
-
-          {/* Topic */}
-          <div>
-            <label className="text-xs text-[var(--text-muted)] font-medium mb-2 block uppercase tracking-wider">Topic</label>
-            <select 
-              value={topicFilter}
-              onChange={(e) => setTopicFilter(e.target.value)}
-              className="w-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-1 rounded-lg px-3 py-2 text-sm text-white focus:border-[var(--accent-cyan)] outline-none appearance-none cursor-pointer"
-            >
-              <option value="All" className="bg-[var(--bg-primary)] text-white">All Topics ({PROBLEMS.length})</option>
-              {TOPICS.filter(t => categoryFilter === 'All' || t.category === categoryFilter).map(t => {
-                const count = topicCounts[t.name] ?? 0;
-                const isPending = count === 0;
+              {DIFFICULTIES.map((diff) => {
+                const active = difficultyFilter === diff;
                 return (
-                  <option
-                    key={t.id}
-                    value={t.name}
+                  <button
+                    key={diff}
+                    type="button"
+                    onClick={() => setDifficultyFilter(diff)}
                     className={cn(
-                      'bg-[var(--bg-primary)]',
-                      isPending ? 'text-rose-400' : 'text-white'
+                      'px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors',
+                      active
+                        ? diff === 'Easy'
+                          ? 'bg-emerald-500/15 text-emerald-300'
+                          : diff === 'Medium'
+                            ? 'bg-amber-500/15 text-amber-300'
+                            : diff === 'Hard'
+                              ? 'bg-rose-500/15 text-rose-300'
+                              : 'bg-white/10 text-white'
+                        : 'text-slate-400 hover:text-white'
                     )}
                   >
-                    {isPending ? `${t.name} (0)` : `${t.name} (${count})`}
-                  </option>
+                    {diff}
+                  </button>
                 );
               })}
-            </select>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Problem List */}
-      <main className="flex-1 glass-card overflow-hidden flex flex-col">
-        <div className="px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-slate-300">
-            <span className="font-mono font-semibold text-white tabular-nums">{totalItems}</span>
-            <span className="text-slate-400">
-              {totalItems === 1 ? 'problem' : 'problems'}
-              {totalItems !== PROBLEMS.length ? ` of ${PROBLEMS.length}` : ' total'}
-            </span>
-          </div>
-          {topicFilter !== 'All' && (
-            <button
-              type="button"
-              onClick={() => setTopicFilter('All')}
-              className="font-mono text-[11px] text-[var(--accent-cyan)] hover:underline"
-            >
-              {topicFilter} ×
-            </button>
-          )}
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)] text-sm">
-                <th className="font-medium p-4 py-3 w-12 text-center">Status</th>
-                <th className="font-medium p-4 py-3 min-w-[250px]">Title</th>
-                <th className="font-medium p-4 py-3">Topic</th>
-                <th className="font-medium p-4 py-3">Difficulty</th>
-                <th className="font-medium p-4 py-3 text-right">Acceptance</th>
-              </tr>
-            </thead>
-            <tbody className="bg-transparent">
-              {paginatedProblems.map((problem, i) => {
-                const isSolved = solvedProblems.includes(problem.id);
-                const diffColor = 
-                  problem.difficulty === 'Easy' ? 'text-[var(--accent-green)]' :
-                  problem.difficulty === 'Medium' ? 'text-[var(--accent-amber)]' :
-                  'text-[var(--accent-rose)]';
-
-                return (
-                  <motion.tr 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.03 }}
-                    key={problem.id} 
-                    onClick={() => navigate(`/problems/${problem.id}`)}
-                    className="border-b border-[var(--border-subtle)] hover:bg-white/[0.02] cursor-pointer group transition-colors"
-                  >
-                    <td className="p-4 text-center">
-                      {isSolved ? (
-                        <CheckCircle2 className="w-5 h-5 text-[var(--accent-green)] mx-auto" />
-                      ) : (
-                        <Circle className="w-5 h-5 text-[var(--text-muted)] group-hover:text-white/30 mx-auto transition-colors" />
-                      )}
-                    </td>
-                    <td className="p-4">
-                      <div className="font-medium text-white group-hover:text-[var(--accent-cyan)] transition-colors">
-                        {problem.id}. {problem.title}
-                      </div>
-                      <div className="text-xs text-[var(--text-muted)] mt-1 font-mono">
-                        Day {problem.dayNumber}
-                      </div>
-                    </td>
-                    <td className="p-4">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-                        {problem.topic}
-                      </span>
-                    </td>
-                    <td className={cn("p-4 font-medium text-sm", diffColor)}>
-                      {problem.difficulty}
-                    </td>
-                    <td className="p-4 text-right text-sm text-[var(--text-secondary)] font-mono">
-                      {problem.acceptanceRate}%
-                    </td>
-                  </motion.tr>
-                );
-              })}
-            </tbody>
-          </table>
-          
-          {filteredProblems.length === 0 && (
-            isSelectedTopicPending ? (
-              <div className="p-10 sm:p-14 flex flex-col items-center justify-center text-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/40 flex items-center justify-center text-rose-400">
-                  <AlertCircle className="w-5 h-5" />
-                </div>
-                <div className="space-y-1 max-w-md">
-                  <h3 className="font-display text-base font-semibold text-white">
-                    {topicFilter}
-                  </h3>
-                  <p className="text-sm text-rose-300/90">
-                    Questions for this topic have not been added to the question bank yet.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/topics')}
-                    className="px-3.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-xs font-medium text-rose-300 hover:bg-rose-500/25 transition-colors"
-                  >
-                    Back to Curriculum
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTopicFilter('All')}
-                    className="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors"
-                  >
-                    View All Problems
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="p-12 text-center text-[var(--text-muted)]">
-                No problems found matching your filters.
-              </div>
-            )
-          )}
-        </div>
-
-        {/* Pagination Controls */}
-        {filteredProblems.length > 0 && (
-          <div className="p-4 border-t border-[var(--border-subtle)] flex flex-col md:flex-row items-center justify-between gap-4 bg-[var(--bg-secondary)]/50">
-            <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-              <span>Show:</span>
-              <select
-                value={itemsPerPage}
-                onChange={(e) => setItemsPerPage(e.target.value === 'All' ? 'All' : Number(e.target.value))}
-                className="bg-[var(--bg-secondary)] border border-[var(--border-subtle)] rounded px-2 py-1 outline-none focus:border-[var(--accent-cyan)] text-white cursor-pointer"
-              >
-                <option value={10} className="bg-[var(--bg-primary)] text-white">10</option>
-                <option value={20} className="bg-[var(--bg-primary)] text-white">20</option>
-                <option value={50} className="bg-[var(--bg-primary)] text-white">50</option>
-                <option value={100} className="bg-[var(--bg-primary)] text-white">100</option>
-                <option value="All" className="bg-[var(--bg-primary)] text-white">All</option>
-              </select>
-              <span className="ml-2 hidden sm:inline">
-                Showing {itemsPerPage === 'All' ? 1 : Math.min((currentPage - 1) * (itemsPerPage as number) + 1, totalItems)} to {itemsPerPage === 'All' ? totalItems : Math.min(currentPage * (itemsPerPage as number), totalItems)} of {totalItems}
-              </span>
             </div>
 
-            <div className="flex items-center gap-1">
+            {/* Status segmented buttons */}
+            <div
+              role="group"
+              aria-label="Filter by status"
+              className="inline-flex items-center p-1 rounded-xl bg-[#131720] border border-white/[0.07]"
+            >
+              {(['All', 'Unsolved', 'Solved'] as const).map((status) => {
+                const active = statusFilter === status;
+                return (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setStatusFilter(status)}
+                    className={cn(
+                      'px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors',
+                      active ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'
+                    )}
+                  >
+                    {status}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Collapse / Expand All */}
+            {visibleSectionKeys.length > 1 && !searchAllTopics && (
               <button
-                onClick={() => setCurrentPage(1)}
-                disabled={currentPage === 1 || itemsPerPage === 'All'}
-                className="p-1.5 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-white"
+                type="button"
+                onClick={handleToggleAllSections}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/[0.08] bg-[#131720] hover:bg-white/[0.05] text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap shrink-0 transition-colors min-h-[38px]"
               >
-                <ChevronsLeft className="w-4 h-4" />
+                {allVisibleCollapsed ? (
+                  <>
+                    <ChevronsUpDown className="w-3.5 h-3.5" />
+                    <span>Expand all</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronsDownUp className="w-3.5 h-3.5" />
+                    <span>Collapse all</span>
+                  </>
+                )}
               </button>
+            )}
+
+            {hasActiveFilters && (
               <button
-                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                disabled={currentPage === 1 || itemsPerPage === 'All'}
-                className="p-1.5 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-white"
+                type="button"
+                onClick={handleClearFilters}
+                className="text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap shrink-0 px-2 py-1.5 transition-colors"
               >
-                <ChevronLeft className="w-4 h-4" />
+                Reset
               </button>
-              
-              <div className="px-3 text-sm font-medium text-white">
-                Page {itemsPerPage === 'All' ? 1 : currentPage} of {totalPages}
-              </div>
-              
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Cross-topic search banner (shown only when user searches) */}
+      {normalizedQuery && (otherTopicMatchesCount > 0 || searchAllTopics) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl border border-white/[0.07] bg-[#131720]/70 text-xs">
+          <span className="text-slate-300">
+            {searchAllTopics ? (
+              <>
+                Showing <span className="font-mono font-semibold text-white">{globalSearchMatches.length}</span>{' '}
+                matches for <span className="text-white">“{searchQuery.trim()}”</span> across all topics.
+              </>
+            ) : (
+              <>
+                <span className="font-mono font-semibold text-white">{otherTopicMatchesCount}</span> more{' '}
+                {otherTopicMatchesCount === 1 ? 'match' : 'matches'} found in other topics.
+              </>
+            )}
+          </span>
+          <button
+            type="button"
+            onClick={() => setSearchAllTopics((prev) => !prev)}
+            className="font-medium text-[#00D4FF] hover:underline whitespace-nowrap shrink-0"
+          >
+            {searchAllTopics ? `Back to ${cleanTopicName}` : 'Search all topics'}
+          </button>
+        </div>
+      )}
+
+      {/* 4. TYPES (T1 - T...) & OTHER PROBLEMS SEPARATE NAVIGATION STRIP */}
+      {!searchAllTopics && fullGrouping.hasStructuredGroups && (
+        <div className="rounded-2xl border border-white/[0.08] bg-[#131720]/70 p-4 space-y-4">
+          {/* Primary view switcher */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
-                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                disabled={currentPage === totalPages || itemsPerPage === 'All'}
-                className="p-1.5 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-white"
+                type="button"
+                onClick={() => handleScopeClick('all')}
+                className={cn(
+                  'px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors border',
+                  activeScope === 'all'
+                    ? 'bg-white text-[#0D0F14] border-white font-semibold'
+                    : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.07]'
+                )}
               >
+                All <span className="font-mono tabular-nums opacity-75 ml-1">{topicTotalCount}</span>
+              </button>
+
+              {fullGrouping.typeSections.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleScopeClick('types')}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors border',
+                    activeScope === 'types'
+                      ? 'bg-[#00D4FF]/15 border-[#00D4FF]/50 text-[#00D4FF]'
+                      : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.07]'
+                  )}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>
+                    Types ({fullGrouping.typeSections[0].code}–
+                    {fullGrouping.typeSections[fullGrouping.typeSections.length - 1].code})
+                  </span>
+                  <span className="font-mono tabular-nums opacity-75">{typesTotalProblems}</span>
+                </button>
+              )}
+
+              {fullGrouping.otherSections.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleScopeClick('other')}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors border',
+                    activeScope === 'other'
+                      ? 'bg-[#7C3AED]/20 border-[#A78BFA]/50 text-[#C4B5FD]'
+                      : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.07]'
+                  )}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>Other Problems</span>
+                  <span className="font-mono tabular-nums opacity-75">{otherTotalProblems}</span>
+                </button>
+              )}
+            </div>
+
+            {categoryFilter !== 'All' && (
+              <button
+                type="button"
+                onClick={() => setCategoryFilter('All')}
+                className="text-xs text-slate-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                Category: {categoryFilter} · Show all
+              </button>
+            )}
+          </div>
+
+          {/* Dedicated Row A: Types T1–T... */}
+          {(fullGrouping.typeSections.length > 0 || fullGrouping.otherSections.length > 0) && (
+            <div className="border-t border-white/[0.06] pt-3.5 grid grid-cols-1 xl:grid-cols-12 gap-4">
+              {fullGrouping.typeSections.length > 0 && (
+                <div
+                  className={cn(
+                    'space-y-2',
+                    fullGrouping.otherSections.length > 0 ? 'xl:col-span-8' : 'xl:col-span-12'
+                  )}
+                >
+                  <div className="text-xs font-medium text-slate-400">
+                    Types ({fullGrouping.typeSections[0].code}–
+                    {fullGrouping.typeSections[fullGrouping.typeSections.length - 1].code})
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {fullGrouping.typeSections.map((section) => {
+                      const active = activeScope === section.key;
+                      const done = isSectionComplete(section);
+                      return (
+                        <button
+                          key={section.key}
+                          type="button"
+                          onClick={() => handleScopeClick(section.key)}
+                          title={`${section.code}: ${section.title}`}
+                          className={cn(
+                            'px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors border',
+                            active
+                              ? 'bg-[#00D4FF]/15 border-[#00D4FF]/55 text-[#00D4FF]'
+                              : done
+                                ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/15'
+                                : 'bg-[#0D0F14]/65 border-white/[0.07] text-slate-300 hover:text-white hover:border-white/[0.18]'
+                          )}
+                        >
+                          <span className="font-mono font-semibold">{section.code}</span>
+                          <span className="font-mono tabular-nums text-[11px] opacity-70 ml-1.5">
+                            {section.problems.length}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Dedicated Row B: Other Problems */}
+              {fullGrouping.otherSections.length > 0 && (
+                <div
+                  className={cn(
+                    'space-y-2',
+                    fullGrouping.typeSections.length > 0
+                      ? 'xl:col-span-4 xl:border-l xl:border-white/[0.06] xl:pl-4'
+                      : 'xl:col-span-12'
+                  )}
+                >
+                  <div className="text-xs font-medium text-slate-400">Other Problems</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {fullGrouping.otherSections.map((section) => {
+                      const active = activeScope === section.key;
+                      const done = isSectionComplete(section);
+                      return (
+                        <button
+                          key={section.key}
+                          type="button"
+                          onClick={() => handleScopeClick(section.key)}
+                          title={section.title}
+                          className={cn(
+                            'px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors border',
+                            active
+                              ? 'bg-[#7C3AED]/20 border-[#A78BFA]/55 text-[#DDD6FE]'
+                              : done
+                                ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/15'
+                                : 'bg-[#0D0F14]/65 border-white/[0.07] text-slate-300 hover:text-white hover:border-white/[0.18]'
+                          )}
+                        >
+                          <span>{section.code}</span>
+                          <span className="font-mono tabular-nums text-[11px] opacity-70 ml-1.5">
+                            {section.problems.length}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 5. MAIN CONTENT AREA */}
+      {searchAllTopics ? (
+        /* Global search results grouped by topic */
+        <div className="space-y-4">
+          {globalMatchesByTopic.length > 0 ? (
+            globalMatchesByTopic.map((section) => (
+              <ProblemSectionGroup
+                key={section.key}
+                section={section}
+                isExpanded={!collapsedKeys[section.key]}
+                onToggleExpand={() =>
+                  setCollapsedKeys((prev) => ({
+                    ...prev,
+                    [section.key]: !prev[section.key],
+                  }))
+                }
+                solvedSet={solvedSet}
+                attemptedSet={attemptedSet}
+                onSelectProblem={(id) => navigate(`/problems/${id}`)}
+              />
+            ))
+          ) : (
+            <div className="rounded-2xl border border-white/[0.07] bg-[#131720]/70 px-6 py-14 text-center space-y-3">
+              <p className="text-sm font-medium text-white">No problems match “{searchQuery}”.</p>
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="px-4 py-2 rounded-xl border border-white/[0.12] bg-white/[0.04] text-xs font-medium text-slate-200 hover:bg-white/[0.08] transition-colors"
+              >
+                Clear search
+              </button>
+            </div>
+          )}
+        </div>
+      ) : topicTotalCount === 0 ? (
+        /* Pending topic (0 questions added yet) */
+        <div className="rounded-2xl border border-white/[0.08] bg-[#131720]/80 px-6 py-16 flex flex-col items-center justify-center text-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/35 flex items-center justify-center text-rose-400">
+            <AlertCircle className="w-5 h-5" />
+          </div>
+          <div className="space-y-1.5 max-w-md">
+            <h2 className="font-display text-lg font-semibold text-white">{activeTopic?.name}</h2>
+            <p className="text-sm text-slate-400">
+              Questions for this topic have not been added to the question bank yet.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            {nextAvailableTopic && (
+              <button
+                type="button"
+                onClick={() => handleSelectTopic(nextAvailableTopic)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00D4FF]/15 border border-[#00D4FF]/45 text-xs sm:text-sm font-semibold text-[#00D4FF] hover:bg-[#00D4FF]/25 transition-colors"
+              >
+                <span>Skip to {stripTopicPrefix(nextAvailableTopic.name)}</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
-              <button
-                onClick={() => setCurrentPage(totalPages)}
-                disabled={currentPage === totalPages || itemsPerPage === 'All'}
-                className="p-1.5 rounded hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-white"
-              >
-                <ChevronsRight className="w-4 h-4" />
-              </button>
-            </div>
+            )}
+            <button
+              type="button"
+              onClick={() => navigate('/topics')}
+              className="px-4 py-2 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs sm:text-sm font-medium text-slate-200 hover:bg-white/[0.08] transition-colors"
+            >
+              Back to Curriculum
+            </button>
           </div>
-        )}
-      </main>
+        </div>
+      ) : filteredTopicProblems.length === 0 ? (
+        /* Filters returned zero matches inside current topic */
+        <div className="rounded-2xl border border-white/[0.07] bg-[#131720]/70 px-6 py-14 text-center space-y-3">
+          <p className="text-sm font-medium text-white">
+            No problems in {cleanTopicName} match your current filters.
+          </p>
+          <p className="text-xs text-slate-400">
+            Adjust difficulty, status, or search text to see more questions.
+          </p>
+          <button
+            type="button"
+            onClick={handleClearFilters}
+            className="px-4 py-2 rounded-xl border border-[#00D4FF]/40 bg-[#00D4FF]/12 text-xs font-medium text-[#00D4FF] hover:bg-[#00D4FF]/20 transition-colors"
+          >
+            Reset filters
+          </button>
+        </div>
+      ) : (
+        /* Separated Content Bands: Question Types (T1 - T...) and Other Problems */
+        <div className="space-y-10">
+          {/* Band 1: Types (T1 - T...) */}
+          {visibleTypeSections.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-white/[0.07]">
+                <h2 className="font-display text-lg font-semibold text-white tracking-tight">
+                  Question Types{' '}
+                  <span className="font-mono text-sm font-medium text-[#00D4FF] ml-1">
+                    {visibleTypeSections[0].code}
+                    {visibleTypeSections.length > 1
+                      ? `–${visibleTypeSections[visibleTypeSections.length - 1].code}`
+                      : ''}
+                  </span>
+                </h2>
+                <div className="text-xs text-slate-400 font-mono tabular-nums">
+                  {visibleTypeSections.length}{' '}
+                  {visibleTypeSections.length === 1 ? 'type' : 'types'} · {visibleTypesCount}{' '}
+                  problems · {visibleTypesSolved} solved
+                </div>
+              </div>
+
+              <div className="space-y-3.5">
+                {visibleTypeSections.map((section) => (
+                  <ProblemSectionGroup
+                    key={section.key}
+                    section={section}
+                    isExpanded={!collapsedKeys[section.key]}
+                    onToggleExpand={() =>
+                      setCollapsedKeys((prev) => ({
+                        ...prev,
+                        [section.key]: !prev[section.key],
+                      }))
+                    }
+                    solvedSet={solvedSet}
+                    attemptedSet={attemptedSet}
+                    onSelectProblem={(id) => navigate(`/problems/${id}`)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Band 2: Other Problems */}
+          {visibleOtherSections.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-white/[0.07]">
+                <h2 className="font-display text-lg font-semibold text-white tracking-tight">
+                  {fullGrouping.hasStructuredGroups ? 'Other Problems' : `${cleanTopicName} Problems`}
+                </h2>
+                <div className="text-xs text-slate-400 font-mono tabular-nums">
+                  {fullGrouping.hasStructuredGroups
+                    ? `${visibleOtherSections.length} ${visibleOtherSections.length === 1 ? 'group' : 'groups'} · `
+                    : ''}
+                  {visibleOtherCount} {visibleOtherCount === 1 ? 'problem' : 'problems'} ·{' '}
+                  {visibleOtherSolved} solved
+                </div>
+              </div>
+
+              <div className="space-y-3.5">
+                {visibleOtherSections.map((section) => (
+                  <ProblemSectionGroup
+                    key={section.key}
+                    section={section}
+                    isExpanded={!collapsedKeys[section.key]}
+                    onToggleExpand={() =>
+                      setCollapsedKeys((prev) => ({
+                        ...prev,
+                        [section.key]: !prev[section.key],
+                      }))
+                    }
+                    solvedSet={solvedSet}
+                    attemptedSet={attemptedSet}
+                    onSelectProblem={(id) => navigate(`/problems/${id}`)}
+                    hideHeaderCode={!fullGrouping.hasStructuredGroups}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 6. BOTTOM TOPIC CONTINUATION FOOTER */}
+      <footer className="pt-4 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button
+          type="button"
+          disabled={!prevTopic}
+          onClick={() => prevTopic && handleSelectTopic(prevTopic)}
+          className={cn(
+            'w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors border min-h-[42px]',
+            prevTopic
+              ? 'bg-[#131720] border-white/[0.09] text-slate-200 hover:bg-white/[0.05] hover:text-white'
+              : 'bg-transparent border-white/[0.04] text-slate-600 cursor-not-allowed'
+          )}
+        >
+          <ChevronLeft className="w-4 h-4 shrink-0" />
+          <span className="truncate">
+            {prevTopic ? prevTopic.name : 'First topic'}
+          </span>
+        </button>
+
+        <span className="text-xs font-mono text-slate-500 tabular-nums whitespace-nowrap">
+          Topic {activeTopicIndex + 1} / {activeTopicList.length}
+        </span>
+
+        <button
+          type="button"
+          disabled={!nextTopic}
+          onClick={() => nextTopic && handleSelectTopic(nextTopic)}
+          className={cn(
+            'w-full sm:w-auto inline-flex items-center justify-center sm:justify-end gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors border min-h-[42px]',
+            nextTopic
+              ? 'bg-[#00D4FF]/15 border-[#00D4FF]/45 text-[#00D4FF] hover:bg-[#00D4FF]/25'
+              : 'bg-transparent border-white/[0.04] text-slate-600 cursor-not-allowed'
+          )}
+        >
+          <span className="truncate">
+            {nextTopic ? nextTopic.name : 'Last topic'}
+          </span>
+          <ChevronRight className="w-4 h-4 shrink-0" />
+        </button>
+      </footer>
     </motion.div>
   );
 }

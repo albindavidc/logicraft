@@ -1,0 +1,604 @@
+## 1. Equations, Formulas & Reference Tables
+
+### Core Formulas
+
+* **Successive Percentage Change:**
+
+$$\text{Net \% Change} = a + b + \frac{ab}{100}$$
+
+
+
+*Where $a$ = first percentage change and $b$ = second percentage change (use $+$ for increase, $-$ for decrease).*
+
+
+* **Venn Diagram (2-Set Equations):**
+* $X =$ elements in set $A$ only
+* $Y =$ elements in set $B$ only
+* $Z =$ elements in both $A$ and $B$ ($A \cap B$)
+* $W =$ elements in neither $A$ nor $B$
+* $n(A) = x + z$
+* $n(B) = y + z$
+* $n(A \cap B) = z$
+* $n(A \cup B) = x + y + z$
+* $\text{Total Elements} = x + y + z + w$
+
+
+
+
+* **Venn Diagram (3-Set Regions):**
+* $\text{Only } A$, $\text{Only } B$, $\text{Only } C$, $(A \text{ and } B \text{ not } C)$, $(A \text{ and } C \text{ not } B)$, $(B \text{ and } C \text{ not } A)$, $(A, B, \text{ and } C)$, and $W$ (none).
+
+
+
+
+
+### Inline Algebraic Equations Extracted from Questions
+
+* $A = X\% \text{ of } y \quad \text{and} \quad B = y\% \text{ of } x$
+
+
+* $50\% \text{ of } a\% \text{ of } b = 75\% \text{ of } b\% \text{ of } c$
+
+
+* $y\% \text{ of } 500 + 1256 + 25\% \text{ of } 656 = 1500$
+
+
+
+### Fraction-to-Percentage Reference Table
+
+| Fraction | Percentage | Fraction | Percentage |
+| --- | --- | --- | --- |
+| $1/1$ | $100\%$ | $1/11$ | $9.09\%$ |
+| $1/2$ | $50\%$ | $1/12$ | $8.33\%$ |
+| $1/3$ | $33.33\%$ | $1/13$ | $7.69\%$ |
+| $1/4$ | $25\%$ | $1/14$ | $7.14\%$ |
+| $1/5$ | $20\%$ | $1/15$ | $6.66\%$ |
+| $1/6$ | $16.66\%$ | $1/16$ | $6.25\%$ |
+| $1/7$ | $14.2857\%$ | $1/17$ | $5.88\%$ |
+| $1/8$ | $12.5\%$ | $1/18$ | $5.55\%$ |
+| $1/9$ | $11.11\%$ | $1/19$ | $5.26\%$ |
+| $1/10$ | $10\%$ | $1/20$ | $5\%$ |
+
+---
+
+## 2. Structured Course Bank (`Percentage (1)-protected_unlocked.pdf`)
+
+### Intro: Finding % Increase / Decrease
+
+* **Intro-1:** Final scores: India $= 220$ runs and Pakistan $= 200$ runs.
+* A) How much percent more runs does India make than Pakistan?
+* B) How much percent less runs does Pakistan make than India?
+
+
+
+
+
+### Type 1: Basic Questions
+
+* **T1-L1-1:** $56\%$ of $Y$ is $182$. What is $Y$?
+
+
+* **T1-L1-2:** What per cent is $42\text{ kg}$ of $336\text{ kg}$?
+
+
+* **T1-L1-3:** Express $2\frac{1}{4}$ in per cent.
+
+
+* **T1-L1-4:** What percent is 2 minutes 24 seconds of an hour?
+* Options: `a) 6%` | `b) 2%` | `c) 4%` | `d) 8%`
+
+
+
+
+* **T1-L2-1:** If $25\%$ of a number is $75$, then $45\%$ of that number is:
+* Options: `a) 145` | `b) 125` | `c) 150` | `d) 135`
+
+
+
+
+* **T1-L2-2:** If $15\%$ of $Y$ is same as $21\%$ of $Z$, then $12.5\%$ of $Y$ is equal to what per cent of $Z$?
+
+
+* **T1-L2-3:** What is $20\%$ of $50\%$ of $75\%$ of $70$?
+
+
+* **T1-L3-1:** Which of the following is the largest number?
+* Options: `(a) 20% of 200` | `(b) 7% of 500` | `(c) 1300% of 3` | `(d) 700% of 9`
+
+
+
+
+* **T1-L3-2:** $50\%$ of $a\%$ of $b$ is $75\%$ of $b\%$ of $c$. Find the value of $c$.
+* Options: `a) 1.5a` | `b) 0.667a` | `c) 0.5a` | `d) 1.25a`
+
+
+
+
+* **T1-L3-3:** Find value of $y$, if: $y\% \text{ of } 500 + 1256 + 25\% \text{ of } 656 = 1500$.
+
+
+
+### Type 2: Increase / Decrease of Percentage
+
+* **T2-L1-1:** The monthly income of a person is Rs. 8000. If his income is increased by $20\%$, then what will be his new monthly income?
+
+
+* **T2-L1-2:** The price of a computer is Rs. 20000. What will be the price of computer after reduction of $25\%$?
+
+
+* **T2-L1-3:** A cow and a calf cost Rs. 2000 and Rs. 1400 respectively. If the price of the cow and that of the calf is increased by $20\%$ and $30\%$ respectively, then the price of 1 dozen cows and 2 dozens calves is:
+* Options: `(a) 72,480` | `(b) 71,360` | `(c) 74,340` | `(d) None of these`
+
+
+
+
+* **T2-L2-1:** If price of rice is $30\%$ less than that of wheat, then price of wheat is how much per cent more than that of rice?
+
+
+* **T2-L2-2:** If price of milk is $15\%$ more than that of water, then price of water is how much per cent less than that of milk?
+
+
+* **T2-L2-3:** The salary of Amit is $30\%$ more than that of Varun. Find by what percentage is the salary of Varun less than that of Amit?
+* Options: `(a) 26.12%` | `(b) 23.07%` | `(c) 21.23%` | `(d) 27.27%`
+
+
+
+
+* **T2-L3-1:** Vicky's salary is $75\%$ more than Ashu's. Vicky got a raise of $40\%$ on his salary while Ashu got a raise of $25\%$ on his salary. By what percent is Vicky's salary more than Ashu's?
+* Options: `(a) 96%` | `(b) 51.1%` | `(c) 90%` | `(d) 52.1%`
+
+
+
+
+* **T2-L3-2:** In an examination, Mohit obtained $20\%$ more than Sushant but $10\%$ less than Rajesh. If the marks obtained by Sushant is 1080, find the percentage marks obtained by Rajesh if the full marks is 2000.
+* Options: `(a) 86.66%` | `(b) 72%` | `(c) 78.33%` | `(d) 77.77%`
+
+
+
+
+* **T2-L3-3:** On a shelf, the first row contains $25\%$ more books than the second row and the third row contains $25\%$ less books than the second row. If the total number of books contained in all the rows is 600, then find the number of books in the first row.
+* Options: `(a) 250` | `(b) 225` | `(c) 300` | `(d) None of these`
+
+
+
+
+
+### Type 3: Successive Percentage Change
+
+* **T3-L1-1:** The price of apple is first increased by $10\%$ and then decreased by $10\%$. What is the change in the price of apple?
+* Options: `a) 1.11%` | `b) 3.5%` | `c) 5%` | `d) 1%`
+
+
+
+
+* **T3-L1-2:** The price of milk was first increased by $10\%$ and then decreased by $20\%$. What is the net percentage change in final price of milk?
+* Options: `a) 12%` | `b) 15%` | `c) 10%` | `d) 7.5%`
+
+
+
+
+* **T3-L2-1:** A trader gives successive discounts of $10\%$, $20\%$, and $10\%$ respectively. What is the single equivalent discount?
+
+
+* **T3-L3-1:** The length and the breadth of a rectangle are changed by $+20\%$ and by $-10\%$ respectively. What is the percentage change in the area of the rectangle?
+
+
+* **T3-L3-2:** The length, breadth and height of a room in the shape of a cuboid are increased by $10\%$, $20\%$ and $50\%$ respectively. Find the percentage change in the volume of the cuboid.
+
+
+* **T3-L3-3:** The height of a triangle is increased by $40\%$. What can be the maximum percentage increase in length of the base so that the increase in area is restricted to a maximum of $60\%$?
+* Options: `(a) 50%` | `(b) 20%` | `(c) 14.28%` | `(d) 25%`
+
+
+
+
+
+### Type 4: Increase / Decrease of Consumption
+
+* **T4-L1-1:** If the price of sugar is raised by $25\%$, then by how much per cent should a person reduce his consumption of sugar, so that his expenditure remains same?
+
+
+* **T4-L1-2:** Mr. Abhimanyu Banerjee is worried about the balance of his monthly budget. The price of petrol has increased by $40\%$. By what percent should he reduce the consumption of petrol so that he is able to balance his budget?
+* Options: `(a) 33.33` | `(b) 28.56` | `(c) 25` | `(d) 14.28`
+
+
+
+
+* **T4-L2-1:** By $20\%$ decrease in the price of rice, people can buy $10\text{ kg}$ more rice in Rs. 100. What is the original price of $1\text{ kg}$ of rice?
+* Options: `a) Rs. 1.5` | `b) Rs. 2.5` | `c) Rs. 5` | `d) Rs. 4.5`
+
+
+
+
+* **T4-L2-2:** Due to a $25\%$ price hike in the price of rice, a person is able to purchase $20\text{ kg}$ less of rice for Rs. 400. Find the initial price.
+
+
+* **T4-L2-3:** If due to $10\%$ decrease in the price of sugar, Ram can buy $5\text{ kg}$ more sugar in Rs. 100, then find the actual/initial price of sugar.
+
+
+* **T4-L3-1:** The price of sugar is reduced by $25\%$ but in spite of the decrease, Aayush ends up increasing his expenditure on sugar by $20\%$. What is the percentage change in his monthly consumption of sugar?
+* Options: `(a) +60%` | `(b) -10%` | `(c) +33.33%` | `(d) +50%`
+
+
+
+
+* **T4-L3-2:** The price of a certain article was raised by $10\%$ in India. The consumption of the same article was increased from 200 tons to 225 tons. By how much percent will the expenditure on the article rise in the Indian economy?
+* Options: `(a) 24.25%` | `(b) 22.5%` | `(c) 23.75%` | `(d) 26.75%`
+
+
+
+
+
+### Type 5: Marks Scored & Maximum Marks
+
+* **T5-L1-1:** Y has to score $40\%$ marks to pass. He gets 20 marks and fails by 40 marks. The maximum marks of the exam are?
+
+
+* **T5-L1-2:** A student has to score $30\%$ marks to get through. If he gets 30 marks and fails by 30 marks, then find the maximum marks set for the examination.
+
+
+* **T5-L2-1:** A scores $10\%$ and fails by 30 marks. B scores $40\%$ marks and gets 30 marks more than the minimum marks needed to pass the exam. What are the maximum marks for the exam?
+
+
+* **T5-L2-2:** A candidate scores $25\%$ and fails by 60 marks, while another candidate who scores $50\%$ marks, gets 40 marks more than the minimum required marks to pass the examination. Find the maximum marks for the examination.
+
+
+* **T5-L2-3:** Arun got $30\%$ of the maximum marks in an examination and failed by 10 marks. However, Sujith who took the same examination got $40\%$ of the total marks and got 15 marks more than the passing marks. What were the passing marks in the examination?
+* Options: `a) 85` | `b) 250` | `c) 125` | `d) None of the above`
+
+
+
+
+
+### Type 6: Venn Diagram
+
+* **T6-L1-1:** In a class, $15\%$ of total number of students failed in Science, $25\%$ of total number of students failed in Mathematics and $10\%$ of total number of students failed in both. How much percentage of students passed in both Mathematics and Science?
+* Options: `a) 70%` | `b) 80%` | `c) 60%` | `d) 90%`
+
+
+
+
+* **T6-L1-2:** In an examination, $20\%$ of total number of students failed in History, $15\%$ of total number of students failed in Hindi and $5\%$ of total number of students failed in both. Find the percentage of students who passed in both the subjects.
+
+
+* **T6-L1-3:** In an examination, $80\%$ students passed in Physics, $70\%$ in Chemistry while $15\%$ failed in both the subjects. If 325 students passed in both the subjects, find the total number of students who appeared in the examination.
+* Options: `(a) 500` | `(b) 400` | `(c) 300` | `(d) 600`
+
+
+
+
+* **T6-L1-4:** In an examination, $48\%$ students failed in Hindi and $32\%$ students in History, $20\%$ students failed in both the subjects. If the number of students who passed the examination was 880, how many students appeared in the examination if the examination consisted only of these two subjects?
+* Options: `(a) 2000` | `(b) 2200` | `(c) 2500` | `(d) 1800`
+
+
+
+
+* **T6-L2-1:** In a survey of 500 students of a college, it was found that $49\%$ liked watching football, $53\%$ liked watching hockey and $62\%$ liked watching basketball. Also, $27\%$ liked watching football and hockey both, $29\%$ liked watching basketball and hockey both and $28\%$ liked watching football and basketball both. $5\%$ liked watching none of these games. How many students like watching all the three games?
+
+
+
+### Type 7: Election Questions
+
+* **T7-L1-1:** Three candidates contested an election and received 1136, 7636 and 11628 votes respectively. What percentage of the total votes did the winning candidate get?
+* Options: `a) 57%` | `b) 60%` | `c) 65%` | `d) 90%`
+
+
+
+
+* **T7-L2-1:** In an election which was contested by 2 candidates, one candidate got $40\%$ of total votes and yet lost by 1000 votes. What is the total number of votes casted in the election?
+
+
+* **T7-L2-2:** $10\%$ of the voters did not cast their vote in an election between two candidates. $10\%$ of the votes polled were found invalid. The successful candidate got $54\%$ of the valid votes and won by a majority of 1620 votes. The total number of voters enrolled for election were:
+* Options: `a) 25000` | `b) 33000` | `c) 35000` | `d) 40000`
+
+
+
+
+* **T7-L2-3:** At an election, the candidate who got $56\%$ of the votes cast won by 144 votes. Find the total number of voters on the voting list if $80\%$ people cast their vote and there were no invalid votes.
+* Options: `(a) 360` | `(b) 720` | `(c) 1800` | `(d) 1500`
+
+
+
+
+* **T7-L2-4:** In an election between 2 candidates, Bhiku gets $65\%$ of the total valid votes. If the total votes were 6000, what is the number of valid votes that the other candidate Mhatre gets if $25\%$ of the total votes were declared invalid?
+* Options: `(a) 1625` | `(b) 1575` | `(c) 1675` | `(d) 1525`
+
+
+
+
+
+### Type 8: Population Growth & Depreciation
+
+* **T8-L1-1:** The population of a city is 50,000 at present. It increases at the rate of $10\%$ per annum. What will be its population 3 years from now?
+
+
+* **T8-L1-2:** The population of a village decreases at the rate of $20\%$ per annum. If its population 2 years ago was 10000, what is its present population?
+* Options: `a) 6000` | `b) 10000` | `c) 6400` | `d) 7600`
+
+
+
+
+* **T8-L1-3:** The population of a city is 50,000 at present. It increases at the rate of $10\%$ per annum. What was its population 3 years ago from present?
+
+
+* **T8-L1-4:** Population of a village is 8000. If $6\%$ men and $10\%$ women are added, population becomes 8,600, then the number of men in the village was:
+* Options: `a) 4800` | `b) 5000` | `c) 5060` | `d) 6000`
+
+
+
+
+* **T8-L2-1:** A town has population of 50,000 in 1988. In one year i.e. by 1989 it increased by $25\%$. Next year i.e. in 1990, it decreased by $30\%$. The next year in 1991 there was an increase of $40\%$. What is the population at end of 1991?
+* Options: `a) 60250` | `b) 62250` | `c) 66550` | `d) 61250`
+
+
+
+
+* **T8-L2-2:** The population of the village of Gavas is 10,000 at this moment. It increases by $10\%$ in the first year. However, in the second year, due to emigration, the population drops by $5\%$. Find the population at the end of the third year if in the third year the population increases by $20\%$.
+* Options: `(a) 12,340` | `(b) 12,540` | `(c) 1,27,540` | `(d) 12,340` *(Note: duplicate option in source)*
+
+
+
+
+
+### Type 9: Miscellaneous Word Problems
+
+* **T9-L1-1:** If 45 is subtracted from a number, the number reduces by $5\%$. What is $45\%$ of $70\%$ of the number?
+
+
+* **T9-L1-2:** A fruit seller had some apples. He sells $40\%$ apples and still has 420 apples. Originally, he had:
+* Options: `a) 588` | `b) 688` | `c) 672` | `d) 700`
+
+
+
+
+* **T9-L1-3:** I read $3/8$ of a book on one day and $4/5$ of the remainder on another day. If now there were 30 pages unread, the book contains:
+* Options: `a) 240 pages` | `b) 230 pages` | `c) 340 pages` | `d) 140 pages`
+
+
+
+
+* **T9-L1-4:** Ravana spends $30\%$ of his salary on house rent, $30\%$ of the rest he spends on his children's education and $24\%$ of the total salary he spends on clothes. After his expenditure, he is left with Rs. 2500. What is Ravana's salary?
+* Options: `(a) Rs. 11,494.25` | `(b) Rs. 20,000` | `(c) Rs. 10,000` | `(d) Rs. 15,000`
+
+
+
+
+* **T9-L2-1:** In an exam, $80\%$ of the boys and $40\%$ of the girls passed. The number of girls who passed is 120, which is $2/3\text{rd}$ of the number of boys who failed. What is the total number of students who appeared for the exam?
+* Options: `a) 1200` | `b) 380` | `c) 3800` | `d) 2180`
+
+
+
+
+* **T9-L2-2:** Fresh grapes contain $80\%$ water, while dry grapes contain $10\%$ water. If the weight of dry grapes is $500\text{ kg}$, then what is its total weight when it is fresh?
+* Options: `(a) 2350 kg` | `(b) 2085 kg` | `(c) 2255 kg` | `(d) 2250 kg` | `(e) None of the above`
+
+
+
+
+* **T9-L2-3:** At IIM Bangalore, $60\%$ of the students are boys and the rest are girls. Further $15\%$ of the boys and $7.5\%$ of the girls are getting a fee waiver. If the number of those getting a fee waiver is 90, find the total number of students getting $50\%$ concession if it is given that $50\%$ of those not getting a fee waiver are eligible to get half fee concession?
+* Options: `(a) 360` | `(b) 280` | `(c) 320` | `(d) 330`
+
+
+
+
+* **T9-L2-4:** In the university examination last year, Rajesh scored $65\%$ in English and $82\%$ in History. What is the minimum percent he should score in Sociology, which is out of 50 marks (if English and History were for 100 marks each), if he aims at getting $78\%$ overall?
+* Options: `(a) 94%` | `(b) 92%` | `(c) 98%` | `(d) 96%`
+
+
+
+
+* **T9-L3-1:** The salary of a person is increased by Rs. 4800 and the rate of tax is decreased by $2\%$ from $12\%$ to $10\%$. The effect is such that he is now paying the same tax as before. If in both the cases, the standard tax deduction is fixed at $20\%$ of the total income, find the increased salary?
+* Options: `(a) Rs. 32,800` | `(b) Rs. 36,800` | `(c) Rs. 28,000` | `(d) None of these`
+
+
+
+
+* **T9-L3-2:** The price of raw materials has gone up by $15\%$, labour cost has also increased from $25\%$ of the cost of raw material to $30\%$ of the cost of raw material. By how much percentage should there be a reduction in the usage of raw materials so as to keep the cost same?
+* Options: `(a) 17%` | `(b) 24%` | `(c) 28%` | `(d) 25%`
+
+
+
+
+
+---
+
+## 3. Core Slides Question Set (`Percentages.pdf`)
+
+### Quick Calculation Drills
+
+* Column 1: $30\%$ of $40$ | $60\%$ of $70$ | $90\%$ of $80$
+* Column 2: $20\%$ of $52$ | $40\%$ of $76$ | $80\%$ of $39$
+* Column 3: $75\%$ of $36$ | $82\%$ of $150$
+
+
+
+### Word Problems
+
+* **P-1:** What per cent is $65\text{ g}$ per $2\text{ kg}$?
+* Options: `a. 23/4%` | `b. 13/4%` | `c. 16/7%` | `d. None of these`
+
+
+
+
+* **P-2:** What is $20\%$ of $50\%$ of $75\%$ of $70$?
+* Options: `a) 5.25` | `b) 6.75` | `c) 7.25` | `d) 5.5`
+
+
+
+
+* **P-3:** $83.33\%$ of $96$ is considered as half of a student's mark. What is the total score of the student?
+
+
+* **P-4:** A number when decreased by $40\%$ becomes $480$. What is the value of the number when increased by $20\%$?
+* Options: `a) 960` | `b) 800` | `c) 720` | `d) 160`
+
+
+
+
+* **P-5:** The salary of a man is increased by $20\%$ at the end of the first year and by $10\%$ at the end of second year. If his initial salary was $10,000/-$, then what will be his salary at the end of the second year?
+* Options: `a) 12000` | `b) 12500` | `c) 13200` | `d) 14000`
+
+
+
+
+* **P-6:** A vendor sells $60\%$ of apples he had and throws away $15\%$ of the remaining apples. Next day, he sells $50\%$ of the remainder apples and throws away the rest. What $\%$ of the apples does the vendor throw away?
+* Options: `a) 23` | `b) 17` | `c) 77` | `d) 29`
+
+
+
+
+* **P-7:** In a factory, $20\%$ of cars are blue, $40\%$ of the remaining are red, $66.66\%$ of the remaining are white and the remaining are 104 green in color. What is the total number of cars in the factory?
+* Options: `a) 625` | `b) 600` | `c) 650` | `D) 620`
+
+
+
+
+* **P-8:** If the numerator of a fraction is increased by $20\%$ and its denominator is decreased by $10\%$, the fraction becomes $16/21$. Find the original fraction?
+* Options: `a) 4/7` | `7/4` | `d) 5/3` *(Note: option label/value partially omitted in source slide)*
+
+
+
+
+* **P-9:** Peter got $30\%$ of the maximum marks in an examination and failed by 10 marks. However, Ravi who took the same examination, got $40\%$ of the total marks and got 15 marks more than the pass mark. What was the pass mark in the examination?
+* Options: `a) 75` | `b) [blank in source]` | `c) 90` | `d) 85`
+
+
+
+
+* **P-10:** Two students appeared for an examination. One of them secured 9 marks more than the other and score was $56\%$ of the sum of their marks, the marks obtained by them is:
+* Options: `a) 39, 30` | `b) 43, 32` | `c) 42, 33` | `d) 43, 34`
+
+
+
+
+* **P-11:** If the price of a book was Rs. 20 in 2018 and Rs. 25 in 2019, then:
+* i) What is the percentage increase in the price?
+* ii) What should be the percentage decrease in 2019 so that the price is the same as that of 2018?
+
+
+
+
+* **P-12:** A teacher by mistake entered a student's mark as 320 instead of 400. Find the percentage error?
+* Options: `a) 20%` | `b) 25%` | `c) 40%` | `d) 80%`
+
+
+
+
+* **P-13:** Vicky's salary is $75\%$ more than Ashu's. Vicky got a raise of $40\%$ on his salary while Ashu got a raise of $25\%$ on his salary. By what percent is Vicky's salary more than Ashu's?
+
+
+* **P-14:** What is the change in the area of a rectangle when its length increases by $10\%$ and its width decreased by $10\%$?
+* Options: `a) +1%` | `b) no change` | `c) -1%` | `d) None`
+
+
+
+
+* **P-15:** If side of square is increased by $20\%$ then what is $\%$ change in area of the square?
+* Options: `a) +44%` | `b) -44%` | `c) +33%` | `d) -33%`
+
+
+
+
+* **P-16:** In an election between two candidates $20\%$ of the votes polled are invalid. A candidate got $60\%$ of the valid votes and won by a majority of 6400 votes. What is the total number of votes polled?
+* Options: `a) 54,000` | `b) 32,000` | `c) 40,000` | `d) 48,000`
+
+
+
+
+* **P-17:** In an election between two candidates, one got $55\%$ of the total valid votes, $20\%$ of the votes were invalid. If the total number of votes was 7500, the number of valid votes that the other candidate got, was:
+* Options: `a) 2700` | `b) 2400` | `c) 6000` | `d) 5700`
+
+
+
+
+
+---
+
+## 4. Additional Practice Questions (`Additional Practice Questions On Percentage.pdf`)
+
+| ID | Question | Options | Answer |
+| --- | --- | --- | --- |
+| **Q.1** | A student has to obtain $33\%$ of the total marks to pass. He got 125 marks and failed by 40 marks. The maximum marks are: | A. 500 | B. 600 | C. 800 | D. 1000 | **A**
+
+ |
+| **Q.2** | A man spends $35\%$ of his income on food, $25\%$ on children's education and $80\%$ of the remaining on house rent. What percent of his income he is left with? | A. $6\%$ | B. $8\%$ | C. $10\%$ | D. $12\%$ | **B**
+
+ |
+| **Q.3** | A shopkeeper bought 600 oranges and 400 bananas. He found $15\%$ of oranges and $8\%$ of bananas were rotten. Find the percentage of fruits in good condition. | A. $23.4\%$ | B. $54.8\%$ | C. $64.5\%$ | D. $87.8\%$ | **D**
+
+ |
+| **Q.4** | A reduction of $10\%$ in the price of wheat enables a man to buy $50\text{ g}$ of wheat more for a rupee. How much wheat could originally be had for a rupee? | A. 400g | B. 500g | C. 450g | D. 350g | **C**
+
+ |
+| **Q.5** | In a certain school, $20\%$ of students are below 8 years of age. The number of students above 8 years of age is $2/3$ of the number of students of 8 years of age which is 48. What is the total number of students in the school? | A. 72 | B. 80 | C. 120 | D. 100 | **D**
+
+ |
+| **Q.6** | If A's height is $40\%$ less than that of B, how much percent B's height is more than that of A? | A. $66.66\%$ | B. $76.66\%$ | C. $96.66\%$ | D. $86.66\%$ | **A**
+
+ |
+| **Q.7** | A number is decreased by $10\%$ and then increased by $10\%$. The number so obtained is 10 less than the original number. What was the original number? | A. 1000 | B. 2000 | C. 3000 | D. 4000 | **A**
+
+ |
+| **Q.8** | What percent is 70 of 280? | A. $25\%$ | B. $50\%$ | C. $75\%$ | D. None of these | **A**
+
+ |
+| **Q.9** | $11\frac{1}{9}\%$ of $900$? | A. 100 | B. 20 | C. 81 | D. None of these | **A**
+
+ |
+| **Q.10** | The ratio $5:20$ expressed as percent equals to | A. $50\%$ | B. $125\%$ | C. $25\%$ | D. None of above | **C**
+
+ |
+| **Q.11** | If $y$ exceeds $x$ by $20\%$, then $x$ is less than $y$ by? | A. $16\%$ | B. $16\frac{1}{3}\%$ | C. $16\frac{2}{3}\%$ | D. $16\frac{3}{5}\%$ | **C**
+
+ |
+| **Q.12** | What will be the fraction of $4\%$ | A. $1/20$ | B. $1/50$ | C. $1/75$ | D. $1/25$ | **D**
+
+ |
+| **Q.13** | What is 15 percent of 34? | A. 5.10 | B. 4.10 | C. 3.10 | D. 2.10 | **A**
+
+ |
+| **Q.14** | Half of 1 percent written as decimal is | A. 5 | B. 0.5 | C. 0.05 | D. 0.005 | **D**
+
+ |
+| **Q.15** | If $A = X\%$ of $y$ and $B = y\%$ of $x$, then which of the following is true? | A. A is smaller than B | B. A is greater than B | C. Relationship cannot be determined | D. None of these | **D**
+
+ |
+| **Q.16** | Three candidates contested an election and received 1136, 7636 and 11628 votes respectively. What percentage of the total votes did the winning candidate get? | A. $55\%$ | B. $56\%$ | C. $57\%$ | D. $58\%$ | **C**
+
+ |
+| **Q.17** | $2.09$ can be expressed in terms of percentage as | A. $2.09\%$ | B. $20.9\%$ | C. $209\%$ | D. $0.209\%$ | **C**
+
+ |
+| **Q.18** | $75\text{ g}$ of sugar solution has $30\%$ sugar in it. Then, the quantity of sugar that should be added to the solution to make the quantity of the sugar $70\%$ in the solution, is | A. 125 g | B. 100 g | C. 120 g | D. 130 g | **B**
+
+ |
+| **Q.19** | A fruit seller had some apples. He sells $40\%$ apples and still has 420 apples. Originally, he had: | A. 588 apples | B. 600 apples | C. 672 apples | D. 700 apples | **D**
+
+ |
+| **Q.20** | The price of sugar having gone down by $10\%$, a consumer can buy $5\text{ kg}$ more sugar for Rs. 270. The difference between the original and reduced price per kg is | A. 62 paise | B. 60 paise | C. 75 paise | D. 53 paise | **B**
+
+ |
+
+---
+
+## 5. Deduplication & Data-Cleaning Notes (For DB/App Ingestion)
+
+If you are seeding these questions into a database (e.g., PostgreSQL/MongoDB) or quiz engine, flag these cross-file duplicates before insertion:
+
+* **`Q.16` vs. `T7-L1-1`:** Exact duplicate (three candidates receiving 1136, 7636, 11628 votes; options differ slightly).
+
+
+* **`Q.19` vs. `T9-L1-2`:** Exact duplicate (fruit seller sells 40% apples, 420 left; option B differs between 600 and 688).
+
+
+* **`P-2` vs. `T1-L2-3`:** Exact duplicate ($20\%$ of $50\%$ of $75\%$ of $70$; `P-2` includes MCQ options).
+
+
+* **`P-13` vs. `T2-L3-1`:** Exact duplicate (Vicky's and Ashu's salary raises; `T2-L3-1` includes MCQ options).
+
+
+* **`P-9` vs. `T5-L2-3`:** Functional duplicate (identical math—$30\%$ fails by 10, $40\%$ exceeds by 15—with names swapped from Peter/Ravi to Arun/Sujith).
+
+
+
+Would you like me to export this deduplicated dataset as a structured JSON/CSV seed file or generate a SQL/Prisma schema with solved answers for all questions?

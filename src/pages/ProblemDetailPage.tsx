@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PROBLEMS } from '../data/problems';
+import { ORDERED_PROBLEMS, PROBLEMS, getProblemDisplayNumber } from '../data/problems';
 import { TOPICS } from '../data/topics';
 import { useUserStore } from '../store/useUserStore';
 import { getProblemXp } from '../utils/xp';
@@ -18,8 +18,9 @@ export default function ProblemDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const problemId = parseInt(id || '0', 10);
-  const problemIndex = PROBLEMS.findIndex(p => p.id === problemId);
-  const problem = problemIndex >= 0 ? PROBLEMS[problemIndex] : undefined;
+  const problemIndex = ORDERED_PROBLEMS.findIndex(p => p.id === problemId);
+  const problem = problemIndex >= 0 ? ORDERED_PROBLEMS[problemIndex] : undefined;
+  const displayNumber = problem ? getProblemDisplayNumber(problem.id) : problemId;
   
   const { solvedProblems, attemptedProblems, markSolved } = useUserStore();
   const isSolved = solvedProblems.includes(problemId);
@@ -78,9 +79,9 @@ export default function ProblemDetailPage() {
   };
 
   const navToRelativeProblem = (offset: number) => {
-    const currentIndex = PROBLEMS.findIndex(p => p.id === problemId);
-    if (currentIndex + offset >= 0 && currentIndex + offset < PROBLEMS.length) {
-      navigate(`/problems/${PROBLEMS[currentIndex + offset].id}`);
+    const currentIndex = ORDERED_PROBLEMS.findIndex(p => p.id === problemId);
+    if (currentIndex + offset >= 0 && currentIndex + offset < ORDERED_PROBLEMS.length) {
+      navigate(`/problems/${ORDERED_PROBLEMS[currentIndex + offset].id}`);
     }
   };
 
@@ -125,7 +126,7 @@ export default function ProblemDetailPage() {
           {activeTab === 'problem' && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
               <div className="flex items-center gap-3">
-                <span className="text-xl font-bold font-display text-white">{problem.id}. {problem.title}</span>
+                <span className="text-xl font-bold font-display text-white">{displayNumber}. {problem.title}</span>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className={cn("px-2.5 py-1 rounded-full border", diffColor)}>
@@ -288,7 +289,7 @@ export default function ProblemDetailPage() {
             <ChevronLeft className="w-4 h-4" /> Prev
           </button>
           <div className="text-xs font-mono text-[var(--text-muted)]">
-            {problemIndex + 1} / {PROBLEMS.length}
+            {problemIndex + 1} / {ORDERED_PROBLEMS.length}
           </div>
           <button 
             onClick={() => navToRelativeProblem(1)}
