@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Search, Flame, Code2, Sigma } from 'lucide-react';
+import { Search, Flame, Code2, Sigma, BrainCircuit } from 'lucide-react';
 import { useUserStore } from '../../store/useUserStore';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { signInWithGoogle, signOutUser } from '../../lib/firebase';
 import { getActiveUsername } from '../../utils/streak';
+import { cn } from '../../utils/cn';
 
 export default function TopNavbar() {
   const { streak, xp, authUser, username } = useUserStore();
   const activeUsername = getActiveUsername(authUser, username);
+  const { pathname } = useLocation();
+  const isBrainGymActive = pathname === '/problems' || pathname.startsWith('/problems/');
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -25,15 +28,49 @@ export default function TopNavbar() {
   }, []);
 
   return (
-    <header className="h-16 px-4 md:px-8 flex items-center justify-between border-b border-white/5 bg-[var(--bg-primary)]/50 backdrop-blur-sm sticky top-0 z-10 w-full">
-      {/* Mobile Brand (hidden on large screens) */}
-      <div className="flex md:hidden items-center gap-2 text-[var(--accent-cyan)]">
-        <Code2 className="w-8 h-8 stroke-[2.5]" />
-        <span className="font-display font-bold text-lg text-white">Logi<span className="text-[var(--accent-cyan)] neon-cyan-text">Craft</span></span>
+    <header className="h-16 px-4 md:px-8 flex items-center justify-between gap-4 border-b border-white/5 bg-[var(--bg-primary)]/50 backdrop-blur-sm sticky top-0 z-10 w-full">
+      {/* Mobile Brand + Brain Gym quick indicator */}
+      <div className="flex md:hidden items-center gap-2 text-[var(--accent-cyan)] min-w-0">
+        <Code2 className="w-7 h-7 stroke-[2.5] shrink-0" />
+        <span className="font-display font-bold text-base text-white whitespace-nowrap">
+          {isBrainGymActive ? (
+            <>Brain <span className="text-[var(--accent-cyan)]">Gym</span></>
+          ) : (
+            <>Logi<span className="text-[var(--accent-cyan)] neon-cyan-text">Craft</span></>
+          )}
+        </span>
       </div>
 
-      <div className="hidden md:flex items-center min-w-[300px]">
-        <div className="relative w-full">
+      {/* Desktop Left Zone: Brain Gym title + divider + Search */}
+      <div className="hidden md:flex items-center gap-4 flex-1 min-w-0 max-w-xl">
+        <Link
+          to="/problems"
+          className={cn(
+            'group inline-flex items-center gap-2 font-display font-semibold text-sm tracking-tight whitespace-nowrap shrink-0 transition-colors',
+            isBrainGymActive
+              ? 'text-white'
+              : 'text-slate-300 hover:text-white'
+          )}
+        >
+          <BrainCircuit
+            className={cn(
+              'w-4 h-4 shrink-0 transition-colors',
+              isBrainGymActive
+                ? 'text-[var(--accent-cyan)]'
+                : 'text-[var(--accent-cyan)]/75 group-hover:text-[var(--accent-cyan)]'
+            )}
+          />
+          <span>
+            Brain{' '}
+            <span className={cn(isBrainGymActive ? 'text-[var(--accent-cyan)]' : 'text-slate-400 group-hover:text-[var(--accent-cyan)] transition-colors')}>
+              Gym
+            </span>
+          </span>
+        </Link>
+
+        <span className="h-5 w-px bg-white/10 shrink-0" aria-hidden="true" />
+
+        <div className="relative flex-1 min-w-[180px] max-w-[300px]">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input 
             type="text" 

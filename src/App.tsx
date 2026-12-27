@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
-import ProblemsPage from './pages/ProblemsPage';
+import BrainGymPage from './pages/BrainGymPage';
 import ProblemDetailPage from './pages/ProblemDetailPage';
 import TopicsPage from './pages/TopicsPage';
 import FormulasPage from './pages/FormulasPage';
@@ -55,7 +55,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
-          <Route path="problems" element={<ProblemsPage />} />
+          <Route path="problems" element={<BrainGymPage />} />
           <Route path="problems/:id" element={<ProblemDetailPage />} />
           <Route path="topics" element={<TopicsPage />} />
           <Route path="formulas" element={<FormulasPage />} />

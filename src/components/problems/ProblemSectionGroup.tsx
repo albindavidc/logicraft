@@ -122,7 +122,10 @@ export default function ProblemSectionGroup({
             const isAttempted = !isSolved && attemptedSet.has(problem.id);
             const displayNumber = getProblemDisplayNumber(problem.id);
             const { subLabel, cleanTitle } = extractSubLabel(problem.title);
-            const paddedNum = String(displayNumber).padStart(3, '0');
+            const isPercentages = problem.topic === '1. Percentages';
+            const displayLabel = isPercentages
+              ? String(displayNumber)
+              : String(displayNumber).padStart(3, '0');
 
             return (
               <div
@@ -154,8 +157,15 @@ export default function ProblemSectionGroup({
                     )}
                   </span>
 
-                  <span className="font-mono text-xs text-slate-500 group-hover:text-slate-300 tabular-nums shrink-0 w-8 sm:w-9 transition-colors">
-                    {paddedNum}
+                  <span
+                    className={cn(
+                      'font-mono text-xs tabular-nums shrink-0 transition-colors',
+                      isPercentages
+                        ? 'text-slate-400 group-hover:text-slate-200 font-medium text-right w-7 sm:w-8'
+                        : 'text-slate-500 group-hover:text-slate-300 w-8 sm:w-9'
+                    )}
+                  >
+                    {displayLabel}
                   </span>
 
                   <div className="min-w-0 flex-1">

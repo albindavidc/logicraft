@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, List, Map, Sigma, LayoutDashboard, Trophy, User, Code2, ChevronLeft, ChevronRight, LogIn } from 'lucide-react';
+import { Home, BrainCircuit, Map, Sigma, LayoutDashboard, Trophy, User, Code2, ChevronLeft, ChevronRight, LogIn } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useUserStore } from '../../store/useUserStore';
 import { getActiveUsername } from '../../utils/streak';
@@ -13,7 +13,7 @@ interface SidebarProps {
 
 const navItems = [
   { icon: Home, label: 'Home', path: '/' },
-  { icon: List, label: 'Problems', path: '/problems' },
+  { icon: BrainCircuit, label: 'Brain Gym', path: '/problems' },
   { icon: Map, label: 'Topics & Roadmap', path: '/topics' },
   { icon: Sigma, label: 'Cheat Sheet', path: '/formulas' },
   { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },

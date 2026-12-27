@@ -25,6 +25,7 @@ import {
   type ProblemSection,
 } from '../utils/problemGrouping';
 import ProblemSectionGroup from '../components/problems/ProblemSectionGroup';
+import ProgressGaugeCard, { type ProgressSnapshot } from '../components/problems/ProgressGaugeCard';
 import { cn } from '../utils/cn';
 import type { Problem, Topic } from '../types';
 
@@ -44,7 +45,7 @@ const DIFFICULTY_TEXT: Record<string, string> = {
   Hard: 'text-rose-400',
 };
 
-export default function ProblemsPage() {
+export default function BrainGymPage() {
   const {
     searchQuery,
     setSearchQuery,
@@ -282,14 +283,81 @@ export default function ProblemsPage() {
     setSearchAllTopics(false);
   };
 
-  // Summary metrics for active topic
+  // Summary metrics for active topic & overall curriculum (for ProgressGaugeCard)
   const topicTotalCount = activeTopicProblems.length;
-  const topicSolvedCount = useMemo(
-    () => activeTopicProblems.reduce((sum, p) => (solvedSet.has(p.id) ? sum + 1 : sum), 0),
-    [activeTopicProblems, solvedSet]
+
+  const buildSnapshot = (label: string, list: Problem[]): ProgressSnapshot => {
+    let solved = 0;
+    let attempting = 0;
+    const stats = {
+      Easy: { solved: 0, total: 0 },
+      Medium: { solved: 0, total: 0 },
+      Hard: { solved: 0, total: 0 },
+    };
+
+    for (const p of list) {
+      const bucket = stats[p.difficulty as 'Easy' | 'Medium' | 'Hard'];
+      if (bucket) bucket.total += 1;
+      if (solvedSet.has(p.id)) {
+        solved += 1;
+        if (bucket) bucket.solved += 1;
+      } else if (attemptedSet.has(p.id)) {
+        attempting += 1;
+      }
+    }
+
+    return {
+      label,
+      solved,
+      total: list.length,
+      attempting,
+      difficulties: [
+        {
+          key: 'Easy',
+          label: 'Easy',
+          solved: stats.Easy.solved,
+          total: stats.Easy.total,
+          color: '#14B8A6',
+          trackColor: 'rgba(20, 184, 166, 0.16)',
+          textClass: 'text-teal-400',
+          activeBorderClass: 'border-teal-400/55',
+          activeBgClass: 'bg-teal-500/12',
+        },
+        {
+          key: 'Medium',
+          label: 'Med.',
+          solved: stats.Medium.solved,
+          total: stats.Medium.total,
+          color: '#F59E0B',
+          trackColor: 'rgba(245, 158, 11, 0.16)',
+          textClass: 'text-amber-400',
+          activeBorderClass: 'border-amber-400/55',
+          activeBgClass: 'bg-amber-500/12',
+        },
+        {
+          key: 'Hard',
+          label: 'Hard',
+          solved: stats.Hard.solved,
+          total: stats.Hard.total,
+          color: '#F43F5E',
+          trackColor: 'rgba(244, 63, 94, 0.16)',
+          textClass: 'text-rose-400',
+          activeBorderClass: 'border-rose-400/55',
+          activeBgClass: 'bg-rose-500/12',
+        },
+      ],
+    };
+  };
+
+  const topicSnapshot = useMemo(
+    () => buildSnapshot(activeTopic?.name ?? 'Topic', activeTopicProblems),
+    [activeTopic?.name, activeTopicProblems, solvedSet, attemptedSet]
   );
-  const topicPercent =
-    topicTotalCount > 0 ? Math.round((topicSolvedCount / topicTotalCount) * 100) : 0;
+
+  const overallSnapshot = useMemo(
+    () => buildSnapshot('All Curriculum', ORDERED_PROBLEMS),
+    [solvedSet, attemptedSet]
+  );
 
   const displayRange = useMemo(() => {
     if (activeTopicProblems.length === 0) return null;
@@ -451,9 +519,9 @@ export default function ProblemsPage() {
         </div>
       </nav>
 
-      {/* 2. TOPIC HEADER & PROGRESS OVERVIEW */}
-      <header className="px-1 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="space-y-2.5 min-w-0">
+      {/* 2. TOPIC HEADER & PROGRESS GAUGE CARD */}
+      <header className="px-1 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-3 min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <span className="font-mono tabular-nums text-slate-300">
               Topic {activeTopicIndex + 1} of {activeTopicList.length}
@@ -482,47 +550,37 @@ export default function ProblemsPage() {
             <span>{cleanTopicName}</span>
           </h1>
 
-          <p className="text-sm text-slate-400 max-w-2xl">
+          <p className="text-sm text-slate-400 max-w-2xl leading-relaxed">
             {fullGrouping.hasStructuredGroups
               ? `All ${topicTotalCount} problems on one page, organized into ${fullGrouping.typeSections.length} question types and ${fullGrouping.otherSections.length} additional practice groups.`
               : topicTotalCount > 0
                 ? `Showing all ${topicTotalCount} ${topicTotalCount === 1 ? 'problem' : 'problems'} for this topic on one page.`
                 : 'No questions have been added to this topic yet. Use Next Topic above to continue.'}
           </p>
-        </div>
 
-        {/* Right: Topic Solved Readout + Formulas Link */}
-        <div className="flex flex-wrap items-center gap-5 shrink-0">
-          <div className="min-w-[180px] space-y-1.5">
-            <div className="flex items-baseline justify-between gap-4 text-xs">
-              <span className="text-slate-400">Topic progress</span>
-              <span className="font-mono font-semibold text-white tabular-nums">
-                {topicSolvedCount}/{topicTotalCount}{' '}
-                <span className="text-[#00D4FF] font-normal">({topicPercent}%)</span>
-              </span>
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
-              <div
-                className={cn(
-                  'h-full rounded-full transition-all duration-300',
-                  topicTotalCount > 0 && topicSolvedCount === topicTotalCount
-                    ? 'bg-emerald-400'
-                    : 'bg-[#00D4FF]'
-                )}
-                style={{ width: `${topicPercent}%` }}
-              />
-            </div>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => navigate('/formulas')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/[0.18] text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            >
+              <BookOpen className="w-4 h-4 text-[#00D4FF]" />
+              <span>View Equations</span>
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => navigate('/formulas')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/[0.18] text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
-          >
-            <BookOpen className="w-4 h-4 text-[#00D4FF]" />
-            <span>Equations</span>
-          </button>
         </div>
+
+        {/* Right: Circular Open-Arc Progress Card (Easy / Med. / Hard) */}
+        <ProgressGaugeCard
+          topicSnapshot={topicSnapshot}
+          overallSnapshot={overallSnapshot}
+          activeDifficulty={difficultyFilter}
+          hasActiveFilters={hasActiveFilters}
+          onToggleDifficulty={(diff) =>
+            setDifficultyFilter(difficultyFilter === diff ? 'All' : diff)
+          }
+          onResetFilters={handleClearFilters}
+        />
       </header>
 
       {/* 3. INLINE FILTER TOOLBAR */}
