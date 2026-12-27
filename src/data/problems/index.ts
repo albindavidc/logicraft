@@ -34,11 +34,31 @@ TOPICS.forEach((topic, idx) => {
   topicOrderIndex.set(topic.name, idx);
 });
 
+const OTHER_SECTION_ORDER: Record<string, number> = {
+  intro: 1001,
+  slides: 1002,
+  drills: 1003,
+  practice: 1004,
+  misc: 1005,
+};
+
+function getSectionSortRank(problem: Problem): number {
+  const firstTag = (problem.tags?.[0] ?? '').toLowerCase();
+  const typeMatch = firstTag.match(/^type-(\d+)$/);
+  if (typeMatch) {
+    return parseInt(typeMatch[1], 10);
+  }
+  if (firstTag in OTHER_SECTION_ORDER) {
+    return OTHER_SECTION_ORDER[firstTag];
+  }
+  return 2000;
+}
+
 export const ORDERED_PROBLEMS: Problem[] = [...PROBLEMS].sort((a, b) => {
   const orderA = topicOrderIndex.get(a.topic) ?? Number.MAX_SAFE_INTEGER;
   const orderB = topicOrderIndex.get(b.topic) ?? Number.MAX_SAFE_INTEGER;
   if (orderA !== orderB) return orderA - orderB;
-  return 0;
+  return getSectionSortRank(a) - getSectionSortRank(b);
 });
 
 /**
